@@ -76,6 +76,22 @@ def gauge(B, X, H, min_shift: int) -> tuple:
     return float((s[0] - null.mean()) / sd) if sd > 0 else 0.0, float(s[0])
 
 
+def group_gauge(Bs, Xs, H, min_shift: int) -> float:
+    """Group shift z (PREREG section 4): the mean over people of the Fisher z between each person's BOLD and their forecast, compared
+    with the same group mean when every person's forecast is circularly shifted by the same amount. People stay correlated with each
+    other as they are in the data, so one shared forecast's luck is not counted once per person."""
+    T = Bs[0].shape[1]
+    shifts = np.r_[0, np.arange(min_shift, T - min_shift + 1)]
+    idx = (np.arange(T)[None, :] - shifts[:, None]) % T
+    total = np.zeros(len(shifts))
+    for B, X in zip(Bs, Xs):
+        Xs_ = np.asarray(X)[:, idx].transpose(1, 0, 2)
+        total += _fz(B - B @ H, Xs_ - Xs_ @ H)
+    s = total / len(Bs)
+    sd = s[1:].std()
+    return float((s[0] - s[1:].mean()) / sd) if sd > 0 else 0.0
+
+
 # ---- volunteer curve and placement -----------------------------------------------------------------------------------------------
 def _place(v: float, ks, curve) -> tuple:
     """(k, at_ceiling) for a z value on an increasing-k curve; the curve is made monotone (running max) before interpolation."""
@@ -171,8 +187,10 @@ def score(bold, prediction, baselines=None, controls=None, *, tr: float, high_pa
     holm = _holm(raw_p) if raw_p else {}
     zbe = np.array([r["z_beyond_baselines"] for r in rows])
     p_beyond = _wilcoxon_greater(zbe)
+    z_group = group_gauge([Bc[t] for t in subs], [P[t] for t in subs], H_beyond, min_shift) if base else None
+    carries_more = bool(base) and p_beyond < alpha and z_group > DETECT
     bl = {k: {"z_mean": float(np.mean([r[f"z_{k}"] for r in rows])), "p_model_greater": raw_p[k], "p_holm": holm[k],
-              "beaten": bool(zm.mean() > np.mean([r[f"z_{k}"] for r in rows]) and holm[k] < alpha and p_beyond < alpha)} for k in base}
+              "beaten": bool(zm.mean() > np.mean([r[f"z_{k}"] for r in rows]) and holm[k] < alpha and carries_more)} for k in base}
     beats = sorted(k for k, v in bl.items() if v["beaten"])
     return {
         "format": "veq-score/1",
@@ -183,7 +201,8 @@ def score(bold, prediction, baselines=None, controls=None, *, tr: float, high_pa
                   "p_greater_than_zero": _wilcoxon_greater(zm)},
         "baselines": bl,
         "beyond_baselines": {"z_mean": float(zbe.mean()), "detect_pct": float(100 * (zbe > DETECT).mean()),
-                             "p_greater_than_zero": p_beyond} if base else None,
+                             "p_greater_than_zero": p_beyond, "group_shift_z": z_group,
+                             "carries_more_than_baselines": carries_more} if base else None,
         "curve": {"ks": list(ks), "z_mean": [float(v) for v in curve_mean]},
         "volunteer_equivalent": {"group": {"z_mean": float(zm.mean()), "z_ci95": [lo, hi], "point_k": pk, "ci95_k": [lk, hk],
                                            "claim_k": int(np.floor(lk)), "at_ceiling": pceil},

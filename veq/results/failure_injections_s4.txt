@@ -1,0 +1,11 @@
+pytest tests/test_failure_injections.py -v, 29 Nov 2026, scorer at PREREG section 4, python 3.13, numpy 2.5.3, scipy 1.18.1
+tests/test_failure_injections.py::test_f1_null_forecast PASSED           [ 11%]
+tests/test_failure_injections.py::test_f2_word_rate_in_disguise PASSED   [ 22%]
+tests/test_failure_injections.py::test_f3_real_signal PASSED             [ 33%]
+tests/test_failure_injections.py::test_f4_cleaner_forecast_worth_more PASSED [ 44%]
+tests/test_failure_injections.py::test_f5_misaligned_forecast_fails PASSED [ 55%]
+tests/test_failure_injections.py::test_f6_leak_hits_ceiling_and_is_flagged PASSED [ 66%]
+tests/test_failure_injections.py::test_f7_scale_and_offset_change_nothing PASSED [ 77%]
+tests/test_failure_injections.py::test_f8_bad_inputs_raise PASSED        [ 88%]
+tests/test_failure_injections.py::test_f9_deterministic PASSED           [100%]
+======================== 9 passed in 137.65s (0:02:17) =========================

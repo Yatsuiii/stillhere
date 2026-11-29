@@ -78,3 +78,9 @@ in the data, so a shared lucky draw is not counted once per person. It is report
 
 Checked on the dev world before this entry was written (`results/dev_f2_group_shift.txt`): F2 group shift z 1.33, F1 0.11, F3 14.38;
 the 200-seed sweep fired on 0 of 200 F2-type forecasts. The F1 to F9 tests are unchanged.
+
+## 5. Frozen (29 Nov 2026)
+
+With the section 4 scorer all nine failure injections pass (`results/failure_injections_s4.txt`); the tests are byte-identical to the
+commit that first added them (cd70ba5). The scorer files are pinned in `FROZEN.sha256`. Any later change to them is a new entry here
+first, and the failure tests run again.
