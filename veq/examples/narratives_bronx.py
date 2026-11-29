@@ -110,6 +110,16 @@ def listeners(story):
     return [p["participant_id"] for p in part if story in p["task"].split(",") and p["participant_id"] not in excl]
 
 
+def audio_start(story):
+    """Seconds into the scan at which the story's audio file starts: the onset of the first row of the first listener's BIDS
+    events.tsv (PREREG section 7)."""
+    sub = listeners(story)[0]
+    xml = get(f"https://s3.amazonaws.com/openneuro.org?prefix=ds002345/{sub}/func/{sub}_task-{story}&list-type=2").decode()
+    key = sorted(re.findall(r"<Key>([^<]*_events\.tsv)</Key>", xml))[0]
+    rows = list(csv.DictReader(io.StringIO(get(f"https://s3.amazonaws.com/openneuro.org/{key}").decode()), delimiter="\t"))
+    return float(rows[0]["onset"])
+
+
 def bold_keys(sub, story):
     keys = sorted(set(re.findall(r"<Key>([^<]*space-fsaverage5_hemi-[LR]\.func\.gii)</Key>", get(LIST.format(sub=sub, story=story)).decode())))
     runs = sorted({k.split("_space-")[0] for k in keys})
@@ -185,11 +195,12 @@ def train(data):
 
     ws = {s: words(s) for s in TRAIN + [TEST]}
     vec = glove(data, {w for v in ws.values() for w, _ in v})
-    sets = {}
+    sets, starts = {}, {}
     for story in TRAIN:
         Y = np.load(f"{data}/train/{story}.npz")["bold"]
-        n_sec = int(Y.shape[1] * TR)
-        t = np.arange(n_sec) + 0.5
+        t0 = starts[story] = audio_start(story)
+        n_sec = int(Y.shape[1] * TR - t0)
+        t = np.arange(n_sec) + 0.5 + t0  # scan time of each audio second
         keep = t <= (Y.shape[1] - 1) * TR
         Y1 = np.stack([np.interp(t[keep], np.arange(Y.shape[1]) * TR, r) for r in Y], 1)
         sets[story] = {"X": features(ws[story], n_sec, vec)[keep][10:], "Y": Y1[10:]}
@@ -211,7 +222,7 @@ def train(data):
     areas = np.argsort(-cv[best])[:N_AREAS]
     names = parcel_names(labs)
     np.savez(f"{data}/ridge.npz", W=W, mu=mu, sd=sd, areas=areas)
-    fitlog = {"train": log, "glove_words_found": len(vec), "alpha": float(ALPHAS[best]),
+    fitlog = {"train": log, "audio_start_s": starts, "glove_words_found": len(vec), "alpha": float(ALPHAS[best]),
               "loso_r_mean_all_parcels": [float(v) for v in cv.mean(1)], "loso_r_scored_areas": [float(cv[best, a]) for a in areas],
               "scored_areas": [names[a] for a in areas]}
     json.dump(fitlog, open(f"{data}/fit.json", "w"), indent=1)
@@ -250,6 +261,7 @@ def score(data, out):
     ws = words(TEST)
     with tempfile.TemporaryDirectory() as td:
         x, sr = audio(TEST, td)
+    t0 = audio_start(TEST)
     n_sec = int(np.ceil(T * TR)) + 10
     vocab = sorted({w for w, _ in ws})
     vec = glove(data, set(vocab) | {w for s in TRAIN for w, _ in words(s)})
@@ -259,14 +271,14 @@ def score(data, out):
 
     def forecast(v):
         P1 = delay((features(ws, n_sec, v) - m["mu"]) / m["sd"]) @ m["W"]  # (n_sec, 400), second k covers [k, k+1)
-        t = np.arange(T) * TR
+        t = np.arange(T) * TR - t0  # audio time at each volume
         P = np.stack([np.interp(t, np.arange(n_sec) + 0.5, P1[:, i]) for i in areas])
         return P[:, a:b]
 
     onsets = [t for _, t in ws]
-    base = {"word_rate": hrf_regressor(word_rate_per_second(onsets, n_sec), T, TR)[a:b],
-            "envelope": hrf_regressor(envelope_per_second(x, sr)[:n_sec], T, TR)[a:b]}
-    res = {"prereg": "veq/PREREG.md section 6", "listeners_scored": len(subs), "listeners": got, "window": [a, b],
+    base = {"word_rate": hrf_regressor(word_rate_per_second(onsets, n_sec), T, TR, start=-t0)[a:b],
+            "envelope": hrf_regressor(envelope_per_second(x, sr)[:n_sec], T, TR, start=-t0)[a:b]}
+    res = {"prereg": "veq/PREREG.md sections 6 and 7", "audio_start_s": t0, "listeners_scored": len(subs), "listeners": got, "window": [a, b],
            "fit": json.load(open(f"{data}/fit.json"))}
     for name, v in (("glove", vec), ("shuffled", shuf)):
         r = veq.score(bold, forecast(v), baselines=base, **SCORE_KW)

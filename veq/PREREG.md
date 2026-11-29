@@ -142,3 +142,19 @@ Change: audio start in the scan = the onset of the first events.tsv row for that
 This is a metadata rule fixed without looking at any model score. It gives bronx 12 s, not the grid peak. Training features and
 targets, the bronx forecast and both baselines all use it. The ridge is refit, the 40 areas are chosen again from training only, and
 everything else in section 6 is unchanged. Run 1 stays in the results.
+
+## 8. Result of the section 7 run (29 Nov 2026)
+
+`results/narratives_bronx.json`, `results/narratives_bronx_run2.txt`. 47 bronx listeners, 40 areas (left and right temporal and
+auditory parcels), audio starting 12 s into the scan.
+
+The GloVe ridge does not beat word rate. Its group z is 0.77 (95% CI 0.45 to 1.10). The word-rate baseline scores 1.10 and the
+envelope 1.14, so both cheap stand-ins are higher than the model. Beyond the baselines it is 0.05 (group shift z 0.17). It is worth 0
+volunteers: one other listener's scan already gives z 2.50, and 46 others give 6.55.
+
+The shuffled-vector control scores 0.65, beats nothing, and is -0.13 beyond the baselines. So the scorer did not let the real-data F2
+analogue through.
+
+What this says: this word-vector encoder, trained on three stories, carries nothing about bronx that word timing and loudness do
+not already carry. That is a result about this model and not about veq. No further runs on bronx with a changed model will be
+claimed as held out.
