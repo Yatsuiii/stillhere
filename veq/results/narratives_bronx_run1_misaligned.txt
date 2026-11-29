@@ -1,0 +1,2 @@
+run 1, 29 Nov 2026, audio second 0 taken as volume 0 for every story (wrong for bronx, merlin, sherlock; see PREREG section 7). The shuffled control did not finish: the job hit the 30 min background limit.
+glove {"z_mean": -0.4627711429382128, "beats": [], "worth_at_least": 0, "beyond": {"z_mean": -0.4835381382974825, "group_shift_z": -1.2421562914368625, "p_greater_than_zero": 0.9998825939057951}, "baselines": {"word_rate": 0.137, "envelope": -0.301}}

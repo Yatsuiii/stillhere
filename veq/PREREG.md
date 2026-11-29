@@ -123,3 +123,22 @@ What gets claimed:
 
 Exploratory, one run. If anything above has to change after bronx is read, the change is a new dated entry, and the first run's
 output stays in the results.
+
+## 7. Amendment after the first bronx run (29 Nov 2026): the audio was misaligned, fixed by the dataset's own event files
+
+Run 1 (`results/narratives_bronx_run1_misaligned.txt`) gave the GloVe model a group z of -0.46. It beat nothing. The baselines were
+near zero as well (word rate 0.14, envelope -0.30), even in auditory parcels where listeners agree strongly with each other
+(leave-one-out ISC up to 0.54). That pattern means a timing bug, not a result. Section 6 took audio second 0 as volume 0 for every
+story because that held for pieman. It does not hold for every story. The BIDS events files on OpenNeuro say where each audio file
+starts in the scan: the onset of the first event whose stim_file is that story's audio. That is 0 s for pieman and 21styear (checked
+against first-word times: story event 15 s vs first word 15.1 s; 21 s vs 21.2 s), 4.5 s for merlin and sherlock (33.5 s vs 4.5 +
+29.4 s and 4.5 + 29.7 s), and 12 s for bronx. So run 1 had bronx off by 12 s and merlin and sherlock off by 4.5 s.
+
+A check of the group-mean bronx BOLD against the HRF word-rate and envelope regressors, read at a grid of offsets
+(`scripts/bronx_alignment_check.py`, `results/bronx_alignment_check.txt`), peaks with the audio starting about 9 to 10.5 s into the
+scan (word rate r 0.33). At 0 s it is 0.07. That check used bronx BOLD. It is reported, but it does not set the offset.
+
+Change: audio start in the scan = the onset of the first events.tsv row for that story, read from the first listener's events file.
+This is a metadata rule fixed without looking at any model score. It gives bronx 12 s, not the grid peak. Training features and
+targets, the bronx forecast and both baselines all use it. The ridge is refit, the 40 areas are chosen again from training only, and
+everything else in section 6 is unchanged. Run 1 stays in the results.

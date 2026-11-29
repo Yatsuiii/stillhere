@@ -1,0 +1,30 @@
+LOO ISC per area (first 10): [0.52 0.54 0.53 0.51 0.43 0.34 0.47 0.38 0.42 0.36] mean 0.287
+audio start in scan 3.19 s: group-mean r word_rate 0.124 envelope 0.087
+audio start in scan 0 s: group-mean r word_rate 0.074 envelope 0.013
+audio start in scan -12.0 s: group-mean r word_rate 0.003 envelope 0.039
+grid: stimulus time read at scan time t is t + s
+s -18.0  wr -0.003  env -0.070
+s -16.5  wr 0.024  env -0.032
+s -15.0  wr 0.074  env 0.033
+s -13.5  wr 0.154  env 0.125
+s -12.0  wr 0.250  env 0.220
+s -10.5  wr 0.317  env 0.281
+s -9.0  wr 0.328  env 0.286
+s -7.5  wr 0.294  env 0.250
+s -6.0  wr 0.235  env 0.195
+s -4.5  wr 0.170  env 0.136
+s -3.0  wr 0.119  env 0.081
+s -1.5  wr 0.090  env 0.039
+s +0.0  wr 0.074  env 0.013
+s +1.5  wr 0.062  env 0.004
+s +3.0  wr 0.048  env 0.016
+s +4.5  wr 0.026  env 0.036
+s +6.0  wr -0.002  env 0.049
+s +7.5  wr -0.023  env 0.054
+s +9.0  wr -0.027  env 0.054
+s +10.5  wr -0.015  env 0.048
+s +12.0  wr 0.003  env 0.039
+s +13.5  wr 0.021  env 0.028
+s +15.0  wr 0.039  env 0.019
+s +16.5  wr 0.055  env 0.018
+s +18.0  wr 0.062  env 0.027
