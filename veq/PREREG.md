@@ -84,3 +84,42 @@ the 200-seed sweep fired on 0 of 200 F2-type forecasts. The F1 to F9 tests are u
 With the section 4 scorer all nine failure injections pass (`results/failure_injections_s4.txt`); the tests are byte-identical to the
 commit that first added them (cd70ba5). The scorer files are pinned in `FROZEN.sha256`. Any later change to them is a new entry here
 first, and the failure tests run again.
+
+## 6. First real-data example: Narratives, train on three stories, forecast Bronx (written 29 Nov 2026, before any Bronx scan is read)
+
+Data: Narratives (OpenNeuro ds002345, fMRIPrep fsaverage5 surfaces on the public fcp-indi bucket). Only the stories whose audio the
+dataset authors release under CC0 are used. Training: merlin, sherlock, 21styear. Test: bronx (all 47 listeners in participants.tsv,
+minus any in `code/scan_exclude.json`, which lists none for bronx). Nothing from bronx BOLD is read until this entry is pushed. Only
+bronx's audio and word timings (`stimuli/gentle/bronx/align.csv`) are read before then, to build the forecast and the baselines.
+Timing: the audio file and the scan have the same length (checked on pieman: 300 volumes, 450.0 s of audio), so audio second 0 is
+volume 0.
+
+Areas: Schaefer 2018, 400 parcels, 7 networks, fsaverage5 (CBIG). A parcel's series is the mean of its vertices.
+
+The model ("glove"): each second of audio gets the mean GloVe vector (glove-wiki-gigaword-100, from the gensim-data GitHub release) of
+the words that start in it, plus that second's word count. Features are z-scored, then copied at delays of 2 to 8 s. Ridge maps them
+to the group-mean training BOLD, interpolated to 1 Hz. Up to 20 listeners per training story, cleaned per listener (detrend, 0.01 Hz
+high-pass, z-score). The ridge alpha is chosen from logspace(1, 6, 11) by leave-one-story-out correlation across the three training
+stories. The forecast is read at each volume's time.
+
+Scored areas: the 40 parcels (top 10%) with the highest leave-one-story-out correlation at the chosen alpha. They are chosen from the
+training stories only and listed in the results file.
+
+Control ("shuffled"): the same fitted ridge, fed vectors where every word type is given another type's GloVe vector (a fixed
+permutation, seed 20261129). Word timing and word count are kept, so this is a real-data analogue of F2. It must not beat word rate.
+
+Baselines (veq.regressors): word rate (words starting per second) and the audio envelope, each convolved with the SPM HRF and read
+at each volume.
+
+Scoring: veq.score with tr 1.5, high_pass 0.01, min_shift 15, ks (1, 2, 4, 8, 16, 32, 46), reps 20, seed 20261129, nboot 10000. Only
+the story window is scored: volumes 8 to 364 (event_meta.json onset 8, duration 357).
+
+What gets claimed:
+- The model is reported as beating word rate only if veq's verdict says `word_rate` is beaten (the section 4 rule). If it is not,
+  the result says so plainly.
+- The volunteer-equivalent claim is veq's `worth_at_least` (lower bound, rounded down).
+- The shuffled control is reported next to it whatever it scores. If the control beats word rate, the scorer or this pipeline has a
+  hole, and that is reported before anything else.
+
+Exploratory, one run. If anything above has to change after bronx is read, the change is a new dated entry, and the first run's
+output stays in the results.
