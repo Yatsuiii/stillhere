@@ -61,3 +61,20 @@ per-person differences is below 0.05, and (c) its beyond-baselines z is above ze
 (c) asks whether the forecast carries anything the baselines do not. The F1 to F9 tests are unchanged.
 
 The failing run is kept: `results/dev_f2_failure.txt`.
+
+## 4. Amendment before freezing (29 Nov 2026): F2 still failed, because people were counted as independent when they were not
+
+With section 3 in place F2 still failed (`results/dev_f2_failure_s3.txt`). The cause: when one forecast is used for every person, the
+per-person beyond-baselines z values all share the same forecast noise and the same story signal, so they move together. In F2 every
+single person's beyond-baselines z was below 1.645 (mean 0.55), yet the one-sided Wilcoxon over 12 people gave p = 0.0007, because
+the 12 values are one draw of luck counted 12 times. Over 200 F2-type forecasts (seeds 100 to 299, same synthetic world) the section 3
+test fired on 16.5% of them at a nominal 5%.
+
+Change to part (c) of "beats a baseline", which only gets stricter: in addition to the section 3 Wilcoxon, the group beyond-baselines
+score must pass a group shift test. The group score is the mean over people of the beyond-baselines Fisher z; its null is the same
+group mean with the forecast circularly shifted by the same amount for every person (every shift from `min_shift` to T - `min_shift`).
+The group z is (real - null mean) / null sd and must exceed 1.645. This keeps people correlated with each other exactly as they are
+in the data, so a shared lucky draw is not counted once per person. It is reported as `beyond_baselines.group_shift_z`.
+
+Checked on the dev world before this entry was written (`results/dev_f2_group_shift.txt`): F2 group shift z 1.33, F1 0.11, F3 14.38;
+the 200-seed sweep fired on 0 of 200 F2-type forecasts. The F1 to F9 tests are unchanged.
