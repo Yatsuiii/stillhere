@@ -1,0 +1,2 @@
+glove {"z_mean": 0.7723428929679278, "beats": [], "worth_at_least": 0, "beyond": {"z_mean": 0.050808832826646985, "group_shift_z": 0.16859921860037413, "p_greater_than_zero": 0.43546539002586826}, "baselines": {"word_rate": 1.103, "envelope": 1.141}}
+shuffled {"z_mean": 0.650280531754287, "beats": [], "worth_at_least": 0, "beyond": {"z_mean": -0.1273768551612329, "group_shift_z": -0.29740688849222974, "p_greater_than_zero": 0.6945419050465063}, "baselines": {"word_rate": 1.103, "envelope": 1.141}}
