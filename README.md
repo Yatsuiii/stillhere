@@ -16,6 +16,22 @@ effects. The pre-registered coarser-scramble secondary failed
 **Research use. Healthy volunteers and public data only. Not a diagnosis or medical advice.**
 It has not been tested in children or patients and does not map left versus right.
 
+## Start here: pilot and next experiment
+
+StillHere asks what a brain-response model can pick up from a story beyond simple
+signals like loudness or word rate, and whether it works for individual listeners.
+
+- **What ran:** On one public story, *The Bronx* (47 listeners), the GloVe word-vector
+  model scored 0.77 on the group metric. Word rate scored 1.10 and the audio envelope
+  scored 1.14. This is a single-story pilot, not an independent replication.
+  [Protocol, results and timing correction](veq/PREREG.md#8-result-of-the-section-7-run-29-nov-2026) ·
+  [Analysis code](veq/examples/narratives_bronx.py).
+- **What is planned:** Test language models against those baselines on new public
+  data and report scores for each listener, not just the average. A companion
+  Brain-Score analysis will start with Pereira 2018 and test how often the model
+  ranking for one person differs from the ranking for the other participants.
+  Neither follow-up has been run.
+
 <p align="center">
   <img src="docs/assets/stillhere-hero.png" alt="StillHere. Panel A: the menu's two brain areas, hearing and language, on a contour-line drawing of the left cortex. Panel B: TRIBE v2's forecast as a gray dashed line and 49 public listeners as a coloured line, Le Petit Prince section 8, held out." width="100%">
 </p>
