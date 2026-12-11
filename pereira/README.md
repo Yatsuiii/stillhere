@@ -21,8 +21,23 @@ One question: if you rank language models by how well they predict one person's 
 
 ## Controls, and the one that failed
 - C1, trained beats untrained in the group ranking: passed in both experiments (group mean best-layer r for gpt2 0.170 against 0.105 for untrained on 243, 0.122 against 0.058 on 384).
-- C2, shuffled-brain null within +-0.05: **failed**. The largest median voxel r over all models and layers was 0.120 in both experiments, and 11% (243) and 7% (384) of cells exceeded 0.05. The null mean is close to zero (0.008 and 0.002) and its standard deviation is about 0.04, so I read this as noise that my bound did not allow for (it is the maximum over 370 cells per person), not leakage. I did not move the bound. The practical consequence is that score differences smaller than about 0.05 between models are not interpretable.
+- C2, shuffled-brain null within +-0.05: **failed**. The largest median voxel r over all models and layers was 0.120 in both experiments, and 29% (243) and 17% (384) of the model-layer cells exceeded 0.05 in absolute value (an earlier version of this README said 11% and 7%, which counted empty padding cells for models with fewer layers). The null mean is close to zero (0.008 and 0.002) and its standard deviation is about 0.04, so I read this as noise that my bound did not allow for (it is the maximum over hundreds of cells per person), not leakage. I did not move the bound. The practical consequence is that score differences smaller than about 0.05 between models are not interpretable.
 - C3, label-shuffle null for tau: computed, used above.
+
+### Extra null seeds (exploratory, run afterwards, not in PREREG)
+To check that the noise is symmetric and not a one-off permutation, I repeated the shuffled-brain control with other seeds (3 more for the 243 set, 2 more for the 384 set), see [results/null_seeds_summary.json](results/null_seeds_summary.json):
+
+| experiment | seed | mean | sd | min | max | share of cells above 0.05 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 243 | 0 (the preregistered one) | 0.008 | 0.041 | -0.094 | 0.120 | 29% |
+| 243 | 1 | 0.001 | 0.033 | -0.090 | 0.071 | 14% |
+| 243 | 2 | -0.001 | 0.038 | -0.125 | 0.104 | 19% |
+| 243 | 3 | 0.025 | 0.039 | -0.096 | 0.129 | 25% |
+| 384 | 0 (the preregistered one) | 0.002 | 0.036 | -0.086 | 0.120 | 17% |
+| 384 | 1 | 0.012 | 0.033 | -0.079 | 0.130 | 16% |
+| 384 | 2 | 0.005 | 0.030 | -0.075 | 0.081 | 11% |
+
+Every seed has a maximum between 0.07 and 0.13 and a mean within 0.03 of zero, so my +-0.05 bound would fail on every one of them: the bound was too tight for the maximum over this many cells, not tripped by a bad seed. One seed (243, seed 3) has a mean of 0.025, a small positive shift I cannot explain from seven runs. Read model-to-model score differences below roughly 0.1 as unresolved.
 
 ## Deviations from PREREG.md, all made before any real score
 - Section 9: a pooled out-of-fold r is biased negative under no signal (about -0.15), so the score is the per-fold mean instead.

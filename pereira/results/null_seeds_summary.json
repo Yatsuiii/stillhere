@@ -1,0 +1,65 @@
+[
+ {
+  "experiment": "243sentences",
+  "seed": 0,
+  "mean": 0.0082,
+  "sd": 0.0412,
+  "min": -0.094,
+  "max": 0.12,
+  "frac_abs_gt_005": 0.285
+ },
+ {
+  "experiment": "243sentences",
+  "seed": 1,
+  "mean": 0.0013,
+  "sd": 0.0327,
+  "min": -0.09,
+  "max": 0.071,
+  "frac_abs_gt_005": 0.142
+ },
+ {
+  "experiment": "243sentences",
+  "seed": 2,
+  "mean": -0.001,
+  "sd": 0.0384,
+  "min": -0.125,
+  "max": 0.104,
+  "frac_abs_gt_005": 0.189
+ },
+ {
+  "experiment": "243sentences",
+  "seed": 3,
+  "mean": 0.0247,
+  "sd": 0.0387,
+  "min": -0.096,
+  "max": 0.129,
+  "frac_abs_gt_005": 0.253
+ },
+ {
+  "experiment": "384sentences",
+  "seed": 0,
+  "mean": 0.0022,
+  "sd": 0.0355,
+  "min": -0.086,
+  "max": 0.12,
+  "frac_abs_gt_005": 0.165
+ },
+ {
+  "experiment": "384sentences",
+  "seed": 1,
+  "mean": 0.0123,
+  "sd": 0.0325,
+  "min": -0.079,
+  "max": 0.13,
+  "frac_abs_gt_005": 0.157
+ },
+ {
+  "experiment": "384sentences",
+  "seed": 2,
+  "mean": 0.0054,
+  "sd": 0.0297,
+  "min": -0.075,
+  "max": 0.081,
+  "frac_abs_gt_005": 0.106
+ }
+]
