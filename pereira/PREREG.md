@@ -81,3 +81,9 @@ Changed, nothing else: the subject score is now the mean over the 5 outer folds 
 test sentences alone (this is how Brain-Score does it, which also removes the one deliberate difference noted in section 4). Folds, the penalty
 grid and its selection, the model list, the layer rule and the ranking rule are unchanged. No real brain score existed when this was written.
 The failing results of the pooled score on synthetic data are kept in `tests/` history (this commit's parent).
+
+## 10. Note before any real score (11 Dec 2026): a constant prediction scores r = 0
+
+A voxel whose predicted values are constant over a fold's test sentences has an undefined Pearson r. It carries no information, so its r is
+set to 0 rather than left missing. Found by the story-leakage unit test (one-hot story features on unseen stories predict a constant), which
+shows that grouped folds do block leakage once this case is scored as 0. Nothing else changes.
