@@ -68,3 +68,16 @@ group's top-ranked trained model, and for each pair of models how many persons o
 ## 8. What is out of scope
 Ceiling normalisation, per-ROI or per-voxel rankings, context-aware passage presentation, fine-tuned or larger models, and any
 claim about why a person differs.
+
+## 9. Amendment before any real score (11 Dec 2026): pooled out-of-fold r is biased negative, so the score is the mean of per-fold r
+
+The section 6 unit tests are meant to run before any real score. `test_encode.py` found that the section 4 score (Pearson r of the out-of-fold
+predictions pooled over the 5 folds) is biased below zero when the features carry no information: on synthetic data with no signal it
+returned about -0.15 on five of five unrelated feature sets, because a fold's training mean moves opposite to that fold's test mean, so
+pooled predictions anti-correlate with the data. A per-fold mean of the same median-over-voxels r gave -0.05 to +0.02 on the same sets and
+0.92 versus 0.917 on a real-signal set. Such a bias would push weak models (word-count, untrained GPT-2) down and could change a ranking.
+
+Changed, nothing else: the subject score is now the mean over the 5 outer folds of the median-over-voxels Pearson r computed on that fold's
+test sentences alone (this is how Brain-Score does it, which also removes the one deliberate difference noted in section 4). Folds, the penalty
+grid and its selection, the model list, the layer rule and the ranking rule are unchanged. No real brain score existed when this was written.
+The failing results of the pooled score on synthetic data are kept in `tests/` history (this commit's parent).
