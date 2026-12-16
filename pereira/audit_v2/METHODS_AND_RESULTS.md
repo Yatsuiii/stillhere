@@ -84,6 +84,18 @@
 - Pairwise trained-LM differences exclude zero in `51 / 189` (`27.0%`) pairs. Equal-person mean scores (`10` models): `roberta-base 0.140`, `roberta-large 0.134`, `gpt2-large 0.129`, `bert-base-uncased 0.126`, `gpt2-medium 0.124`, `gpt2 0.122`, `distilgpt2 0.103` | controls: `static-wte 0.103`, `gpt2-untrained 0.058`, `word-count 0.019`.
 - Calibration under `384`: `uniform_row_perm` coverage `82.9%`, whereas `block_perm` drops to `61.4%` because within-passage position bias (`+0.028` mean) shifts null intervals away from zero.
 
+### 5.3 Within-Subject Split-Half Reliability and Nested Out-of-Sample Regret (`reliability_regret.py`)
+
+To distinguish genuine individual model preferences from stimulus-limited estimation noise across `24` stories, [`reliability_regret.py`](reliability_regret.py) evaluates `R = 10` disjoint size-balanced `12-vs-12` story split halves (refit independently with `n_outer=4, n_inner=3` and zero shared stories or layer choices), `R = 200` OOF `12-vs-12` story splits, and unbiased `5`-fold nested out-of-sample model-selection regret `R_OOS` (`trained_only_7` parity checked against `scores.npy` to `<= 6.6e-15`):
+
+- **Independent `12-vs-12` split-half Kendall `tau-b` (`trained_only_7`, zero shared stories/layers):**
+  - `243sentences`: **median `within_tau = 0.000`** (`mean = +0.006`, per-subject range `-0.105` to `+0.105`) vs **`between_tau` median `+0.062`** (`mean = +0.078`; fixed full-LOO layers give `+0.091` within vs `+0.141` between). All-10 models: `+0.167` within vs `+0.180` between. (`200`-split full-OOF `12-vs-12` `trained_only_7` median `= +0.210`).
+  - `384sentences`: **median `within_tau = +0.029`** (`mean = +0.047`, per-subject range `-0.076` to `+0.210`) vs **`between_tau` median `+0.086`** (`mean = +0.102`; fixed full-LOO layers give `-0.010` within vs `+0.081` between). All-10 models: `+0.258` within vs `+0.369` between. (`200`-split full-OOF `12-vs-12` `trained_only_7` median `= +0.291`).
+  - In both benchmarks, a single subject's trained-LM ranking on `12` independent stories has near-zero internal reliability and is no more consistent with itself than with the `LOO` group mean.
+- **Unbiased `5`-fold nested OOS regret (`R_OOS = own(-k)_evaluated_on_k - group_LOO(-s,-k)_evaluated_on_k`, `trained_only_7`):**
+  - `384sentences`: naive in-sample regret looks slightly positive (`+0.00511` model-only, `+0.01397` joint), whereas **unbiased OOS regret is negative (`model-only = -0.00554 +/- 0.00302`, only `1/9` subjects positive; `joint = -0.00667 +/- 0.00768`, `3/9` positive)**. Selecting a trained LM on an individual's own `4` training folds performs slightly worse out of sample (`0.1334`) than adopting the other `8` participants' LOO winner (`0.1390`).
+  - `243sentences`: `model-only R_OOS = +0.02047 +/- 0.01213` (`4/6` positive, vs naive `+0.02982`); `joint (model, layer) R_OOS = +0.03951 +/- 0.01346` (`6/6` positive, vs naive `+0.06005`), reflecting larger layer/feature sensitivity on `243` (where `t = 1.69` across `n = 6` on model-only regret does not cleanly establish stable model-level personalization given `within_tau = 0.000`).
+
 ---
 
 ## 6. Upstream Brain-Score Comparison (`Pereira2018.{243,384}sentences-ridge`)
@@ -124,21 +136,27 @@ Upstream `brain-score/language` differs from the PREREG pipeline in cumulative p
 
 ## 7. Pinned Reproduction Commands & Limitations
 
+All Python scripts under `pereira/audit_v2/` resolve data, feature, output, and Hugging Face cache paths via [`paths.py`](paths.py) using environment variables (`PEREIRA_DATA_DIR`, `PEREIRA_FEAT_DIR`, `PEREIRA_AUDIT_OUT_DIR`, `HF_HOME`, defaulting to repo-relative `./data`, `./out`, `./out_audit`, `~/.cache/huggingface`) or CLI flags (`--data-dir`, `--features-dir`, `--out-dir`, `--hf-home`).
+
 ```powershell
-$PY = "C:\claude_scratch\work\pereira\venv-win\Scripts\python.exe"
+$PY = "python"  # or your venv python executable
 $env:HF_HUB_OFFLINE = "1"
-$env:HF_HOME = "C:\claude_scratch\work\pereira\hf"
+$env:PEREIRA_DATA_DIR = "<path-to-nc-files>"
+$env:PEREIRA_FEAT_DIR = "<path-to-cached-features>"
+$env:PEREIRA_AUDIT_OUT_DIR = "<path-to-audit-outputs>"
+$env:HF_HOME = "<path-to-hf-cache>"
 
 # Unit & adversarial checks
-& $PY -m pytest -q C:\claude_scratch\work\pereira\stillhere-audit\pereira
+& $PY -m pytest -q pereira
 
-# Phase 2 null diagnostics & uncertainty/sensitivity
-& $PY -u C:\claude_scratch\work\pereira\stillhere-audit\pereira\audit_v2\diagnostics.py --experiment all --mode all --workers 4
-& $PY -u C:\claude_scratch\work\pereira\stillhere-audit\pereira\audit_v2\position_diagnostic.py
+# Phase 2 null diagnostics, uncertainty/sensitivity, position confound, & split-half/OOS regret
+& $PY -u pereira/audit_v2/diagnostics.py --experiment all --mode all --workers 4
+& $PY -u pereira/audit_v2/position_diagnostic.py
+& $PY -u pereira/audit_v2/reliability_regret.py --n-splits 10 --workers 10
 
 # Phase 3 upstream Brain-Score reproduction & verified plots
-& $PY -u C:\claude_scratch\work\pereira\stillhere-audit\pereira\audit_v2\upstream_repro.py --experiments 243sentences 384sentences --workers 3
-& $PY C:\claude_scratch\work\pereira\stillhere-audit\pereira\audit_v2\plot_deliverable.py
+& $PY -u pereira/audit_v2/upstream_repro.py --experiments 243sentences 384sentences --workers 3
+& $PY pereira/audit_v2/plot_deliverable.py
 ```
 
-**Scope & limitations:** Public benchmark data only (`Pereira2018.language`); strictly CPU offline execution with zero paid compute; zero patient, clinical, or diagnostic claims. Findings on `243sentences` show near-tied trained models (`tau_7 = 0.000`) and substantial sensitivity to stimulus/passage serial-position structure (`within_story` / `within_passage`), precluding strong claims about individual differences in semantic model preference without multi-benchmark extension ([`EXTENSION_PLAN.md`](EXTENSION_PLAN.md)). Local reproducibility notes: `diagnostics.py`, `position_diagnostic.py`, and `upstream_repro.py` default to `C:\claude_scratch\work\pereira\...` paths and `upstream_repro.py` includes read-only `IntxLNK\x01` resolution for Linux-populated Hugging Face cache stubs on Windows.
+**Scope & limitations:** Public benchmark data only (`Pereira2018.language`); strictly CPU offline execution with zero paid compute; zero patient, clinical, or diagnostic claims. Findings on `243sentences` show near-tied trained models (`tau_7 = 0.000`), near-zero `12-vs-12` within-subject split-half reliability (`tau_7 = 0.000`), and substantial sensitivity to stimulus/passage serial-position structure (`within_story` / `within_passage`), precluding strong claims about individual differences in semantic model preference without multi-benchmark extension ([`EXTENSION_PLAN.md`](EXTENSION_PLAN.md)). Windows note: [`upstream_repro.py`](upstream_repro.py) and [`phase1_audit.py`](phase1_audit.py) include read-only `IntxLNK\x01` resolution in case the Hugging Face cache was populated under Linux `ntfs-3g`.

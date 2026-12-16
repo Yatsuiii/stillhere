@@ -1,0 +1,581 @@
+{
+  "243sentences": {
+    "experiment": "243sentences",
+    "subjects": [
+      "018",
+      "215",
+      "288",
+      "289",
+      "296",
+      "426"
+    ],
+    "models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "scores_npy_max_abs_diff": 7.216449660063518e-16,
+    "independent_split_half_12vs12": {
+      "all_models": {
+        "independent_half_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            -0.02222222222222222,
+            -0.08444444444444443,
+            0.22666666666666663,
+            0.19999999999999998,
+            0.13333333333333333,
+            0.3911111111111111
+          ],
+          "per_subject_between_tau_mean": [
+            0.18666666666666662,
+            0.10444444444444442,
+            0.06444444444444444,
+            0.2955555555555555,
+            0.1733333333333333,
+            0.22000000000000003
+          ],
+          "overall_median_of_subject_within_tau": 0.16666666666666666,
+          "overall_mean_within_tau": 0.14074074074074072,
+          "overall_mean_within_split_sd": 0.0832944582391753,
+          "overall_median_of_subject_between_tau": 0.17999999999999997,
+          "overall_mean_between_tau": 0.17407407407407405,
+          "mean_within_minus_between": -0.033333333333333326,
+          "median_within_minus_between": -0.06777777777777776
+        },
+        "fixed_full_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            0.11111111111111112,
+            -0.06666666666666667,
+            0.1733333333333333,
+            0.2622222222222222,
+            0.26222222222222225,
+            0.4533333333333333
+          ],
+          "per_subject_between_tau_mean": [
+            0.2866666666666666,
+            0.09999999999999999,
+            0.10666666666666666,
+            0.3422222222222222,
+            0.2088888888888889,
+            0.28222222222222226
+          ],
+          "overall_median_of_subject_within_tau": 0.21777777777777774,
+          "overall_mean_within_tau": 0.19925925925925925,
+          "overall_mean_within_split_sd": 0.09162124243445927,
+          "overall_median_of_subject_between_tau": 0.24555555555555558,
+          "overall_mean_between_tau": 0.22111111111111112,
+          "mean_within_minus_between": -0.021851851851851862,
+          "median_within_minus_between": -0.013333333333333336
+        }
+      },
+      "trained_only": {
+        "independent_half_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            -0.10476190476190475,
+            0.05714285714285713,
+            0.019047619047619067,
+            0.10476190476190479,
+            -0.01904761904761907,
+            -0.019047619047619046
+          ],
+          "per_subject_between_tau_mean": [
+            0.06190476190476192,
+            0.06190476190476191,
+            0.17142857142857143,
+            0.19047619047619052,
+            0.06190476190476191,
+            -0.08095238095238097
+          ],
+          "overall_median_of_subject_within_tau": 1.0408340855860843e-17,
+          "overall_mean_within_tau": 0.006349206349206354,
+          "overall_mean_within_split_sd": 0.14181473496508745,
+          "overall_median_of_subject_between_tau": 0.061904761904761914,
+          "overall_mean_between_tau": 0.07777777777777778,
+          "mean_within_minus_between": -0.07142857142857144,
+          "median_within_minus_between": -0.08333333333333334
+        },
+        "fixed_full_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            0.12380952380952384,
+            0.05714285714285715,
+            -0.08571428571428573,
+            0.21904761904761902,
+            0.04761904761904763,
+            0.15238095238095242
+          ],
+          "per_subject_between_tau_mean": [
+            0.2761904761904762,
+            0.014285714285714287,
+            0.25238095238095243,
+            0.2285714285714286,
+            0.052380952380952396,
+            0.019047619047619053
+          ],
+          "overall_median_of_subject_within_tau": 0.09047619047619049,
+          "overall_mean_within_tau": 0.08571428571428573,
+          "overall_mean_within_split_sd": 0.1426021631993483,
+          "overall_median_of_subject_between_tau": 0.1404761904761905,
+          "overall_mean_between_tau": 0.1404761904761905,
+          "mean_within_minus_between": -0.05476190476190478,
+          "median_within_minus_between": -0.0071428571428571695
+        }
+      }
+    },
+    "oof_story_split_half_200": {
+      "R": 200,
+      "all_models_per_subject_mean": [
+        0.3035555555555564,
+        0.0544444444444444,
+        0.5608888888888888,
+        0.11377777777777759,
+        0.4408888888888891,
+        0.5237777777777773
+      ],
+      "all_models_median_across_subjects": 0.3722222222222228,
+      "trained_only_per_subject_mean": [
+        0.3385714285714293,
+        0.02047619047619046,
+        0.23238095238095272,
+        -0.11428571428571431,
+        0.18809523809523815,
+        0.40428571428571447
+      ],
+      "trained_only_median_across_subjects": 0.21023809523809545
+    },
+    "nested_5fold_oos_regret": {
+      "all_models": {
+        "per_subject_regret_model_only": [
+          0.039357639303510036,
+          -0.02424457882861102,
+          0.057359869083215984,
+          0.028881069138305026,
+          0.03504784322862433,
+          0.05013641054889888
+        ],
+        "per_subject_regret_joint": [
+          0.020707221186309948,
+          0.10236762568262034,
+          0.06882386126616662,
+          0.01657232424754323,
+          0.01650168298970495,
+          0.04657026424349375
+        ],
+        "per_subject_naive_model": [
+          0.04526228964849405,
+          0.004821780248396121,
+          0.059145284046871235,
+          0.013936553725031886,
+          0.044648375248969835,
+          0.057775064183215735
+        ],
+        "per_subject_naive_joint": [
+          0.052179438159524694,
+          0.1023676256826203,
+          0.07688298975146778,
+          0.04869466336580913,
+          0.0480709613787719,
+          0.06846319413635485
+        ],
+        "group_mean_regret_model_only": 0.031089708745657207,
+        "group_median_regret_model_only": 0.03720274126606718,
+        "group_se_across_subj_model_only": 0.011837349292675797,
+        "frac_subj_positive_model_only": 0.8333333333333334,
+        "group_mean_regret_joint": 0.045257163269306476,
+        "group_median_regret_joint": 0.03363874271490185,
+        "group_se_across_subj_joint": 0.014225699394405496,
+        "frac_subj_positive_joint": 1.0,
+        "group_mean_naive_model": 0.03759822451682981,
+        "group_mean_naive_joint": 0.06610981207909145,
+        "fold_mean_own_model_score": 0.18738504167573317,
+        "fold_mean_group_score": 0.15629533293007597,
+        "fold_mean_own_joint_score": 0.20155249619938245
+      },
+      "trained_only": {
+        "per_subject_regret_model_only": [
+          0.039357639303510036,
+          -0.02819958550901361,
+          -0.002404546113072457,
+          0.028881069138305026,
+          0.03504784322862433,
+          0.05013641054889888
+        ],
+        "per_subject_regret_joint": [
+          0.020707221186309948,
+          0.10236762568262034,
+          0.03434608390112085,
+          0.01657232424754323,
+          0.01650168298970495,
+          0.04657026424349375
+        ],
+        "per_subject_naive_model": [
+          0.04526228964849405,
+          0.0,
+          0.017319032551507768,
+          0.013936553725031886,
+          0.044648375248969835,
+          0.057775064183215735
+        ],
+        "per_subject_naive_joint": [
+          0.052179438159524694,
+          0.1023676256826203,
+          0.04050108184463476,
+          0.04869466336580913,
+          0.0480709613787719,
+          0.06846319413635485
+        ],
+        "group_mean_regret_model_only": 0.02046980509954203,
+        "group_median_regret_model_only": 0.031964456183464676,
+        "group_se_across_subj_model_only": 0.01212720336520799,
+        "frac_subj_positive_model_only": 0.6666666666666666,
+        "group_mean_regret_joint": 0.03951086704179885,
+        "group_median_regret_joint": 0.027526652543715398,
+        "group_se_across_subj_joint": 0.013461870318666339,
+        "frac_subj_positive_joint": 1.0,
+        "group_mean_naive_model": 0.029823552559536545,
+        "group_mean_naive_joint": 0.06004616076128594,
+        "fold_mean_own_model_score": 0.17676513802961802,
+        "fold_mean_group_score": 0.15629533293007597,
+        "fold_mean_own_joint_score": 0.19580619997187482
+      }
+    },
+    "runtime_seconds": 294.0541426999989
+  },
+  "384sentences": {
+    "experiment": "384sentences",
+    "subjects": [
+      "018",
+      "199",
+      "288",
+      "289",
+      "296",
+      "343",
+      "366",
+      "407",
+      "426"
+    ],
+    "models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "scores_npy_max_abs_diff": 6.612765890423589e-15,
+    "independent_split_half_12vs12": {
+      "all_models": {
+        "independent_half_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            0.008888888888888894,
+            0.12,
+            -0.08888888888888888,
+            0.4622222222222222,
+            0.4133333333333333,
+            0.2577777777777778,
+            0.31999999999999995,
+            -0.07555555555555557,
+            0.5022222222222222
+          ],
+          "per_subject_between_tau_mean": [
+            0.22222222222222218,
+            0.28888888888888886,
+            0.1622222222222222,
+            0.5066666666666666,
+            0.47555555555555545,
+            0.45111111111111113,
+            0.3688888888888889,
+            0.29777777777777775,
+            0.39555555555555555
+          ],
+          "overall_median_of_subject_within_tau": 0.2577777777777778,
+          "overall_mean_within_tau": 0.21333333333333326,
+          "overall_mean_within_split_sd": 0.08821724610944744,
+          "overall_median_of_subject_between_tau": 0.3688888888888889,
+          "overall_mean_between_tau": 0.3520987654320988,
+          "mean_within_minus_between": -0.1387654320987654,
+          "median_within_minus_between": -0.16888888888888887
+        },
+        "fixed_full_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            0.04888888888888887,
+            0.16444444444444442,
+            -0.004444444444444445,
+            0.4666666666666667,
+            0.43999999999999995,
+            0.29777777777777775,
+            0.4177777777777778,
+            -0.09333333333333331,
+            0.3511111111111111
+          ],
+          "per_subject_between_tau_mean": [
+            0.2444444444444444,
+            0.3022222222222222,
+            0.13111111111111112,
+            0.511111111111111,
+            0.44666666666666666,
+            0.4622222222222222,
+            0.36222222222222217,
+            0.2777777777777778,
+            0.4133333333333333
+          ],
+          "overall_median_of_subject_within_tau": 0.29777777777777775,
+          "overall_mean_within_tau": 0.23209876543209873,
+          "overall_mean_within_split_sd": 0.08763789718426214,
+          "overall_median_of_subject_between_tau": 0.36222222222222217,
+          "overall_mean_between_tau": 0.3501234567901234,
+          "mean_within_minus_between": -0.11802469135802467,
+          "median_within_minus_between": -0.13555555555555557
+        }
+      },
+      "trained_only": {
+        "independent_half_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            -0.06666666666666667,
+            0.02857142857142858,
+            -0.038095238095238106,
+            0.04761904761904762,
+            0.20952380952380958,
+            -0.07619047619047621,
+            0.1619047619047619,
+            -0.05714285714285714,
+            0.20952380952380953
+          ],
+          "per_subject_between_tau_mean": [
+            0.08571428571428572,
+            0.06190476190476191,
+            0.07619047619047618,
+            0.06666666666666667,
+            0.18571428571428575,
+            0.11904761904761907,
+            0.0952380952380952,
+            0.280952380952381,
+            -0.05714285714285715
+          ],
+          "overall_median_of_subject_within_tau": 0.02857142857142858,
+          "overall_mean_within_tau": 0.04656084656084657,
+          "overall_mean_within_split_sd": 0.09109138292765014,
+          "overall_median_of_subject_between_tau": 0.08571428571428572,
+          "overall_mean_between_tau": 0.10158730158730159,
+          "mean_within_minus_between": -0.05502645502645502,
+          "median_within_minus_between": -0.033333333333333326
+        },
+        "fixed_full_loo_layers": {
+          "R": 10,
+          "per_subject_within_tau_mean": [
+            -0.05714285714285718,
+            0.06666666666666668,
+            0.14285714285714288,
+            -0.009523809523809528,
+            0.180952380952381,
+            -0.10476190476190476,
+            0.2666666666666667,
+            -0.08571428571428572,
+            -0.07619047619047617
+          ],
+          "per_subject_between_tau_mean": [
+            0.09523809523809523,
+            0.04285714285714284,
+            0.08571428571428574,
+            0.06666666666666667,
+            0.1,
+            0.08095238095238097,
+            0.004761904761904749,
+            0.18571428571428575,
+            -0.03809523809523811
+          ],
+          "overall_median_of_subject_within_tau": -0.009523809523809528,
+          "overall_mean_within_tau": 0.035978835978835985,
+          "overall_mean_within_split_sd": 0.12090587062100112,
+          "overall_median_of_subject_between_tau": 0.08095238095238097,
+          "overall_mean_between_tau": 0.06931216931216931,
+          "mean_within_minus_between": -0.033333333333333326,
+          "median_within_minus_between": -0.03809523809523806
+        }
+      }
+    },
+    "oof_story_split_half_200": {
+      "R": 200,
+      "all_models_per_subject_mean": [
+        0.3486666666666675,
+        0.5831111111111107,
+        -0.21000000000000021,
+        0.6524444444444435,
+        0.6071111111111105,
+        0.5188888888888886,
+        0.5668888888888886,
+        0.11177777777777767,
+        0.4833333333333333
+      ],
+      "all_models_median_across_subjects": 0.5188888888888886,
+      "trained_only_per_subject_mean": [
+        0.29142857142857215,
+        0.4028571428571432,
+        -0.1433333333333333,
+        0.4319047619047622,
+        0.5471428571428568,
+        0.09285714285714285,
+        0.5771428571428566,
+        0.16809523809523794,
+        0.06285714285714289
+      ],
+      "trained_only_median_across_subjects": 0.29142857142857215
+    },
+    "nested_5fold_oos_regret": {
+      "all_models": {
+        "per_subject_regret_model_only": [
+          -0.008973597579114595,
+          0.014309737336738838,
+          -0.01353009061776217,
+          -0.0006569406992677773,
+          -0.008498050084320386,
+          -0.00597201482331412,
+          -0.014759070018153752,
+          -0.02541566327502385,
+          -0.02824323197114447
+        ],
+        "per_subject_regret_joint": [
+          0.004280656464678035,
+          0.008077021771125011,
+          0.038234231540516694,
+          -0.014532055423306411,
+          -0.03517946714064392,
+          -0.02207045958943879,
+          -0.0048561965870561495,
+          -0.03372790504231538,
+          -0.029569945621960098
+        ],
+        "per_subject_naive_model": [
+          0.00016684632083471818,
+          0.013608309136854069,
+          0.0076466531939583665,
+          0.007911146070547492,
+          0.0032535584681896296,
+          0.0016088858478120749,
+          0.011796337491236583,
+          0.0,
+          0.0
+        ],
+        "per_subject_naive_joint": [
+          0.011231865074142838,
+          0.022002418455082273,
+          0.038234231540516694,
+          0.013405480693375382,
+          0.0032535584681896296,
+          0.0016088858478120749,
+          0.011796337491236583,
+          0.018646836571346595,
+          0.005540094561113262
+        ],
+        "group_mean_regret_model_only": -0.01019321352570692,
+        "group_median_regret_model_only": -0.008973597579114595,
+        "group_se_across_subj_model_only": 0.004254119894472246,
+        "frac_subj_positive_model_only": 0.1111111111111111,
+        "group_mean_regret_joint": -0.009927124403155666,
+        "group_median_regret_joint": -0.014532055423306411,
+        "group_se_across_subj_joint": 0.008018992394143715,
+        "frac_subj_positive_joint": 0.3333333333333333,
+        "group_mean_naive_model": 0.005110192947714771,
+        "group_mean_naive_joint": 0.013968856522535038,
+        "fold_mean_own_model_score": 0.128768622343758,
+        "fold_mean_group_score": 0.13896183586946492,
+        "fold_mean_own_joint_score": 0.12903471146630924
+      },
+      "trained_only": {
+        "per_subject_regret_model_only": [
+          -0.008973597579114595,
+          0.014309737336738838,
+          -0.01353009061776217,
+          -0.0006569406992677773,
+          -0.008498050084320386,
+          -0.00597201482331412,
+          -0.014759070018153752,
+          -0.011821938886088144,
+          0.0
+        ],
+        "per_subject_regret_joint": [
+          0.004280656464678035,
+          0.008077021771125011,
+          0.038234231540516694,
+          -0.014532055423306411,
+          -0.03517946714064392,
+          -0.02207045958943879,
+          -0.0048561965870561495,
+          -0.03372790504231538,
+          -0.00023775109759912593
+        ],
+        "per_subject_naive_model": [
+          0.00016684632083471818,
+          0.013608309136854069,
+          0.0076466531939583665,
+          0.007911146070547492,
+          0.0032535584681896296,
+          0.0016088858478120749,
+          0.011796337491236583,
+          0.0,
+          0.0
+        ],
+        "per_subject_naive_joint": [
+          0.011231865074142838,
+          0.022002418455082273,
+          0.038234231540516694,
+          0.013405480693375382,
+          0.0032535584681896296,
+          0.0016088858478120749,
+          0.011796337491236583,
+          0.018646836571346595,
+          0.005540094561113262
+        ],
+        "group_mean_regret_model_only": -0.005544662819031345,
+        "group_median_regret_model_only": -0.008498050084320386,
+        "group_se_across_subj_model_only": 0.003022070644275697,
+        "frac_subj_positive_model_only": 0.1111111111111111,
+        "group_mean_regret_joint": -0.00666799167822667,
+        "group_median_regret_joint": -0.0048561965870561495,
+        "group_se_across_subj_joint": 0.007676037048829562,
+        "frac_subj_positive_joint": 0.3333333333333333,
+        "group_mean_naive_model": 0.005110192947714771,
+        "group_mean_naive_joint": 0.013968856522535038,
+        "fold_mean_own_model_score": 0.13341717305043357,
+        "fold_mean_group_score": 0.13896183586946492,
+        "fold_mean_own_joint_score": 0.13229384419123824
+      }
+    },
+    "runtime_seconds": 808.020973900002
+  }
+}

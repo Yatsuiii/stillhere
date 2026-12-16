@@ -35,7 +35,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
-os.environ.setdefault("HF_HOME", r"C:\claude_scratch\work\pereira\hf")
 
 import numpy as np
 import xarray as xr
@@ -44,19 +43,23 @@ from sklearn.model_selection import GroupKFold
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "pereira"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import encode  # noqa: E402
+import paths  # noqa: E402
 import ranking  # noqa: E402
 
-DATA_DIR = Path(r"C:\claude_scratch\work\pereira\data")
+os.environ.setdefault("HF_HOME", str(paths.resolve_hf_home()))
+
+DATA_DIR = paths.resolve_data_dir()
 ASSY_PATH = DATA_DIR / "assy_Pereira2018_language.nc"
 CEILING_PATHS = {
     "243sentences": DATA_DIR / "ceiling_Pereira2018_243sentences-ridge.nc",
     "384sentences": DATA_DIR / "ceiling_Pereira2018_384sentences-ridge.nc",
 }
-HF_HUB_DIR = Path(r"C:\claude_scratch\work\pereira\hf\hub")
-FEAT_ROOT = Path(r"C:\claude_scratch\work\pereira\out_audit\passage_features")
-EXPORT_ROOT = Path(r"C:\claude_scratch\work\pereira\out_audit\exports")
+HF_HUB_DIR = paths.resolve_hf_home() / "hub"
+FEAT_ROOT = paths.resolve_audit_out_dir() / "passage_features"
+EXPORT_ROOT = paths.resolve_audit_out_dir() / "exports"
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
 TRAINED_MODELS = [
@@ -1301,7 +1304,19 @@ def main():
     parser.add_argument("--n-null-perms", type=int, default=20)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--force-features", action="store_true")
+    paths.add_path_args(parser)
     args = parser.parse_args()
+    data_dir, _, out_dir, hf_home = paths.apply_path_env(args)
+    global DATA_DIR, ASSY_PATH, CEILING_PATHS, HF_HUB_DIR, FEAT_ROOT, EXPORT_ROOT
+    DATA_DIR = data_dir
+    ASSY_PATH = DATA_DIR / "assy_Pereira2018_language.nc"
+    CEILING_PATHS = {
+        "243sentences": DATA_DIR / "ceiling_Pereira2018_243sentences-ridge.nc",
+        "384sentences": DATA_DIR / "ceiling_Pereira2018_384sentences-ridge.nc",
+    }
+    HF_HUB_DIR = hf_home / "hub"
+    FEAT_ROOT = out_dir / "passage_features"
+    EXPORT_ROOT = out_dir / "exports"
 
     ds_full = xr.open_dataset(ASSY_PATH)
     ensure_all_passage_features(ds_full, args.experiments, force=args.force_features)

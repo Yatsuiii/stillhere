@@ -4,6 +4,7 @@ import os
 for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[_var] = "1"
 
+import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import sys
@@ -19,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import encode  # noqa: E402
 import fast_encode  # noqa: E402
 import features  # noqa: E402
+import paths  # noqa: E402
 import ranking  # noqa: E402
 
 _W_BRAIN = None
@@ -49,8 +51,12 @@ def _eval_layer(mi: int, li: int, x_layer: np.ndarray):
 
 
 def main():
-    nc_path = Path(r"C:\claude_scratch\work\pereira\data\assy_Pereira2018_language.nc")
-    out_dir = Path(r"C:\claude_scratch\work\pereira\out_audit\repro_dec11\384sentences")
+    parser = argparse.ArgumentParser()
+    paths.add_path_args(parser)
+    args = parser.parse_args()
+    data_dir, _, audit_out_dir, _ = paths.apply_path_env(args)
+    nc_path = data_dir / "assy_Pereira2018_language.nc"
+    out_dir = audit_out_dir / "repro_dec11" / "384sentences"
     out_dir.mkdir(parents=True, exist_ok=True)
     feat_dir = out_dir / "features"
 

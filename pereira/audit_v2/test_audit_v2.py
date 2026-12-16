@@ -216,3 +216,42 @@ def test_9_deliberate_leakage_detectors():
     se_c1 = np.std(pure_noise_taus_leak_c1, ddof=1) / np.sqrt(len(pure_noise_taus_leak_c1))
     assert np.mean(pure_noise_taus_leak_c1) > 0.10 and np.mean(pure_noise_taus_leak_c1) > 5.0 * se_c1
     assert np.mean(self_best_scores_all) - np.mean(clean_scores_all) > 1.0
+
+
+def test_11_reliability_regret_shared_truth_noise():
+    import reliability_regret as rr
+
+    S, M, L, K = 6, 7, 8, 5
+    # Near-tied true model curve with moderate fold-to-fold noise -> naive regret > 0, OOS regret <= 0
+    true_curve = np.linspace(0.12, 0.135, M)[None, :, None, None] * np.ones((S, M, L, K))
+    oos_vals, naive_vals = [], []
+    for seed in range(30):
+        rng = np.random.default_rng(500 + seed)
+        fs = true_curve + 0.04 * rng.standard_normal((S, M, L, K))
+        reg = rr.compute_nested_oos_regret(fs)["all_models"]
+        oos_vals.append(reg["group_mean_regret_model_only"])
+        naive_vals.append(reg["group_mean_naive_model"])
+    assert np.mean(naive_vals) > 0.01
+    assert np.mean(oos_vals) <= 0.002
+
+
+def test_12_reliability_regret_person_specific_signal():
+    import reliability_regret as rr
+
+    R, S, M, L, K = 10, 6, 7, 5, 5
+    rng = np.random.default_rng(600)
+    truth = np.empty((S, M, L), dtype=np.float64)
+    for s in range(3):
+        truth[s] = np.linspace(0.35, 0.10, M)[:, None]
+    for s in range(3, 6):
+        truth[s] = np.linspace(0.10, 0.35, M)[:, None]
+    scores_a = truth[None] + 0.02 * rng.standard_normal((R, S, M, L))
+    scores_b = truth[None] + 0.02 * rng.standard_normal((R, S, M, L))
+    sh = rr.split_half_tau_summary(scores_a, scores_b)["all_models"]["independent_half_loo_layers"]
+    assert sh["overall_mean_within_tau"] > 0.70
+    assert sh["mean_within_minus_between"] > 0.70
+
+    fs = truth[..., None] + 0.02 * rng.standard_normal((S, M, L, K))
+    reg = rr.compute_nested_oos_regret(fs)["all_models"]
+    assert reg["group_mean_regret_model_only"] > 0.15
+    assert reg["frac_subj_positive_model_only"] == 1.0

@@ -25,12 +25,13 @@ sys.path.insert(0, str(AUDIT_DIR))
 import encode  # noqa: E402
 import fast_encode  # noqa: E402
 import features  # noqa: E402
+import paths  # noqa: E402
 import ranking  # noqa: E402
 
-NC_PATH = Path(r"C:\claude_scratch\work\pereira\data\assy_Pereira2018_language.nc")
-FEAT_BASE = Path(r"C:\claude_scratch\work\pereira\out")
+NC_PATH = paths.resolve_data_dir() / "assy_Pereira2018_language.nc"
+FEAT_BASE = paths.resolve_feat_dir()
 COMMITTED_RESULTS_DIR = PEREIRA_DIR / "results"
-OUT_PHASE2 = Path(r"C:\claude_scratch\work\pereira\out_audit\phase2")
+OUT_PHASE2 = paths.resolve_audit_out_dir() / "phase2"
 RESULTS_DIR = AUDIT_DIR / "results"
 
 # Brain-Score committed GPT layers: (block_index, hidden_states_index)
@@ -1251,7 +1252,13 @@ def main():
     parser.add_argument("--mode", choices=["all", "nulls", "uncertainty"], default="all")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--no-resume", action="store_true")
+    paths.add_path_args(parser)
     args = parser.parse_args()
+    data_dir, feat_dir, out_dir, _ = paths.apply_path_env(args)
+    global NC_PATH, FEAT_BASE, OUT_PHASE2
+    NC_PATH = data_dir / "assy_Pereira2018_language.nc"
+    FEAT_BASE = feat_dir
+    OUT_PHASE2 = out_dir / "phase2"
 
     OUT_PHASE2.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)

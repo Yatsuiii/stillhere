@@ -1,4 +1,5 @@
 """Phase 1 local audit for Pereira 2018 per-person vs leave-one-out Brain-Score analysis."""
+import argparse
 import hashlib
 import json
 import os
@@ -14,9 +15,11 @@ from sklearn.preprocessing import StandardScaler
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PEREIRA_DIR = REPO_ROOT / "pereira"
 sys.path.insert(0, str(PEREIRA_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import encode  # noqa: E402
 import features  # noqa: E402
+import paths  # noqa: E402
 import ranking  # noqa: E402
 
 
@@ -503,9 +506,12 @@ def verify_fresh_cpu_feature_extraction(nc_path: Path, cache_root: Path) -> dict
 
 
 def main():
-    nc_path = Path(r"C:\claude_scratch\work\pereira\data\assy_Pereira2018_language.nc")
-    cache_root = Path(r"C:\claude_scratch\work\pereira\out")
-    repro_root = Path(r"C:\claude_scratch\work\pereira\out_audit\repro_dec11")
+    parser = argparse.ArgumentParser()
+    paths.add_path_args(parser)
+    args = parser.parse_args()
+    data_dir, cache_root, audit_out_dir, _ = paths.apply_path_env(args)
+    nc_path = data_dir / "assy_Pereira2018_language.nc"
+    repro_root = audit_out_dir / "repro_dec11"
     out_json = Path(__file__).resolve().parent / "results" / "phase1_audit.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
 

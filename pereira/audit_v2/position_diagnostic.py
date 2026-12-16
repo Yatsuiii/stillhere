@@ -10,6 +10,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 
+import argparse
 import json
 import sys
 import time
@@ -25,6 +26,7 @@ sys.path.insert(0, str(AUDIT_DIR))
 
 import diagnostics  # noqa: E402
 import fast_encode  # noqa: E402
+import paths  # noqa: E402
 
 RESULTS_DIR = AUDIT_DIR / "results"
 DIAG_CELLS = [
@@ -222,6 +224,14 @@ def run_for_experiment(experiment: str, n_seeds: int = 100) -> dict:
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    paths.add_path_args(parser)
+    args = parser.parse_args()
+    data_dir, feat_dir, out_dir, _ = paths.apply_path_env(args)
+    diagnostics.NC_PATH = data_dir / "assy_Pereira2018_language.nc"
+    diagnostics.FEAT_BASE = feat_dir
+    diagnostics.OUT_PHASE2 = out_dir / "phase2"
+
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = {}
     for exp in ["243sentences", "384sentences"]:
