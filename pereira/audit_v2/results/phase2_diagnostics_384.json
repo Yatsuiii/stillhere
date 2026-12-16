@@ -1,0 +1,4985 @@
+{
+  "experiment": "384sentences",
+  "n_sentences": 384,
+  "n_stories": 24,
+  "n_subjects": 9,
+  "subjects": [
+    "018",
+    "199",
+    "288",
+    "289",
+    "296",
+    "343",
+    "366",
+    "407",
+    "426"
+  ],
+  "models": [
+    "gpt2",
+    "gpt2-medium",
+    "gpt2-large",
+    "distilgpt2",
+    "roberta-base",
+    "roberta-large",
+    "bert-base-uncased",
+    "gpt2-untrained",
+    "static-wte",
+    "word-count"
+  ],
+  "n_valid_cells_per_subject": 148,
+  "layer_counts": {
+    "gpt2": 13,
+    "gpt2-medium": 25,
+    "gpt2-large": 37,
+    "distilgpt2": 7,
+    "roberta-base": 13,
+    "roberta-large": 25,
+    "bert-base-uncased": 13,
+    "gpt2-untrained": 13,
+    "static-wte": 1,
+    "word-count": 1
+  },
+  "equivalence_checks": {
+    "fast_encode_vs_encode_max_abs_diff": 2.220446049250313e-16,
+    "packed_eval_vs_fast_encode_max_abs_diff": 7.008282842946301e-16
+  },
+  "c2_reproduction": {
+    "seed_0": {
+      "file": "C:\\claude_scratch\\work\\pereira\\stillhere-audit\\pereira\\results\\384sentences\\shuffle_null.npy",
+      "max_abs_diff": 2.0324367189239467e-13,
+      "mean": 0.002181984655474522,
+      "sd": 0.03554364416943165,
+      "max_abs_r": 0.12024004284394132,
+      "frac_abs_gt_005": 0.16516516516516516
+    },
+    "seed_1": {
+      "file": "C:\\claude_scratch\\work\\pereira\\stillhere-audit\\pereira\\results\\384sentences\\shuffle_null_seed1.npy",
+      "max_abs_diff": 4.945956838531274e-13,
+      "mean": 0.01233044628641538,
+      "sd": 0.03250632293617694,
+      "max_abs_r": 0.12990991474563982,
+      "frac_abs_gt_005": 0.1569069069069069
+    },
+    "seed_2": {
+      "file": "C:\\claude_scratch\\work\\pereira\\stillhere-audit\\pereira\\results\\384sentences\\shuffle_null_seed2.npy",
+      "max_abs_diff": 4.1811692996773786e-13,
+      "mean": 0.005365733946809728,
+      "sd": 0.029650878864311905,
+      "max_abs_r": 0.08149160538892905,
+      "frac_abs_gt_005": 0.10585585585585586
+    }
+  },
+  "conditions": {
+    "uniform_row_perm": {
+      "B": 100,
+      "shape": [
+        100,
+        9,
+        10,
+        37
+      ],
+      "global_mean": 0.0004326605991712546,
+      "mc_se": 0.0006963180531119951,
+      "ci_95_normal": [
+        -0.0009321227849282557,
+        0.0017974439832707649
+      ],
+      "ci_95_t": [
+        -0.0009489854855092171,
+        0.0018143066838517262
+      ],
+      "global_bias_gate_threshold": 0.005,
+      "global_bias_gate_pass_positive": true,
+      "global_bias_gate_pass_abs": true,
+      "per_model_layer": {
+        "max_pos_mean": 0.0016682706022447735,
+        "max_pos_cell": {
+          "model": "gpt2-untrained",
+          "layer": 12,
+          "mean": 0.0016682706022447735,
+          "mc_se": 0.0011384726841806422,
+          "gate_threshold": 0.005,
+          "pass_positive": true,
+          "pass_abs": true
+        },
+        "max_abs_mean": 0.0016682706022447735,
+        "max_abs_cell": {
+          "model": "gpt2-untrained",
+          "layer": 12,
+          "mean": 0.0016682706022447735,
+          "mc_se": 0.0011384726841806422,
+          "gate_threshold": 0.005,
+          "pass_positive": true,
+          "pass_abs": true
+        },
+        "n_exceeding_pos_gate": 0,
+        "n_exceeding_abs_gate": 0,
+        "exceeding_pos_cells": [],
+        "bias_gate_pass": true
+      },
+      "per_subject_model_layer_diagnostic": {
+        "max_pos_mean": 0.010127654709677176,
+        "max_abs_mean": 0.010127654709677176,
+        "max_mc_se": 0.004358383668454904
+      },
+      "empirical_sd_all_cells": 0.0317906336069508,
+      "mean_within_seed_sd": 0.030790918945320468,
+      "abs_r_p95": 0.06338730027190208,
+      "abs_r_p99": 0.0850102481658613,
+      "family_wise_max_abs": {
+        "median": 0.0964658179353465,
+        "p95": 0.12962382799825914,
+        "p99": 0.1355802423911292,
+        "mean": 0.09982443747277628,
+        "min": 0.07265523018562915,
+        "max": 0.13879120303046863
+      },
+      "family_wise_max_pos": {
+        "median": 0.091451140005773,
+        "p95": 0.12246136213891291,
+        "p99": 0.1320815094037114,
+        "mean": 0.09381293431159474
+      },
+      "frac_abs_gt_005_mean": 0.11595345345345345,
+      "frac_abs_gt_005_mc_se": 0.0043286438155561,
+      "seed_means": [
+        0.002181984655474522,
+        0.01233044628641538,
+        0.005365733946809728,
+        -0.0051328469680114105,
+        0.0031415948995417655,
+        -0.0018193747636612073,
+        -0.004644885716022082,
+        -0.003661669519049059,
+        0.01929759337650421,
+        0.0005531133092329743,
+        -0.0027488792784807333,
+        -0.00044686451689159636,
+        0.007072216106013595,
+        -0.003858383580068649,
+        0.0031662587808513466,
+        -0.005526361683259598,
+        0.017521037994442348,
+        0.005994671187742071,
+        -0.007294977667305295,
+        -0.008079235153324982,
+        0.0006800856672402501,
+        0.005733293472885488,
+        -0.006390255337823786,
+        0.0007640574065845383,
+        -0.00015490841217154745,
+        0.005237210904337449,
+        0.0057540236178532265,
+        -0.006363939227767491,
+        -0.004255067868845288,
+        0.0026493950025214645,
+        -0.011842548516910606,
+        -0.008110366027498607,
+        -0.0066650222739900004,
+        0.0076580756229556925,
+        -0.008330481015820275,
+        -0.0016741274409538078,
+        -0.007063154396310169,
+        0.009388701849466073,
+        -0.004811314797120133,
+        0.003115536629798003,
+        0.003968793035803522,
+        0.018141038685934766,
+        0.001760440269121946,
+        0.008041240577251335,
+        0.008199896785543512,
+        0.018463093484308416,
+        -0.004918207438340739,
+        0.0023513384834042044,
+        0.010887304043861337,
+        0.012248791188270026,
+        0.0055584772665871,
+        0.010012448333121428,
+        -0.01156222498525443,
+        -0.003115739002667552,
+        -0.010450383377732247,
+        0.003554809402142003,
+        0.00043195142807999503,
+        0.008048270298225588,
+        -0.0008451412873535951,
+        0.0035082028793543005,
+        0.006625178587839288,
+        -0.006009045691860244,
+        0.008118585955337602,
+        0.0041843027193951485,
+        -0.0037546370235593514,
+        -0.005280944330255843,
+        0.0010052136051821971,
+        0.0010476216268265161,
+        -0.013357729795560895,
+        0.0014791090481546423,
+        -0.008822025551785004,
+        -0.004076960022581789,
+        0.0004477844643516992,
+        0.006562325478160726,
+        -0.0011856379775960332,
+        0.0029059697267441653,
+        -0.0021517742292433027,
+        0.002507599379208198,
+        -0.004529244118098602,
+        -0.0008129888045583401,
+        -0.0003637833876399044,
+        -0.00808760367384048,
+        -0.003588572958531607,
+        0.0011393211931474629,
+        -0.013051906265693938,
+        -0.004992928662748077,
+        0.004331347052469204,
+        -0.006452363509998253,
+        0.006329594630916533,
+        0.00403472425542034,
+        0.001085844615821472,
+        -4.0901996583829905e-05,
+        0.006330314854277583,
+        -0.0013126386309915237,
+        -0.00833786245748609,
+        0.00021850080788643678,
+        -0.0003394284974152671,
+        0.0048441310029572705,
+        -0.004028033025237115,
+        -0.012369165100750234
+      ],
+      "npy_path": "C:\\claude_scratch\\work\\pereira\\out_audit\\phase2\\384sentences_uniform_row_perm.npy"
+    },
+    "block_perm": {
+      "B": 100,
+      "shape": [
+        100,
+        9,
+        10,
+        37
+      ],
+      "global_mean": 0.028129710008836968,
+      "mc_se": 0.0008947107355132533,
+      "ci_95_normal": [
+        0.02637607696723099,
+        0.029883343050442945
+      ],
+      "ci_95_t": [
+        0.02635440980066522,
+        0.029905010217008716
+      ],
+      "global_bias_gate_threshold": 0.005,
+      "global_bias_gate_pass_positive": false,
+      "global_bias_gate_pass_abs": false,
+      "per_model_layer": {
+        "max_pos_mean": 0.048948983125984426,
+        "max_pos_cell": {
+          "model": "gpt2-large",
+          "layer": 20,
+          "mean": 0.048948983125984426,
+          "mc_se": 0.0010758561086062245,
+          "gate_threshold": 0.005,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "max_abs_mean": 0.048948983125984426,
+        "max_abs_cell": {
+          "model": "gpt2-large",
+          "layer": 20,
+          "mean": 0.048948983125984426,
+          "mc_se": 0.0010758561086062245,
+          "gate_threshold": 0.005,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "n_exceeding_pos_gate": 143,
+        "n_exceeding_abs_gate": 143,
+        "exceeding_pos_cells": [
+          {
+            "model": "gpt2",
+            "layer": 1,
+            "mean": 0.011405242167092731,
+            "mc_se": 0.0012482728006728478,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 2,
+            "mean": 0.011250503157938694,
+            "mc_se": 0.00126638409862087,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 3,
+            "mean": 0.009132547848755095,
+            "mc_se": 0.0012643484617822095,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 4,
+            "mean": 0.01636397706027885,
+            "mc_se": 0.001240019951215103,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 5,
+            "mean": 0.020048282829675454,
+            "mc_se": 0.0012170708039135809,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 6,
+            "mean": 0.024930211396254284,
+            "mc_se": 0.001214666482677681,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 7,
+            "mean": 0.03490224270802165,
+            "mc_se": 0.0011468725885794562,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 8,
+            "mean": 0.033949835843648114,
+            "mc_se": 0.0012139694815733791,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 9,
+            "mean": 0.03569472740249053,
+            "mc_se": 0.0011927715077722277,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 10,
+            "mean": 0.03391653814885279,
+            "mc_se": 0.0012394632573330508,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 11,
+            "mean": 0.02980573808848201,
+            "mc_se": 0.0012841796668203662,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 12,
+            "mean": 0.023456923853933234,
+            "mc_se": 0.001365769717707328,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 1,
+            "mean": 0.006671036997335248,
+            "mc_se": 0.0012196945138088955,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 2,
+            "mean": 0.009391234622359,
+            "mc_se": 0.0012419983835304015,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 3,
+            "mean": 0.012020262119283294,
+            "mc_se": 0.0012749504257886202,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 4,
+            "mean": 0.01198624982783019,
+            "mc_se": 0.0012608204863453483,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 5,
+            "mean": 0.015608113081085236,
+            "mc_se": 0.0011888355168586649,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 6,
+            "mean": 0.01695530310948405,
+            "mc_se": 0.001124478413324411,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 7,
+            "mean": 0.019051350600143666,
+            "mc_se": 0.00111700318530624,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 8,
+            "mean": 0.025940817831407004,
+            "mc_se": 0.0011404403726017261,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 9,
+            "mean": 0.03314860784246668,
+            "mc_se": 0.001119956201873945,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 10,
+            "mean": 0.03651322987163886,
+            "mc_se": 0.0011173436196150921,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 11,
+            "mean": 0.039503315459877106,
+            "mc_se": 0.001115386263970752,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 12,
+            "mean": 0.04433407351583059,
+            "mc_se": 0.001096042751318774,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 13,
+            "mean": 0.04568409424052585,
+            "mc_se": 0.0011121031382780842,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 14,
+            "mean": 0.04568217803179391,
+            "mc_se": 0.0011205463978798398,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 15,
+            "mean": 0.043188551085065,
+            "mc_se": 0.0011718487778922247,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 16,
+            "mean": 0.04238736745563822,
+            "mc_se": 0.0011631499590322501,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 17,
+            "mean": 0.040388978048699856,
+            "mc_se": 0.0011804078939390869,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 18,
+            "mean": 0.03846967806450103,
+            "mc_se": 0.0011989808829359632,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 19,
+            "mean": 0.037527371164949225,
+            "mc_se": 0.0012111200318759016,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 20,
+            "mean": 0.035394278864365664,
+            "mc_se": 0.0012301222509809554,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 21,
+            "mean": 0.03282164980576201,
+            "mc_se": 0.0012531823674499243,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 22,
+            "mean": 0.030127451300696082,
+            "mc_se": 0.0013065958591973554,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 23,
+            "mean": 0.02745399903130978,
+            "mc_se": 0.0013455917260929923,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 24,
+            "mean": 0.024160426412648248,
+            "mc_se": 0.0013574460138835983,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 1,
+            "mean": 0.010481005793324732,
+            "mc_se": 0.0012467317584451657,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 2,
+            "mean": 0.011971480966874826,
+            "mc_se": 0.00117927451787434,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 3,
+            "mean": 0.013254904460325631,
+            "mc_se": 0.0011708039508832391,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 4,
+            "mean": 0.01280079999163486,
+            "mc_se": 0.001179897426848518,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 5,
+            "mean": 0.011857611453625872,
+            "mc_se": 0.0012219407058950776,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 6,
+            "mean": 0.012094788473732783,
+            "mc_se": 0.0012126624446981145,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 7,
+            "mean": 0.012471089248724058,
+            "mc_se": 0.0012097761996050205,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 8,
+            "mean": 0.014686101337769058,
+            "mc_se": 0.0011762958525691717,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 9,
+            "mean": 0.015919409716300043,
+            "mc_se": 0.0011847461169236756,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 10,
+            "mean": 0.0178570227338657,
+            "mc_se": 0.0011825082853863672,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 11,
+            "mean": 0.021385734502062447,
+            "mc_se": 0.0011722627724343286,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 12,
+            "mean": 0.02385638169719156,
+            "mc_se": 0.001164877829050966,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 13,
+            "mean": 0.026665756319295558,
+            "mc_se": 0.0011487324965648625,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 14,
+            "mean": 0.029665191306927262,
+            "mc_se": 0.001137310667243058,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 15,
+            "mean": 0.03425327635849106,
+            "mc_se": 0.0011334949542000585,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 16,
+            "mean": 0.03833110072497517,
+            "mc_se": 0.0011162563428823006,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 17,
+            "mean": 0.04313090503811041,
+            "mc_se": 0.0010940135995731995,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 18,
+            "mean": 0.04591946922841236,
+            "mc_se": 0.0010974470851872415,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 19,
+            "mean": 0.04813647571987874,
+            "mc_se": 0.0010999290568905191,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 20,
+            "mean": 0.048948983125984426,
+            "mc_se": 0.0010758561086062245,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 21,
+            "mean": 0.04885053272731663,
+            "mc_se": 0.0011003397685927455,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 22,
+            "mean": 0.047690985183926254,
+            "mc_se": 0.0011105035655814153,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 23,
+            "mean": 0.04666810446266439,
+            "mc_se": 0.0011346977263038364,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 24,
+            "mean": 0.04557459218921732,
+            "mc_se": 0.0011559289764670765,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 25,
+            "mean": 0.044435936057995805,
+            "mc_se": 0.0011464226518883315,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 26,
+            "mean": 0.04299687233968174,
+            "mc_se": 0.001203060583415801,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 27,
+            "mean": 0.0418050206478878,
+            "mc_se": 0.00121805772582252,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 28,
+            "mean": 0.04148714741783222,
+            "mc_se": 0.0012213002090098904,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 29,
+            "mean": 0.03991678684400082,
+            "mc_se": 0.001244821362593315,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 30,
+            "mean": 0.039193942985774,
+            "mc_se": 0.0012639468946244333,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 31,
+            "mean": 0.03720165752207277,
+            "mc_se": 0.0012784717008054018,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 32,
+            "mean": 0.034808892824415474,
+            "mc_se": 0.0013099689949037934,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 33,
+            "mean": 0.034119576843135935,
+            "mc_se": 0.00131126848548509,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 34,
+            "mean": 0.03286686588926977,
+            "mc_se": 0.0013297470404495732,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 35,
+            "mean": 0.032009945100192276,
+            "mc_se": 0.0013432019158066684,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 36,
+            "mean": 0.03153000762882874,
+            "mc_se": 0.001318537564325218,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 1,
+            "mean": 0.015231064672950984,
+            "mc_se": 0.0012686983600102267,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 2,
+            "mean": 0.013676785108247618,
+            "mc_se": 0.001243916025097891,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 3,
+            "mean": 0.021525554306697545,
+            "mc_se": 0.0012214968433540332,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 4,
+            "mean": 0.02399959534554043,
+            "mc_se": 0.0012586608040082293,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 5,
+            "mean": 0.02404635037389551,
+            "mc_se": 0.0013235762247335292,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 6,
+            "mean": 0.017816904420979152,
+            "mc_se": 0.0013927124012118794,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 0,
+            "mean": 0.02965918815178179,
+            "mc_se": 0.0011059783022508807,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 1,
+            "mean": 0.025787083793564442,
+            "mc_se": 0.001245397180886049,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 2,
+            "mean": 0.02819513720943466,
+            "mc_se": 0.001206830130365154,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 3,
+            "mean": 0.02663636688998777,
+            "mc_se": 0.0012691501398541672,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 4,
+            "mean": 0.027412582691828658,
+            "mc_se": 0.0012888013210213703,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 5,
+            "mean": 0.03206191258205433,
+            "mc_se": 0.0012415709075040097,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 6,
+            "mean": 0.038073183517933054,
+            "mc_se": 0.0011116274200461734,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 7,
+            "mean": 0.039450552993502426,
+            "mc_se": 0.0010390901580301947,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 8,
+            "mean": 0.040792627378234254,
+            "mc_se": 0.0010286433397817,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 9,
+            "mean": 0.039743679770379695,
+            "mc_se": 0.0010727282160127203,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 10,
+            "mean": 0.038246922543237936,
+            "mc_se": 0.0011319629813739108,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 11,
+            "mean": 0.03407015808268062,
+            "mc_se": 0.0011941726481214637,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 12,
+            "mean": 0.03347607917385568,
+            "mc_se": 0.0010721264400730334,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 0,
+            "mean": 0.03075827844785328,
+            "mc_se": 0.0010386350088920546,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 1,
+            "mean": 0.0184991266141758,
+            "mc_se": 0.0012388147240458996,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 2,
+            "mean": 0.024978106090300226,
+            "mc_se": 0.0011565588255572864,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 3,
+            "mean": 0.026970693602084195,
+            "mc_se": 0.001212848202197339,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 4,
+            "mean": 0.028091004707187298,
+            "mc_se": 0.001196847656652371,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 5,
+            "mean": 0.026483716177080067,
+            "mc_se": 0.0012821464675788668,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 6,
+            "mean": 0.027958738260990264,
+            "mc_se": 0.0013053888357384164,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 7,
+            "mean": 0.027931138726429015,
+            "mc_se": 0.001242053888492406,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 8,
+            "mean": 0.029150244796251203,
+            "mc_se": 0.0013035592712775644,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 9,
+            "mean": 0.03272252952937061,
+            "mc_se": 0.0012921479659709794,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 10,
+            "mean": 0.030068746101925434,
+            "mc_se": 0.0013698440258566097,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 11,
+            "mean": 0.030118929785861285,
+            "mc_se": 0.0013475247301590971,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 12,
+            "mean": 0.03264495030716438,
+            "mc_se": 0.001294874621677698,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 13,
+            "mean": 0.03432169584989449,
+            "mc_se": 0.001263685401090642,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 14,
+            "mean": 0.037428636485061166,
+            "mc_se": 0.0012015014201084751,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 15,
+            "mean": 0.0392774932834388,
+            "mc_se": 0.0011583283857618519,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 16,
+            "mean": 0.038517901114881514,
+            "mc_se": 0.0012014568044534351,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 17,
+            "mean": 0.03837577839131911,
+            "mc_se": 0.0011980949574842586,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 18,
+            "mean": 0.04111235548059014,
+            "mc_se": 0.0011477572861912735,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 19,
+            "mean": 0.039705281896445455,
+            "mc_se": 0.0011287826251843477,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 20,
+            "mean": 0.04016213371166724,
+            "mc_se": 0.0011056438722333443,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 21,
+            "mean": 0.037486904960486914,
+            "mc_se": 0.0011259268057998047,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 22,
+            "mean": 0.03686898385330826,
+            "mc_se": 0.0011470467334974582,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 23,
+            "mean": 0.035782582537165986,
+            "mc_se": 0.0011705183094164275,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 24,
+            "mean": 0.03339595987845263,
+            "mc_se": 0.0011539477588518863,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 0,
+            "mean": 0.03155642551650761,
+            "mc_se": 0.0010618211552761068,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 1,
+            "mean": 0.023936671726995592,
+            "mc_se": 0.0012619593970069982,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 2,
+            "mean": 0.024269112177196534,
+            "mc_se": 0.0012701720984752908,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 3,
+            "mean": 0.026311358915440293,
+            "mc_se": 0.0012222217479033303,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 4,
+            "mean": 0.02769196279676372,
+            "mc_se": 0.0012524220307922984,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 5,
+            "mean": 0.028863905604197288,
+            "mc_se": 0.0012629045493030011,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 6,
+            "mean": 0.033312573358202466,
+            "mc_se": 0.0012279389406078178,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 7,
+            "mean": 0.03497381585599599,
+            "mc_se": 0.0011317232498740304,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 8,
+            "mean": 0.03908727062588983,
+            "mc_se": 0.0010842823012535033,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 9,
+            "mean": 0.039657671479091904,
+            "mc_se": 0.0011049321100336398,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 10,
+            "mean": 0.0347903441262941,
+            "mc_se": 0.001182206626071246,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 11,
+            "mean": 0.03322910256523237,
+            "mc_se": 0.0011885428043923107,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 12,
+            "mean": 0.030463248468423538,
+            "mc_se": 0.0011733131029348814,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 1,
+            "mean": 0.006091442756905044,
+            "mc_se": 0.0011266018104641134,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 2,
+            "mean": 0.011332685494849481,
+            "mc_se": 0.0011021854143509874,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 3,
+            "mean": 0.014790806764427615,
+            "mc_se": 0.0010618881209488007,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 4,
+            "mean": 0.01785779171169415,
+            "mc_se": 0.0010535986621630655,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 5,
+            "mean": 0.019079407138241796,
+            "mc_se": 0.0010660678027784418,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 6,
+            "mean": 0.01966452278276895,
+            "mc_se": 0.0010682484259440506,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 7,
+            "mean": 0.02065126979794355,
+            "mc_se": 0.0010607713092312216,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 8,
+            "mean": 0.02041521968425818,
+            "mc_se": 0.001046930850624485,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 9,
+            "mean": 0.02062487965679173,
+            "mc_se": 0.0010380938640581784,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 10,
+            "mean": 0.0202716340068185,
+            "mc_se": 0.0010257544829417847,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 11,
+            "mean": 0.020586465321186603,
+            "mc_se": 0.0010185974303423093,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 12,
+            "mean": 0.021029707118268067,
+            "mc_se": 0.001035527055383168,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "static-wte",
+            "layer": 0,
+            "mean": 0.026608892082467937,
+            "mc_se": 0.0011729047468261337,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "word-count",
+            "layer": 0,
+            "mean": 0.005322384126417422,
+            "mc_se": 0.0011389283973193857,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          }
+        ],
+        "bias_gate_pass": false
+      },
+      "per_subject_model_layer_diagnostic": {
+        "max_pos_mean": 0.12203410434089973,
+        "max_abs_mean": 0.12203410434089973,
+        "max_mc_se": 0.005095310538233607
+      },
+      "empirical_sd_all_cells": 0.04620828153412431,
+      "mean_within_seed_sd": 0.044841826000623745,
+      "abs_r_p95": 0.11091587323398558,
+      "abs_r_p99": 0.14397944303645582,
+      "family_wise_max_abs": {
+        "median": 0.15142822797398064,
+        "p95": 0.19239545966151467,
+        "p99": 0.2063168908900097,
+        "mean": 0.15282645037236536,
+        "min": 0.10750588075203246,
+        "max": 0.24891903619468617
+      },
+      "family_wise_max_pos": {
+        "median": 0.15142822797398064,
+        "p95": 0.19239545966151467,
+        "p99": 0.2063168908900097,
+        "mean": 0.15269388037802523
+      },
+      "frac_abs_gt_005_mean": 0.3262012012012012,
+      "frac_abs_gt_005_mc_se": 0.007186596074196019,
+      "seed_means": [
+        0.021685669941536822,
+        0.03890443500795276,
+        0.027272104100613866,
+        0.015920339006313622,
+        0.00315026776251433,
+        0.038569946135176676,
+        0.037322760999845495,
+        0.02000396534405398,
+        0.028029210029178964,
+        0.023703532610359075,
+        0.03214176753836592,
+        0.03539370663903299,
+        0.03693473603059702,
+        0.033837243008408,
+        0.020654128978095203,
+        0.03256813334322277,
+        0.027708291735960948,
+        0.035681415200058804,
+        0.049293127076497044,
+        0.027988525222729398,
+        0.03593108446183099,
+        0.02286837087698736,
+        0.019901274162996783,
+        0.020922438466112966,
+        0.025064585555812615,
+        0.03131263411047362,
+        0.018813783778493604,
+        0.030696095346179994,
+        0.022988338300349485,
+        0.025630253038235802,
+        0.018633018352304815,
+        0.032849919460963106,
+        0.027547497580309038,
+        0.029495554855685512,
+        0.01840550698557656,
+        0.030354696231938545,
+        0.03838967307243561,
+        0.025032622770490277,
+        0.025559033631625584,
+        0.03280794763476144,
+        0.034276978540558715,
+        0.026579058712148346,
+        0.03001743110976863,
+        0.03056637637080005,
+        0.030679026142825985,
+        0.02566840908545883,
+        0.02902548584896903,
+        0.010817661338297301,
+        0.04766179558175248,
+        0.04131247982742082,
+        0.020696050818760556,
+        0.03409430590007012,
+        0.03763712333101643,
+        0.023149596261575187,
+        0.007034635050267831,
+        0.025315598849057465,
+        0.04413968592427021,
+        0.046460669444550566,
+        0.027963273753935043,
+        0.019965044011306932,
+        0.016834584175179284,
+        0.03520486458123793,
+        0.0405621070068505,
+        0.027087261503291642,
+        0.031079479306345068,
+        0.0289232592407586,
+        0.035155849102134845,
+        0.04372739406767893,
+        0.01231071096335164,
+        0.026819797192652955,
+        0.023691913551839704,
+        0.020982474566475253,
+        0.023314346370034513,
+        0.014584801783644243,
+        0.031619907567092514,
+        0.029051193482698103,
+        0.03245635702459938,
+        0.015496510520121565,
+        0.02969522808903817,
+        0.022689070076259577,
+        0.025752801909851606,
+        0.02052515612230506,
+        0.02782332489981332,
+        0.035114358558667236,
+        0.03338173149649738,
+        0.025873866619834464,
+        0.026194581141260755,
+        0.022974646723607408,
+        0.02392672572243598,
+        0.013797954469758648,
+        0.02905780364818055,
+        0.04814437357326865,
+        0.028428275488335684,
+        0.02513531879849959,
+        0.042988016529474905,
+        0.04546099955451269,
+        0.027744746987623782,
+        0.018890596852780276,
+        0.0150617507091706,
+        0.022378540619645823
+      ],
+      "npy_path": "C:\\claude_scratch\\work\\pereira\\out_audit\\phase2\\384sentences_block_perm.npy"
+    },
+    "passage_block_perm": {
+      "B": 20,
+      "shape": [
+        20,
+        9,
+        10,
+        37
+      ],
+      "global_mean": 0.02715703260180738,
+      "mc_se": 0.0024227175978940446,
+      "ci_95_normal": [
+        0.022408506109935052,
+        0.0319055590936797
+      ],
+      "ci_95_t": [
+        0.022086226392376826,
+        0.03222783881123793
+      ],
+      "global_bias_gate_threshold": 0.007268152793682134,
+      "global_bias_gate_pass_positive": false,
+      "global_bias_gate_pass_abs": false,
+      "per_model_layer": {
+        "max_pos_mean": 0.04729648253141848,
+        "max_pos_cell": {
+          "model": "gpt2-large",
+          "layer": 20,
+          "mean": 0.04729648253141848,
+          "mc_se": 0.0028714906207031464,
+          "gate_threshold": 0.00861447186210944,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "max_abs_mean": 0.04729648253141848,
+        "max_abs_cell": {
+          "model": "gpt2-large",
+          "layer": 20,
+          "mean": 0.04729648253141848,
+          "mc_se": 0.0028714906207031464,
+          "gate_threshold": 0.00861447186210944,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "n_exceeding_pos_gate": 134,
+        "n_exceeding_abs_gate": 134,
+        "exceeding_pos_cells": [
+          {
+            "model": "gpt2",
+            "layer": 4,
+            "mean": 0.01526292313784551,
+            "mc_se": 0.0036904708245789905,
+            "gate_threshold": 0.011071412473736972,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 5,
+            "mean": 0.021145724113791325,
+            "mc_se": 0.003209419743804496,
+            "gate_threshold": 0.00962825923141349,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 6,
+            "mean": 0.025778423786211802,
+            "mc_se": 0.0030748656479547038,
+            "gate_threshold": 0.009224596943864112,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 7,
+            "mean": 0.0341480873638549,
+            "mc_se": 0.0031624130878812827,
+            "gate_threshold": 0.009487239263643848,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 8,
+            "mean": 0.03391680580115075,
+            "mc_se": 0.003155394839780554,
+            "gate_threshold": 0.009466184519341662,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 9,
+            "mean": 0.035944769215695685,
+            "mc_se": 0.003001295091981591,
+            "gate_threshold": 0.009003885275944774,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 10,
+            "mean": 0.033675988619655386,
+            "mc_se": 0.0030248657373951036,
+            "gate_threshold": 0.009074597212185311,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 11,
+            "mean": 0.030354999859292093,
+            "mc_se": 0.0028398531109188455,
+            "gate_threshold": 0.008519559332756537,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 12,
+            "mean": 0.02408159587440164,
+            "mc_se": 0.002865781603367176,
+            "gate_threshold": 0.008597344810101527,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 5,
+            "mean": 0.014280001125015629,
+            "mc_se": 0.003946851829819432,
+            "gate_threshold": 0.011840555489458296,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 6,
+            "mean": 0.016641266124595253,
+            "mc_se": 0.003674963466203303,
+            "gate_threshold": 0.011024890398609908,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 7,
+            "mean": 0.018531957221393117,
+            "mc_se": 0.0036908553709409852,
+            "gate_threshold": 0.011072566112822955,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 8,
+            "mean": 0.02642293605323718,
+            "mc_se": 0.003282995589648605,
+            "gate_threshold": 0.009848986768945816,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 9,
+            "mean": 0.03361348614798264,
+            "mc_se": 0.0030866525596742883,
+            "gate_threshold": 0.009259957679022865,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 10,
+            "mean": 0.03718870273728019,
+            "mc_se": 0.002971790074541652,
+            "gate_threshold": 0.008915370223624956,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 11,
+            "mean": 0.03923251728019943,
+            "mc_se": 0.002688445033759698,
+            "gate_threshold": 0.008065335101279094,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 12,
+            "mean": 0.04416926636112119,
+            "mc_se": 0.002510955020083651,
+            "gate_threshold": 0.007532865060250953,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 13,
+            "mean": 0.04492629932372812,
+            "mc_se": 0.002656432083189821,
+            "gate_threshold": 0.007969296249569463,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 14,
+            "mean": 0.04456678891438741,
+            "mc_se": 0.0026253134883710595,
+            "gate_threshold": 0.007875940465113179,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 15,
+            "mean": 0.042634177171579385,
+            "mc_se": 0.0029918445285106498,
+            "gate_threshold": 0.00897553358553195,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 16,
+            "mean": 0.041701079792376576,
+            "mc_se": 0.003027747115961712,
+            "gate_threshold": 0.009083241347885136,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 17,
+            "mean": 0.039899282957572356,
+            "mc_se": 0.003134323728097558,
+            "gate_threshold": 0.009402971184292674,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 18,
+            "mean": 0.03893774876659017,
+            "mc_se": 0.0030870069222409687,
+            "gate_threshold": 0.009261020766722906,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 19,
+            "mean": 0.0382824140325139,
+            "mc_se": 0.0029668708960779353,
+            "gate_threshold": 0.008900612688233805,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 20,
+            "mean": 0.03647371705852161,
+            "mc_se": 0.0030141325744097833,
+            "gate_threshold": 0.00904239772322935,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 21,
+            "mean": 0.03433774718768231,
+            "mc_se": 0.003056976486307308,
+            "gate_threshold": 0.009170929458921924,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 22,
+            "mean": 0.03163197681136394,
+            "mc_se": 0.002936784651698147,
+            "gate_threshold": 0.008810353955094441,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 23,
+            "mean": 0.029854224198358405,
+            "mc_se": 0.0029425962675369254,
+            "gate_threshold": 0.008827788802610776,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 24,
+            "mean": 0.026365615478595655,
+            "mc_se": 0.0031127747220987875,
+            "gate_threshold": 0.009338324166296362,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 1,
+            "mean": 0.010135917467873724,
+            "mc_se": 0.003156079200385127,
+            "gate_threshold": 0.00946823760115538,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 2,
+            "mean": 0.012272526199615604,
+            "mc_se": 0.0030287664602519043,
+            "gate_threshold": 0.009086299380755712,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 3,
+            "mean": 0.012040305713707747,
+            "mc_se": 0.0033264836635131826,
+            "gate_threshold": 0.009979450990539547,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 4,
+            "mean": 0.01227373408346412,
+            "mc_se": 0.00352610099129588,
+            "gate_threshold": 0.01057830297388764,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 5,
+            "mean": 0.011525659527943911,
+            "mc_se": 0.0035689419200038326,
+            "gate_threshold": 0.010706825760011498,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 6,
+            "mean": 0.012409502028447605,
+            "mc_se": 0.0037936637058841403,
+            "gate_threshold": 0.01138099111765242,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 7,
+            "mean": 0.01274191871636213,
+            "mc_se": 0.003771925804183569,
+            "gate_threshold": 0.011315777412550706,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 8,
+            "mean": 0.0142886115844558,
+            "mc_se": 0.003800923973165931,
+            "gate_threshold": 0.011402771919497793,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 9,
+            "mean": 0.01579752776978695,
+            "mc_se": 0.0038968215048202606,
+            "gate_threshold": 0.011690464514460782,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 10,
+            "mean": 0.01749387795059545,
+            "mc_se": 0.003923834997647208,
+            "gate_threshold": 0.011771504992941623,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 11,
+            "mean": 0.022094332156527664,
+            "mc_se": 0.003826607980279596,
+            "gate_threshold": 0.011479823940838787,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 12,
+            "mean": 0.02372529324220123,
+            "mc_se": 0.003713036020437526,
+            "gate_threshold": 0.011139108061312578,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 13,
+            "mean": 0.026470927619658413,
+            "mc_se": 0.0036842787176134114,
+            "gate_threshold": 0.011052836152840233,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 14,
+            "mean": 0.028902869094321992,
+            "mc_se": 0.0033915319438512274,
+            "gate_threshold": 0.010174595831553682,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 15,
+            "mean": 0.03291751215213741,
+            "mc_se": 0.00322468136541771,
+            "gate_threshold": 0.00967404409625313,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 16,
+            "mean": 0.03702213812990485,
+            "mc_se": 0.0031968514613227037,
+            "gate_threshold": 0.009590554383968112,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 17,
+            "mean": 0.04127008147083016,
+            "mc_se": 0.0027727052042693396,
+            "gate_threshold": 0.008318115612808019,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 18,
+            "mean": 0.04362273722605363,
+            "mc_se": 0.002730653599583067,
+            "gate_threshold": 0.008191960798749202,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 19,
+            "mean": 0.04666640671597242,
+            "mc_se": 0.002748037119651336,
+            "gate_threshold": 0.008244111358954009,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 20,
+            "mean": 0.04729648253141848,
+            "mc_se": 0.0028714906207031464,
+            "gate_threshold": 0.00861447186210944,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 21,
+            "mean": 0.04689497758921815,
+            "mc_se": 0.0027747652392424234,
+            "gate_threshold": 0.00832429571772727,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 22,
+            "mean": 0.04631062301040837,
+            "mc_se": 0.0028379834549249654,
+            "gate_threshold": 0.008513950364774897,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 23,
+            "mean": 0.045175055287047405,
+            "mc_se": 0.0029665772587133587,
+            "gate_threshold": 0.008899731776140077,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 24,
+            "mean": 0.04477861118388283,
+            "mc_se": 0.0030479030128068743,
+            "gate_threshold": 0.009143709038420622,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 25,
+            "mean": 0.044018296702463135,
+            "mc_se": 0.0030143895244789803,
+            "gate_threshold": 0.009043168573436941,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 26,
+            "mean": 0.04300843260898822,
+            "mc_se": 0.0029705083417588462,
+            "gate_threshold": 0.008911525025276538,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 27,
+            "mean": 0.04209278057616159,
+            "mc_se": 0.0031652361620457575,
+            "gate_threshold": 0.009495708486137273,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 28,
+            "mean": 0.041662210516171,
+            "mc_se": 0.0031454106395925703,
+            "gate_threshold": 0.00943623191877771,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 29,
+            "mean": 0.0401393895186395,
+            "mc_se": 0.003141830678386542,
+            "gate_threshold": 0.009425492035159626,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 30,
+            "mean": 0.039328285006196326,
+            "mc_se": 0.0030411603421747974,
+            "gate_threshold": 0.009123481026524393,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 31,
+            "mean": 0.037642688590445395,
+            "mc_se": 0.0029758093700582976,
+            "gate_threshold": 0.008927428110174893,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 32,
+            "mean": 0.03556797952647579,
+            "mc_se": 0.0029774522566094535,
+            "gate_threshold": 0.00893235676982836,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 33,
+            "mean": 0.03470895149079023,
+            "mc_se": 0.002901999529851841,
+            "gate_threshold": 0.008705998589555522,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 34,
+            "mean": 0.033441234396029605,
+            "mc_se": 0.002833918709182415,
+            "gate_threshold": 0.008501756127547245,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 35,
+            "mean": 0.03255028879221348,
+            "mc_se": 0.002788966693354311,
+            "gate_threshold": 0.008366900080062932,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 36,
+            "mean": 0.03225687323514132,
+            "mc_se": 0.0028318898383684296,
+            "gate_threshold": 0.008495669515105289,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 1,
+            "mean": 0.010422269383191216,
+            "mc_se": 0.0033910028462531563,
+            "gate_threshold": 0.010173008538759468,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 2,
+            "mean": 0.013312605660886304,
+            "mc_se": 0.0035868115428656215,
+            "gate_threshold": 0.010760434628596865,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 3,
+            "mean": 0.02297391647992925,
+            "mc_se": 0.0034250894181937666,
+            "gate_threshold": 0.0102752682545813,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 4,
+            "mean": 0.026990393411014568,
+            "mc_se": 0.0040133790744801175,
+            "gate_threshold": 0.012040137223440352,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 5,
+            "mean": 0.025819835694273548,
+            "mc_se": 0.0037389324915763147,
+            "gate_threshold": 0.011216797474728944,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 6,
+            "mean": 0.01975808274392018,
+            "mc_se": 0.0035712287359355886,
+            "gate_threshold": 0.010713686207806765,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 0,
+            "mean": 0.027124562544291263,
+            "mc_se": 0.0030027075118222355,
+            "gate_threshold": 0.009008122535466706,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 1,
+            "mean": 0.024038225166263666,
+            "mc_se": 0.003175713301120736,
+            "gate_threshold": 0.009527139903362208,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 2,
+            "mean": 0.02642709130031391,
+            "mc_se": 0.0031852203642577146,
+            "gate_threshold": 0.009555661092773143,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 3,
+            "mean": 0.0238153936992076,
+            "mc_se": 0.0030063638728785517,
+            "gate_threshold": 0.009019091618635655,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 4,
+            "mean": 0.02652645182764902,
+            "mc_se": 0.003113962270107971,
+            "gate_threshold": 0.009341886810323913,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 5,
+            "mean": 0.03049981566636442,
+            "mc_se": 0.003113538894007011,
+            "gate_threshold": 0.009340616682021033,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 6,
+            "mean": 0.03765134053120499,
+            "mc_se": 0.002894852234231391,
+            "gate_threshold": 0.008684556702694173,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 7,
+            "mean": 0.03961446763696318,
+            "mc_se": 0.0028915474429546647,
+            "gate_threshold": 0.008674642328863995,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 8,
+            "mean": 0.04095874466330397,
+            "mc_se": 0.002831270684162788,
+            "gate_threshold": 0.008493812052488364,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 9,
+            "mean": 0.03882892559893686,
+            "mc_se": 0.002647261352291852,
+            "gate_threshold": 0.007941784056875557,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 10,
+            "mean": 0.03804556274345866,
+            "mc_se": 0.0024374979662186267,
+            "gate_threshold": 0.00731249389865588,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 11,
+            "mean": 0.03307832276864377,
+            "mc_se": 0.0025248102537457477,
+            "gate_threshold": 0.007574430761237243,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 12,
+            "mean": 0.031109918367385653,
+            "mc_se": 0.0022471695887109383,
+            "gate_threshold": 0.006741508766132815,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 0,
+            "mean": 0.027556063352786632,
+            "mc_se": 0.0031173192332766874,
+            "gate_threshold": 0.009351957699830063,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 1,
+            "mean": 0.01929621324166728,
+            "mc_se": 0.0032591626856626546,
+            "gate_threshold": 0.009777488056987964,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 2,
+            "mean": 0.024427868036963476,
+            "mc_se": 0.003330996091704037,
+            "gate_threshold": 0.009992988275112111,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 3,
+            "mean": 0.026694526683536546,
+            "mc_se": 0.002989471616041415,
+            "gate_threshold": 0.008968414848124245,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 4,
+            "mean": 0.027545470803685197,
+            "mc_se": 0.0028954802556902153,
+            "gate_threshold": 0.008686440767070647,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 5,
+            "mean": 0.02568510020265912,
+            "mc_se": 0.002988470922782464,
+            "gate_threshold": 0.008965412768347392,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 6,
+            "mean": 0.02587269550903436,
+            "mc_se": 0.0031201068809898736,
+            "gate_threshold": 0.00936032064296962,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 7,
+            "mean": 0.026438172407743005,
+            "mc_se": 0.002936765031684908,
+            "gate_threshold": 0.008810295095054724,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 8,
+            "mean": 0.02901991320905025,
+            "mc_se": 0.00288061283950671,
+            "gate_threshold": 0.00864183851852013,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 9,
+            "mean": 0.03207134571754878,
+            "mc_se": 0.0030036970862952306,
+            "gate_threshold": 0.009011091258885691,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 10,
+            "mean": 0.03077048053399343,
+            "mc_se": 0.002804619121090225,
+            "gate_threshold": 0.008413857363270674,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 11,
+            "mean": 0.03087935711260976,
+            "mc_se": 0.0028205253305783017,
+            "gate_threshold": 0.008461575991734905,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 12,
+            "mean": 0.033047788179242185,
+            "mc_se": 0.0029599351346742404,
+            "gate_threshold": 0.00887980540402272,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 13,
+            "mean": 0.03450518978862065,
+            "mc_se": 0.0029869147979361952,
+            "gate_threshold": 0.008960744393808586,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 14,
+            "mean": 0.03819151654514345,
+            "mc_se": 0.003153754977186117,
+            "gate_threshold": 0.009461264931558352,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 15,
+            "mean": 0.03946588530216811,
+            "mc_se": 0.0031591426417349406,
+            "gate_threshold": 0.009477427925204823,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 16,
+            "mean": 0.03954734292375855,
+            "mc_se": 0.003037428573562429,
+            "gate_threshold": 0.009112285720687287,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 17,
+            "mean": 0.03973650463611264,
+            "mc_se": 0.0027958714159372613,
+            "gate_threshold": 0.008387614247811783,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 18,
+            "mean": 0.041880545335317064,
+            "mc_se": 0.0027786612650812625,
+            "gate_threshold": 0.008335983795243787,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 19,
+            "mean": 0.039769565067777284,
+            "mc_se": 0.0026649838707479834,
+            "gate_threshold": 0.00799495161224395,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 20,
+            "mean": 0.039879348568933194,
+            "mc_se": 0.0025345950472477822,
+            "gate_threshold": 0.007603785141743346,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 21,
+            "mean": 0.03729504388800146,
+            "mc_se": 0.0025234725956486646,
+            "gate_threshold": 0.007570417786945994,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 22,
+            "mean": 0.036715061022164645,
+            "mc_se": 0.0025583936873972905,
+            "gate_threshold": 0.007675181062191871,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 23,
+            "mean": 0.035332411807915895,
+            "mc_se": 0.002524923773347039,
+            "gate_threshold": 0.007574771320041116,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 24,
+            "mean": 0.032340178509393885,
+            "mc_se": 0.0021015800572482704,
+            "gate_threshold": 0.006304740171744811,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 0,
+            "mean": 0.026767009285529386,
+            "mc_se": 0.0027510215423368627,
+            "gate_threshold": 0.008253064627010588,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 1,
+            "mean": 0.02134054560509346,
+            "mc_se": 0.0028893847973945137,
+            "gate_threshold": 0.008668154392183542,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 2,
+            "mean": 0.02191556135671293,
+            "mc_se": 0.002837814771687512,
+            "gate_threshold": 0.008513444315062537,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 3,
+            "mean": 0.024673841347859576,
+            "mc_se": 0.0026738055090280793,
+            "gate_threshold": 0.008021416527084237,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 4,
+            "mean": 0.026396476267050124,
+            "mc_se": 0.002678302747021724,
+            "gate_threshold": 0.008034908241065172,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 5,
+            "mean": 0.029080272465305545,
+            "mc_se": 0.0027890519877043487,
+            "gate_threshold": 0.008367155963113045,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 6,
+            "mean": 0.033548223244270994,
+            "mc_se": 0.0028540282489818453,
+            "gate_threshold": 0.008562084746945536,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 7,
+            "mean": 0.0340847781735112,
+            "mc_se": 0.0028841879448129773,
+            "gate_threshold": 0.008652563834438931,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 8,
+            "mean": 0.03828343181759845,
+            "mc_se": 0.0025085474365260482,
+            "gate_threshold": 0.007525642309578145,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 9,
+            "mean": 0.038229462984437454,
+            "mc_se": 0.0024643198690351025,
+            "gate_threshold": 0.007392959607105308,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 10,
+            "mean": 0.03257790762120979,
+            "mc_se": 0.0026294438290168027,
+            "gate_threshold": 0.007888331487050409,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 11,
+            "mean": 0.03090540868530179,
+            "mc_se": 0.0025372140868967037,
+            "gate_threshold": 0.007611642260690111,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 12,
+            "mean": 0.027236623980638013,
+            "mc_se": 0.002712841354231681,
+            "gate_threshold": 0.008138524062695043,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 2,
+            "mean": 0.00722229876730848,
+            "mc_se": 0.002381270443742054,
+            "gate_threshold": 0.007143811331226162,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 3,
+            "mean": 0.010591884017835836,
+            "mc_se": 0.002222343950304568,
+            "gate_threshold": 0.006667031850913704,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 4,
+            "mean": 0.01258654067244557,
+            "mc_se": 0.0020195029840100512,
+            "gate_threshold": 0.006058508952030153,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 5,
+            "mean": 0.014004538984571619,
+            "mc_se": 0.0020870766385275206,
+            "gate_threshold": 0.006261229915582561,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 6,
+            "mean": 0.01478403820191565,
+            "mc_se": 0.0022177822975860875,
+            "gate_threshold": 0.006653346892758262,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 7,
+            "mean": 0.015993874577565997,
+            "mc_se": 0.0022929547185486696,
+            "gate_threshold": 0.006878864155646008,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 8,
+            "mean": 0.016242705676505573,
+            "mc_se": 0.0023522468096023753,
+            "gate_threshold": 0.007056740428807126,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 9,
+            "mean": 0.01603779520517292,
+            "mc_se": 0.002316004247559891,
+            "gate_threshold": 0.006948012742679673,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 10,
+            "mean": 0.016223143952531396,
+            "mc_se": 0.002310273936515245,
+            "gate_threshold": 0.0069308218095457345,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 11,
+            "mean": 0.01651213216019983,
+            "mc_se": 0.002340199879007848,
+            "gate_threshold": 0.007020599637023544,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 12,
+            "mean": 0.017557575071087895,
+            "mc_se": 0.0022979318879653887,
+            "gate_threshold": 0.006893795663896167,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "static-wte",
+            "layer": 0,
+            "mean": 0.025222706376523758,
+            "mc_se": 0.0029411426799846024,
+            "gate_threshold": 0.008823428039953807,
+            "pass_positive": false,
+            "pass_abs": false
+          }
+        ],
+        "bias_gate_pass": false
+      },
+      "per_subject_model_layer_diagnostic": {
+        "max_pos_mean": 0.12983935465810742,
+        "max_abs_mean": 0.12983935465810742,
+        "max_mc_se": 0.01377079884050056
+      },
+      "empirical_sd_all_cells": 0.04692479633920348,
+      "mean_within_seed_sd": 0.04532369984435077,
+      "abs_r_p95": 0.11294781112715603,
+      "abs_r_p99": 0.14049595911289878,
+      "family_wise_max_abs": {
+        "median": 0.14924695239697294,
+        "p95": 0.1795490956938391,
+        "p99": 0.19249029849600863,
+        "mean": 0.15119095995001128,
+        "min": 0.11632862804830206,
+        "max": 0.19572559919655103
+      },
+      "family_wise_max_pos": {
+        "median": 0.14924695239697294,
+        "p95": 0.1795490956938391,
+        "p99": 0.19249029849600863,
+        "mean": 0.15119095995001128
+      },
+      "frac_abs_gt_005_mean": 0.31996996996996996,
+      "frac_abs_gt_005_mc_se": 0.02092488289390981,
+      "seed_means": [
+        0.02977145320904815,
+        0.03321809803332628,
+        0.030882594752293404,
+        0.013884263086953202,
+        0.02587580839644815,
+        0.022480525773744906,
+        0.0375664272868663,
+        0.03821680278246058,
+        0.027721246829983344,
+        0.04796415410037097,
+        0.024956422571465412,
+        0.022471184534983615,
+        0.052275223954244394,
+        0.024342593516508658,
+        0.024930678048478216,
+        0.013025282168850986,
+        0.016290033798999164,
+        0.011956435177761465,
+        0.02762532395641271,
+        0.017686100056947724
+      ],
+      "npy_path": "C:\\claude_scratch\\work\\pereira\\out_audit\\phase2\\384sentences_passage_block_perm.npy"
+    },
+    "indep_voxel_perm": {
+      "B": 20,
+      "shape": [
+        20,
+        9,
+        10,
+        37
+      ],
+      "global_mean": 0.026416480390071596,
+      "mc_se": 0.0001303417840791509,
+      "ci_95_normal": [
+        0.02616101049327646,
+        0.02667195028686673
+      ],
+      "ci_95_t": [
+        0.02614367190069944,
+        0.026689288879443752
+      ],
+      "global_bias_gate_threshold": 0.005,
+      "global_bias_gate_pass_positive": false,
+      "global_bias_gate_pass_abs": false,
+      "per_model_layer": {
+        "max_pos_mean": 0.04647164865451657,
+        "max_pos_cell": {
+          "model": "gpt2-large",
+          "layer": 20,
+          "mean": 0.04647164865451657,
+          "mc_se": 0.00016659307839635563,
+          "gate_threshold": 0.005,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "max_abs_mean": 0.04647164865451657,
+        "max_abs_cell": {
+          "model": "gpt2-large",
+          "layer": 20,
+          "mean": 0.04647164865451657,
+          "mc_se": 0.00016659307839635563,
+          "gate_threshold": 0.005,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "n_exceeding_pos_gate": 141,
+        "n_exceeding_abs_gate": 141,
+        "exceeding_pos_cells": [
+          {
+            "model": "gpt2",
+            "layer": 1,
+            "mean": 0.00952368554119412,
+            "mc_se": 0.00015751816992969355,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 2,
+            "mean": 0.008937277012166362,
+            "mc_se": 0.00018627860793895,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 3,
+            "mean": 0.007373349204958757,
+            "mc_se": 0.00016335765675153208,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 4,
+            "mean": 0.0143579426066021,
+            "mc_se": 0.00015241037685012612,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 5,
+            "mean": 0.017875336806827933,
+            "mc_se": 0.00016615016348344203,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 6,
+            "mean": 0.023101466258847278,
+            "mc_se": 0.00014584074915236335,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 7,
+            "mean": 0.03289451943580082,
+            "mc_se": 0.00019006214143629858,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 8,
+            "mean": 0.03214130486048411,
+            "mc_se": 0.00020276245196901286,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 9,
+            "mean": 0.03384256575738083,
+            "mc_se": 0.00017469552439846198,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 10,
+            "mean": 0.03216057179729067,
+            "mc_se": 0.00020660764685256246,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 11,
+            "mean": 0.028800133801659293,
+            "mc_se": 0.00020143419011300917,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 12,
+            "mean": 0.02268514828033249,
+            "mc_se": 0.00022466590158170313,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 2,
+            "mean": 0.007129192175221261,
+            "mc_se": 0.0001704857865459044,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 3,
+            "mean": 0.009399005581270613,
+            "mc_se": 0.00016964623035850248,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 4,
+            "mean": 0.008958836813016412,
+            "mc_se": 0.00018761452340350897,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 5,
+            "mean": 0.012675189568568404,
+            "mc_se": 0.00017312310868817257,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 6,
+            "mean": 0.014457452887442754,
+            "mc_se": 0.00015102447865577635,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 7,
+            "mean": 0.01630639790757907,
+            "mc_se": 0.0001452151350434367,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 8,
+            "mean": 0.023445649772576696,
+            "mc_se": 0.00016324089606700997,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 9,
+            "mean": 0.03067088805179216,
+            "mc_se": 0.00015297230978063634,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 10,
+            "mean": 0.034616937367965284,
+            "mc_se": 0.0001814824242118596,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 11,
+            "mean": 0.037656717013701706,
+            "mc_se": 0.00016060889411188316,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 12,
+            "mean": 0.04286787077129202,
+            "mc_se": 0.00016266053282130874,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 13,
+            "mean": 0.04413413513024871,
+            "mc_se": 0.000131105994587958,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 14,
+            "mean": 0.043941840278274344,
+            "mc_se": 0.00014989666743009367,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 15,
+            "mean": 0.04152695097339027,
+            "mc_se": 0.00016194461121410883,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 16,
+            "mean": 0.04075187907308463,
+            "mc_se": 0.00018954702638058221,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 17,
+            "mean": 0.03878040804309178,
+            "mc_se": 0.00018883156596501951,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 18,
+            "mean": 0.037221106256440054,
+            "mc_se": 0.0002035644390105264,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 19,
+            "mean": 0.03609093549018204,
+            "mc_se": 0.00019431475876356113,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 20,
+            "mean": 0.034011487344162865,
+            "mc_se": 0.00020040104632508508,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 21,
+            "mean": 0.031702049474107354,
+            "mc_se": 0.00019132392594278666,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 22,
+            "mean": 0.029030006461017853,
+            "mc_se": 0.0001718158236726381,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 23,
+            "mean": 0.026722321588533077,
+            "mc_se": 0.00020997108452692692,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 24,
+            "mean": 0.023207071765480848,
+            "mc_se": 0.0002307298427335585,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 1,
+            "mean": 0.008592118172987828,
+            "mc_se": 0.0001643651717993357,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 2,
+            "mean": 0.010598699047982642,
+            "mc_se": 0.00017949975279959494,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 3,
+            "mean": 0.011199647995687952,
+            "mc_se": 0.00018506904600639235,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 4,
+            "mean": 0.010575142269218647,
+            "mc_se": 0.00018512739362461873,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 5,
+            "mean": 0.009703690879687662,
+            "mc_se": 0.00016897020117036967,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 6,
+            "mean": 0.009885101165848082,
+            "mc_se": 0.00014119873374069633,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 7,
+            "mean": 0.010141793757571887,
+            "mc_se": 0.000138094975714326,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 8,
+            "mean": 0.012100536965407093,
+            "mc_se": 0.00013957648168683558,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 9,
+            "mean": 0.013281015696357826,
+            "mc_se": 0.00012288754131051095,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 10,
+            "mean": 0.015405339196155615,
+            "mc_se": 0.0001349962469361747,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 11,
+            "mean": 0.01908922689043927,
+            "mc_se": 0.00011648559428034171,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 12,
+            "mean": 0.02162541266127305,
+            "mc_se": 0.0001214858371004685,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 13,
+            "mean": 0.024131295918164545,
+            "mc_se": 0.00011611255670132852,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 14,
+            "mean": 0.027151357561621688,
+            "mc_se": 0.0001435441722208328,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 15,
+            "mean": 0.031862965150033715,
+            "mc_se": 0.0001497721514746404,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 16,
+            "mean": 0.03648625167415034,
+            "mc_se": 0.0001288272991938861,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 17,
+            "mean": 0.04113451652177251,
+            "mc_se": 0.00014270548436920273,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 18,
+            "mean": 0.04387347467889247,
+            "mc_se": 0.0001459831956847031,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 19,
+            "mean": 0.045906728465036274,
+            "mc_se": 0.00015408640028460866,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 20,
+            "mean": 0.04647164865451657,
+            "mc_se": 0.00016659307839635563,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 21,
+            "mean": 0.04626387879032282,
+            "mc_se": 0.00016933666404642903,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 22,
+            "mean": 0.045213267131749765,
+            "mc_se": 0.00016891751446626701,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 23,
+            "mean": 0.04420432465669669,
+            "mc_se": 0.00016408189267134833,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 24,
+            "mean": 0.04334240743016758,
+            "mc_se": 0.00018781987525320762,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 25,
+            "mean": 0.042194544324311134,
+            "mc_se": 0.00019770935740684293,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 26,
+            "mean": 0.04068764224658274,
+            "mc_se": 0.0002006071754862113,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 27,
+            "mean": 0.03988703275782628,
+            "mc_se": 0.00019793426628144522,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 28,
+            "mean": 0.03956104920546283,
+            "mc_se": 0.00018946871901205729,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 29,
+            "mean": 0.03805527712452519,
+            "mc_se": 0.0002094307720921794,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 30,
+            "mean": 0.03734688959629706,
+            "mc_se": 0.00020137813679813496,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 31,
+            "mean": 0.03551986640583111,
+            "mc_se": 0.0002038765426667756,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 32,
+            "mean": 0.03337123077077685,
+            "mc_se": 0.00018617062284738775,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 33,
+            "mean": 0.03269486153828213,
+            "mc_se": 0.00021517256172107766,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 34,
+            "mean": 0.03154480088111193,
+            "mc_se": 0.0001789085330753166,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 35,
+            "mean": 0.030878409161018028,
+            "mc_se": 0.00018509633669909787,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 36,
+            "mean": 0.030236900985150018,
+            "mc_se": 0.00018184310233988312,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 1,
+            "mean": 0.013861576990528637,
+            "mc_se": 0.0001550728326986685,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 2,
+            "mean": 0.012494357789070386,
+            "mc_se": 0.00018637556313785573,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 3,
+            "mean": 0.020049272589362677,
+            "mc_se": 0.00016274351590505164,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 4,
+            "mean": 0.022729958422064326,
+            "mc_se": 0.00021561882189620192,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 5,
+            "mean": 0.022428002985711425,
+            "mc_se": 0.00022695654346116764,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 6,
+            "mean": 0.016457114546780532,
+            "mc_se": 0.00020940380770564977,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 0,
+            "mean": 0.02768888771926939,
+            "mc_se": 0.00019217608095340388,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 1,
+            "mean": 0.02322326736588929,
+            "mc_se": 0.00018645286735973854,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 2,
+            "mean": 0.025990850780922004,
+            "mc_se": 0.00018195688395454204,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 3,
+            "mean": 0.025585183487675196,
+            "mc_se": 0.00021859584832303484,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 4,
+            "mean": 0.026231639862409346,
+            "mc_se": 0.00023676252959571177,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 5,
+            "mean": 0.030802073157659517,
+            "mc_se": 0.00020694952428175739,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 6,
+            "mean": 0.03671570040977695,
+            "mc_se": 0.0001610570676108544,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 7,
+            "mean": 0.03805435829686702,
+            "mc_se": 0.0001800271150316773,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 8,
+            "mean": 0.03956493539675894,
+            "mc_se": 0.00020563762458540038,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 9,
+            "mean": 0.03826677861014798,
+            "mc_se": 0.00020763287038400304,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 10,
+            "mean": 0.036248223729671264,
+            "mc_se": 0.00020637445207540614,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 11,
+            "mean": 0.032586686483716494,
+            "mc_se": 0.00019361233475904168,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 12,
+            "mean": 0.031472657498811375,
+            "mc_se": 0.00018467818716930175,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 0,
+            "mean": 0.029664475300678773,
+            "mc_se": 0.00017159120212791571,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 1,
+            "mean": 0.01691554556842271,
+            "mc_se": 0.00017522111648026053,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 2,
+            "mean": 0.023595942979136635,
+            "mc_se": 0.00016544934801617861,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 3,
+            "mean": 0.025713675960717226,
+            "mc_se": 0.00018572611526909602,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 4,
+            "mean": 0.027205182244445947,
+            "mc_se": 0.00019277413869571463,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 5,
+            "mean": 0.025526722451538957,
+            "mc_se": 0.00016946767680723913,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 6,
+            "mean": 0.026538157437053945,
+            "mc_se": 0.00020856754899159472,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 7,
+            "mean": 0.026217530446768,
+            "mc_se": 0.0002127216417477792,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 8,
+            "mean": 0.02771465592036641,
+            "mc_se": 0.00019504649708284677,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 9,
+            "mean": 0.03128622669407142,
+            "mc_se": 0.00022760087735595287,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 10,
+            "mean": 0.02878831380182518,
+            "mc_se": 0.0002546873421700931,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 11,
+            "mean": 0.029151709426248597,
+            "mc_se": 0.0002842237803070187,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 12,
+            "mean": 0.03166166002677098,
+            "mc_se": 0.00027549388181882545,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 13,
+            "mean": 0.032840908622139155,
+            "mc_se": 0.00026247468309617165,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 14,
+            "mean": 0.03622040915266446,
+            "mc_se": 0.000235561504173007,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 15,
+            "mean": 0.038300944929313865,
+            "mc_se": 0.0002314195055693755,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 16,
+            "mean": 0.03803029773968848,
+            "mc_se": 0.00024499101821870726,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 17,
+            "mean": 0.038069924609532194,
+            "mc_se": 0.00022386719411480926,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 18,
+            "mean": 0.0402479381314651,
+            "mc_se": 0.0002252798895868795,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 19,
+            "mean": 0.03855243526448688,
+            "mc_se": 0.00020304323981177938,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 20,
+            "mean": 0.03893712766696096,
+            "mc_se": 0.00023105401281052994,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 21,
+            "mean": 0.03616367724960038,
+            "mc_se": 0.00023921419917529967,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 22,
+            "mean": 0.035244997027171085,
+            "mc_se": 0.00024868061726422756,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 23,
+            "mean": 0.0337825662382029,
+            "mc_se": 0.00026724733640057105,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 24,
+            "mean": 0.03162001249795721,
+            "mc_se": 0.00021701644837739408,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 0,
+            "mean": 0.029134096489892986,
+            "mc_se": 0.00019546092632786278,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 1,
+            "mean": 0.022380440424204416,
+            "mc_se": 0.0002018751053005549,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 2,
+            "mean": 0.0228089212545183,
+            "mc_se": 0.0001790335608301685,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 3,
+            "mean": 0.025380378381500708,
+            "mc_se": 0.00015600114667020995,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 4,
+            "mean": 0.027054800668609786,
+            "mc_se": 0.00016186022979100258,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 5,
+            "mean": 0.027741818483994197,
+            "mc_se": 0.00017775530639876065,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 6,
+            "mean": 0.031873789270382175,
+            "mc_se": 0.0001538727540266061,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 7,
+            "mean": 0.033606436723180935,
+            "mc_se": 0.00020005527212327038,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 8,
+            "mean": 0.03752718578138966,
+            "mc_se": 0.00017152442161895453,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 9,
+            "mean": 0.03788666518400459,
+            "mc_se": 0.00017128182873017616,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 10,
+            "mean": 0.033065238600886504,
+            "mc_se": 0.00016022210959244494,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 11,
+            "mean": 0.03112317613911141,
+            "mc_se": 0.00018145716332747938,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 12,
+            "mean": 0.027703110679939053,
+            "mc_se": 0.0001923796966952342,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 2,
+            "mean": 0.009456457536687935,
+            "mc_se": 0.00016532872277332428,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 3,
+            "mean": 0.01274264380682503,
+            "mc_se": 0.00017867850299348336,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 4,
+            "mean": 0.01567066631170602,
+            "mc_se": 0.00018569368218032513,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 5,
+            "mean": 0.01697339172031708,
+            "mc_se": 0.00019404503879960074,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 6,
+            "mean": 0.017548991557088216,
+            "mc_se": 0.00020229527826655215,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 7,
+            "mean": 0.01853409928884115,
+            "mc_se": 0.00022020795659223583,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 8,
+            "mean": 0.018329877460068478,
+            "mc_se": 0.00018540008943411152,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 9,
+            "mean": 0.018554587199301212,
+            "mc_se": 0.0002010007716740135,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 10,
+            "mean": 0.018453292233251605,
+            "mc_se": 0.000205017012048314,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 11,
+            "mean": 0.018745292092380524,
+            "mc_se": 0.00019954576832910227,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-untrained",
+            "layer": 12,
+            "mean": 0.019106342203493647,
+            "mc_se": 0.00018756179862291635,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "static-wte",
+            "layer": 0,
+            "mean": 0.02463409702345349,
+            "mc_se": 0.00021776908581704654,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "word-count",
+            "layer": 0,
+            "mean": 0.005754232257561141,
+            "mc_se": 0.0002125418163822995,
+            "gate_threshold": 0.005,
+            "pass_positive": false,
+            "pass_abs": false
+          }
+        ],
+        "bias_gate_pass": false
+      },
+      "per_subject_model_layer_diagnostic": {
+        "max_pos_mean": 0.12343814414432461,
+        "max_abs_mean": 0.12343814414432461,
+        "max_mc_se": 0.0009310543976189973
+      },
+      "empirical_sd_all_cells": 0.029328341021051096,
+      "mean_within_seed_sd": 0.029319116879763407,
+      "abs_r_p95": 0.09179018891498661,
+      "abs_r_p99": 0.1126731844905082,
+      "family_wise_max_abs": {
+        "median": 0.12357061386946663,
+        "p95": 0.12598874126035695,
+        "p99": 0.12600102285858508,
+        "mean": 0.12357669876933601,
+        "min": 0.12124460527988142,
+        "max": 0.1260040932581421
+      },
+      "family_wise_max_pos": {
+        "median": 0.12357061386946663,
+        "p95": 0.12598874126035695,
+        "p99": 0.12600102285858508,
+        "mean": 0.12357669876933601
+      },
+      "frac_abs_gt_005_mean": 0.209009009009009,
+      "frac_abs_gt_005_mc_se": 0.0012893417270625435,
+      "seed_means": [
+        0.027246818949396363,
+        0.026397221732826295,
+        0.026348748014846442,
+        0.027007030745127038,
+        0.027130701231108913,
+        0.02670085692924413,
+        0.02621909948807077,
+        0.025625079864779875,
+        0.027305449492465668,
+        0.02673156449331156,
+        0.025869773323608968,
+        0.026095356131206355,
+        0.025658140990228583,
+        0.027124634937498945,
+        0.02573797230988579,
+        0.02669700499725187,
+        0.02619519313794221,
+        0.025338324768747995,
+        0.026583597884630616,
+        0.0263170383792535
+      ],
+      "npy_path": "C:\\claude_scratch\\work\\pereira\\out_audit\\phase2\\384sentences_indep_voxel_perm.npy"
+    },
+    "within_story_perm": {
+      "B": 20,
+      "shape": [
+        20,
+        9,
+        10,
+        37
+      ],
+      "global_mean": 0.004927394052940489,
+      "mc_se": 0.0018320473620474088,
+      "ci_95_normal": [
+        0.0013365812233275673,
+        0.00851820688255341
+      ],
+      "ci_95_t": [
+        0.0010928748553599744,
+        0.008761913250521003
+      ],
+      "global_bias_gate_threshold": 0.005496142086142226,
+      "global_bias_gate_pass_positive": true,
+      "global_bias_gate_pass_abs": true,
+      "per_model_layer": {
+        "max_pos_mean": 0.017190547254033402,
+        "max_pos_cell": {
+          "model": "distilgpt2",
+          "layer": 6,
+          "mean": 0.017190547254033402,
+          "mc_se": 0.002115733062455886,
+          "gate_threshold": 0.006347199187367657,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "max_abs_mean": 0.017190547254033402,
+        "max_abs_cell": {
+          "model": "distilgpt2",
+          "layer": 6,
+          "mean": 0.017190547254033402,
+          "mc_se": 0.002115733062455886,
+          "gate_threshold": 0.006347199187367657,
+          "pass_positive": false,
+          "pass_abs": false
+        },
+        "n_exceeding_pos_gate": 52,
+        "n_exceeding_abs_gate": 52,
+        "exceeding_pos_cells": [
+          {
+            "model": "gpt2",
+            "layer": 2,
+            "mean": 0.00968806314697297,
+            "mc_se": 0.002772627807275218,
+            "gate_threshold": 0.008317883421825654,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 3,
+            "mean": 0.010245713442076823,
+            "mc_se": 0.0028205234777638373,
+            "gate_threshold": 0.008461570433291512,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 4,
+            "mean": 0.010001485623995538,
+            "mc_se": 0.002787415288715978,
+            "gate_threshold": 0.008362245866147934,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 11,
+            "mean": 0.009310880805166892,
+            "mc_se": 0.002025824669365173,
+            "gate_threshold": 0.006077474008095518,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2",
+            "layer": 12,
+            "mean": 0.01278521457792708,
+            "mc_se": 0.0018668209599776984,
+            "gate_threshold": 0.005600462879933096,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 3,
+            "mean": 0.010158362508531445,
+            "mc_se": 0.002620451484369828,
+            "gate_threshold": 0.007861354453109483,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 4,
+            "mean": 0.009703139583160533,
+            "mc_se": 0.002580202918416302,
+            "gate_threshold": 0.007740608755248906,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 5,
+            "mean": 0.007276958518161602,
+            "mc_se": 0.0023914650257193413,
+            "gate_threshold": 0.007174395077158024,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 23,
+            "mean": 0.006450871712190267,
+            "mc_se": 0.0020006218342340514,
+            "gate_threshold": 0.0060018655027021545,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-medium",
+            "layer": 24,
+            "mean": 0.006616467883473286,
+            "mc_se": 0.0020790483565030255,
+            "gate_threshold": 0.006237145069509077,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 1,
+            "mean": 0.013171006590086926,
+            "mc_se": 0.0022928628348659738,
+            "gate_threshold": 0.006878588504597921,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 2,
+            "mean": 0.01164198758536603,
+            "mc_se": 0.002708787774863336,
+            "gate_threshold": 0.008126363324590009,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 3,
+            "mean": 0.009676970041981477,
+            "mc_se": 0.0027506582746300886,
+            "gate_threshold": 0.008251974823890266,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 4,
+            "mean": 0.010299066818659311,
+            "mc_se": 0.002842060313661617,
+            "gate_threshold": 0.00852618094098485,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 5,
+            "mean": 0.012077588587690242,
+            "mc_se": 0.0028572311249220744,
+            "gate_threshold": 0.008571693374766223,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 6,
+            "mean": 0.011751821940533671,
+            "mc_se": 0.002895443273448773,
+            "gate_threshold": 0.008686329820346318,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 7,
+            "mean": 0.010764800018116921,
+            "mc_se": 0.0028965702758324756,
+            "gate_threshold": 0.008689710827497426,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 8,
+            "mean": 0.008937894216954496,
+            "mc_se": 0.002788459944635143,
+            "gate_threshold": 0.00836537983390543,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 9,
+            "mean": 0.008398344257835427,
+            "mc_se": 0.0027190982217311513,
+            "gate_threshold": 0.008157294665193455,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 10,
+            "mean": 0.007927627409299589,
+            "mc_se": 0.0026293461651482213,
+            "gate_threshold": 0.007888038495444664,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 32,
+            "mean": 0.008004882444360841,
+            "mc_se": 0.0021128285559940075,
+            "gate_threshold": 0.006338485667982023,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 33,
+            "mean": 0.007918952081193436,
+            "mc_se": 0.002103215900850136,
+            "gate_threshold": 0.006309647702550408,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 34,
+            "mean": 0.00804156529188944,
+            "mc_se": 0.002026760702801709,
+            "gate_threshold": 0.006080282108405127,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 35,
+            "mean": 0.008733274533318519,
+            "mc_se": 0.001988892360280111,
+            "gate_threshold": 0.005966677080840333,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "gpt2-large",
+            "layer": 36,
+            "mean": 0.008877970508131069,
+            "mc_se": 0.0019315056931616728,
+            "gate_threshold": 0.005794517079485018,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 2,
+            "mean": 0.011500833099949282,
+            "mc_se": 0.0025325644072757563,
+            "gate_threshold": 0.007597693221827269,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 3,
+            "mean": 0.007577133412652823,
+            "mc_se": 0.0024079126706318195,
+            "gate_threshold": 0.007223738011895459,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 4,
+            "mean": 0.009555394218878455,
+            "mc_se": 0.0025566100729264157,
+            "gate_threshold": 0.007669830218779247,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 5,
+            "mean": 0.013203295878376093,
+            "mc_se": 0.0021816743375914016,
+            "gate_threshold": 0.006545023012774205,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "distilgpt2",
+            "layer": 6,
+            "mean": 0.017190547254033402,
+            "mc_se": 0.002115733062455886,
+            "gate_threshold": 0.006347199187367657,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 1,
+            "mean": 0.009278375594019084,
+            "mc_se": 0.0023850606621009375,
+            "gate_threshold": 0.007155181986302812,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 2,
+            "mean": 0.008937616683633274,
+            "mc_se": 0.002370431251977678,
+            "gate_threshold": 0.007111293755933034,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 3,
+            "mean": 0.00747796927365261,
+            "mc_se": 0.0022102918931828524,
+            "gate_threshold": 0.006630875679548558,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 11,
+            "mean": 0.00879112133183608,
+            "mc_se": 0.0018786827297668604,
+            "gate_threshold": 0.0056360481893005816,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-base",
+            "layer": 12,
+            "mean": 0.006018977259575495,
+            "mc_se": 0.0018429690775620712,
+            "gate_threshold": 0.005528907232686214,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 1,
+            "mean": 0.008434776033564056,
+            "mc_se": 0.002105013489582537,
+            "gate_threshold": 0.006315040468747611,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 2,
+            "mean": 0.007100236745305619,
+            "mc_se": 0.002120613673636813,
+            "gate_threshold": 0.006361841020910438,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 4,
+            "mean": 0.007238905171415971,
+            "mc_se": 0.0021805907870879075,
+            "gate_threshold": 0.0065417723612637224,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 5,
+            "mean": 0.007998983878771184,
+            "mc_se": 0.002272635277400176,
+            "gate_threshold": 0.006817905832200528,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 6,
+            "mean": 0.007781526833859085,
+            "mc_se": 0.002325584538824989,
+            "gate_threshold": 0.006976753616474967,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 7,
+            "mean": 0.007887040111264001,
+            "mc_se": 0.0021846216260271857,
+            "gate_threshold": 0.006553864878081557,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 9,
+            "mean": 0.007311014961816652,
+            "mc_se": 0.002166518983391255,
+            "gate_threshold": 0.006499556950173764,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 11,
+            "mean": 0.00683355711894505,
+            "mc_se": 0.0021292118490289606,
+            "gate_threshold": 0.006387635547086882,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "roberta-large",
+            "layer": 23,
+            "mean": 0.00600648328606219,
+            "mc_se": 0.001786297174513962,
+            "gate_threshold": 0.005358891523541886,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 1,
+            "mean": 0.011051263632645594,
+            "mc_se": 0.002098430557421793,
+            "gate_threshold": 0.0062952916722653785,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 2,
+            "mean": 0.011645542303224635,
+            "mc_se": 0.00208725216378783,
+            "gate_threshold": 0.00626175649136349,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 3,
+            "mean": 0.00850645247878478,
+            "mc_se": 0.002218334460619922,
+            "gate_threshold": 0.0066550033818597665,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 4,
+            "mean": 0.008675812893667386,
+            "mc_se": 0.0025891236205180046,
+            "gate_threshold": 0.007767370861554014,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 5,
+            "mean": 0.007945323951335412,
+            "mc_se": 0.0022782639903600583,
+            "gate_threshold": 0.006834791971080174,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 11,
+            "mean": 0.007207648858089205,
+            "mc_se": 0.0016934183220189798,
+            "gate_threshold": 0.0050802549660569395,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "bert-base-uncased",
+            "layer": 12,
+            "mean": 0.006822626824296549,
+            "mc_se": 0.001802179501741636,
+            "gate_threshold": 0.005406538505224908,
+            "pass_positive": false,
+            "pass_abs": false
+          },
+          {
+            "model": "static-wte",
+            "layer": 0,
+            "mean": 0.007887013201125727,
+            "mc_se": 0.002196103334013533,
+            "gate_threshold": 0.006588310002040599,
+            "pass_positive": false,
+            "pass_abs": false
+          }
+        ],
+        "bias_gate_pass": false
+      },
+      "per_subject_model_layer_diagnostic": {
+        "max_pos_mean": 0.0470506728343624,
+        "max_abs_mean": 0.06857239113592768,
+        "max_mc_se": 0.011605532231405813
+      },
+      "empirical_sd_all_cells": 0.034320404265347354,
+      "mean_within_seed_sd": 0.03303442546313916,
+      "abs_r_p95": 0.07067793071627451,
+      "abs_r_p99": 0.094028956454846,
+      "family_wise_max_abs": {
+        "median": 0.10530874430927303,
+        "p95": 0.12498329306051909,
+        "p99": 0.13813832264356507,
+        "mean": 0.10566729303371243,
+        "min": 0.08004578913549171,
+        "max": 0.1414270800393266
+      },
+      "family_wise_max_pos": {
+        "median": 0.09593221126060257,
+        "p95": 0.122468270815245,
+        "p99": 0.12375642817339118,
+        "mean": 0.09779938118999332
+      },
+      "frac_abs_gt_005_mean": 0.15097597597597598,
+      "frac_abs_gt_005_mc_se": 0.014044827479994618,
+      "seed_means": [
+        0.0033977872100714778,
+        0.0014412851562029237,
+        -0.006196790941633435,
+        0.02119792266685172,
+        -0.0012161122071994547,
+        -0.0025260042490182445,
+        0.009649296133384177,
+        0.019337981286241257,
+        0.006827398937655518,
+        0.012938111457153135,
+        0.011016083540740762,
+        0.0065787745396620745,
+        -0.0040974655212315855,
+        -0.0054521005813409195,
+        -0.007727094136522004,
+        0.007365709798146306,
+        0.0012105736172611681,
+        0.006692201213260074,
+        0.013259512191019594,
+        0.0048508109481052485
+      ],
+      "npy_path": "C:\\claude_scratch\\work\\pereira\\out_audit\\phase2\\384sentences_within_story_perm.npy"
+    }
+  },
+  "hypothesis_h1_test": {
+    "reference_condition": "block_perm",
+    "indep_voxel_condition": "indep_voxel_perm",
+    "sd_ratio_correlated_over_indep": 1.5755504718441882,
+    "fw_max_abs_median_ratio": 1.2254388258841322,
+    "frac_gt_005_correlated": 0.3262012012012012,
+    "frac_gt_005_indep_voxel": 0.209009009009009
+  },
+  "within_vs_between_story_test": {
+    "block_perm_mean": 0.028129710008836968,
+    "block_perm_sd": 0.04620828153412431,
+    "within_story_perm_mean": 0.004927394052940489,
+    "within_story_perm_sd": 0.034320404265347354,
+    "within_story_perm_fw_max_median": 0.10530874430927303,
+    "within_story_perm_frac_gt_005": 0.15097597597597598
+  },
+  "bias_gate_verdict": "FAIL_STOP",
+  "bias_gate_detail": {
+    "primary_exchangeable_condition": "block_perm",
+    "global_mean": 0.028129710008836968,
+    "global_mc_se": 0.0008947107355132533,
+    "global_threshold": 0.005,
+    "global_pass": false,
+    "max_pos_ml_mean": 0.048948983125984426,
+    "max_pos_ml_cell": {
+      "model": "gpt2-large",
+      "layer": 20,
+      "mean": 0.048948983125984426,
+      "mc_se": 0.0010758561086062245,
+      "gate_threshold": 0.005,
+      "pass_positive": false,
+      "pass_abs": false
+    },
+    "n_ml_exceeding_pos_gate": 143,
+    "followup_243_derange_10_11": null
+  },
+  "runtime_seconds": 1667.4940055999996
+}
