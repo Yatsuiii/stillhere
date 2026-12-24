@@ -589,13 +589,17 @@ def score_ridge_gcv_from_cache(
         Yc = Y_tr - ym
         U = f["U"]
         UtY = U.T @ Yc
-        rem_Y = Yc - U @ UtY
+        full_basis = bool(f.get("full_basis", False))
+        rem_Y = None if full_basis else (Yc - U @ UtY)
 
         best_mse = None
         best_a = None
         best_M = None
         for a, D_col, d_col, M_out in f["alpha_ops"]:
-            c = U @ (D_col * UtY) + rem_Y / a
+            if full_basis:
+                c = U @ (D_col * UtY)
+            else:
+                c = U @ (D_col * UtY) + rem_Y / a
             looe = c / d_col
             mse = float(np.mean(looe ** 2))
             if best_mse is None or mse < best_mse:
@@ -764,6 +768,364 @@ def gram_null_scores(
 
     scores /= len(splits)
     return scores
+
+
+def build_kernel_ridge_gcv_cache(
+    X_or_K: np.ndarray,
+    splits: list[tuple[np.ndarray, np.ndarray]],
+    alphas: np.ndarray = UPSTREAM_ALPHAS,
+    is_kernel: bool = False,
+) -> list[dict[str, Any]]:
+    """Precompute exact RidgeGCV operators via symmetric kernel eigendecomposition (eigh).
+
+    Matches sklearn.linear_model.RidgeCV(alphas=alphas, fit_intercept=True, scoring=None)
+    to < 1e-10 while being substantially faster than SVD for high-dimensional features.
+    """
+    arr = np.asarray(X_or_K, dtype=np.float64)
+    if is_kernel:
+        K_full = arr
+    else:
+        X0 = arr - arr.mean(axis=0, keepdims=True)
+        K_full = X0 @ X0.T
+
+    cache: list[dict[str, Any]] = []
+    for tr, te in splits:
+        n = len(tr)
+        K_tr = K_full[np.ix_(tr, tr)]
+        rm = K_tr.mean(axis=1, keepdims=True)
+        cm = K_tr.mean(axis=0, keepdims=True)
+        tm = float(K_tr.mean())
+        Kc_tr = K_tr - rm - cm + tm
+        Kc_tr = 0.5 * (Kc_tr + Kc_tr.T)
+
+        K_te = K_full[np.ix_(te, tr)]
+        Kc_te = K_te - K_te.mean(axis=1, keepdims=True) - cm + tm
+
+        eigvals, U = np.linalg.eigh(Kc_tr)
+        S2 = np.maximum(eigvals, 0.0)
+        U2 = U ** 2
+        ones = np.ones(n, dtype=np.float64)
+        U_1 = U.T @ ones
+        Kc_te_U = Kc_te @ U
+
+        alpha_ops = []
+        for a in alphas:
+            a = float(a)
+            inv = 1.0 / (S2 + a)
+            diag_Ginv = U2 @ inv
+            Ginv_1 = U @ (inv * U_1)
+            d = (diag_Ginv - Ginv_1 / n)[:, None]
+            M_out = (Kc_te_U * inv[None, :]) @ U.T
+            alpha_ops.append((a, inv[:, None], d, M_out))
+
+        cache.append({
+            "tr": tr,
+            "te": te,
+            "U": U,
+            "full_basis": True,
+            "alpha_ops": alpha_ops,
+        })
+    return cache
+
+
+def eval_fold_tri_gram_nulls(
+    X_list: list[np.ndarray],
+    Y_all: np.ndarray,
+    tr: np.ndarray,
+    te: np.ndarray,
+    subject_slices: Mapping[str, slice],
+    perms: list[np.ndarray],
+    alphas: np.ndarray = UPSTREAM_ALPHAS,
+    cell_chunk: int = 6,
+    perm_chunk: int = 55,
+) -> np.ndarray:
+    """Evaluate exact per-subject RidgeGCV fold medians [n_perms, n_subj, n_cells] for one CV fold.
+
+    Uses symmetric kernel eigh and packed upper-triangle quadratic forms Q_tri @ K_tri in
+    memory-safe cell/perm chunks so large-N benchmarks stay well under ~500 MB RAM per worker.
+    """
+    Y_all = np.asarray(Y_all, dtype=np.float64)
+    subjects = sorted(subject_slices)
+    n_subj = len(subjects)
+    n_cells = len(X_list)
+    n_alphas = len(alphas)
+    n_perms = len(perms)
+    n_tr = len(tr)
+    n_te = len(te)
+
+    tri_r, tri_c = np.triu_indices(n_tr)
+    n_tri = len(tri_r)
+    tri_w = np.where(tri_r == tri_c, 1.0, 2.0)
+    ones = np.ones(n_tr, dtype=np.float64)
+
+    out = np.empty((n_perms, n_subj, n_cells), dtype=np.float64)
+
+    for c0 in range(0, n_cells, cell_chunk):
+        c1 = min(n_cells, c0 + cell_chunk)
+        c_loc = c1 - c0
+        Q_tri = np.empty((c_loc * n_alphas, n_tri), dtype=np.float64)
+        M_all = np.empty((c_loc, n_alphas, n_te, n_tr), dtype=np.float64)
+
+        for ci_loc in range(c_loc):
+            X = np.asarray(X_list[c0 + ci_loc], dtype=np.float64)
+            Xtr0 = X[tr] - X[tr].mean(axis=0, keepdims=True)
+            Xte0 = X[te] - X[tr].mean(axis=0, keepdims=True)
+            Kc_tr = Xtr0 @ Xtr0.T
+            Kc_tr = 0.5 * (Kc_tr + Kc_tr.T)
+            Kc_te = Xte0 @ Xtr0.T
+
+            eigvals, U = np.linalg.eigh(Kc_tr)
+            S2 = np.maximum(eigvals, 0.0)
+            U2 = U ** 2
+            U_1 = U.T @ ones
+            Kc_te_U = Kc_te @ U
+
+            for k, a in enumerate(alphas):
+                a = float(a)
+                inv = 1.0 / (S2 + a)
+                d = U2 @ inv - (U @ (inv * U_1)) / n_tr
+                R_a = (U * inv[None, :]) @ U.T
+                A_a = R_a / d[:, None]
+                Q_a = A_a.T @ A_a
+                Q_tri[ci_loc * n_alphas + k] = Q_a[tri_r, tri_c] * tri_w
+                M_all[ci_loc, k] = (Kc_te_U * inv[None, :]) @ U.T
+
+        for si, s in enumerate(subjects):
+            Ys = Y_all[:, subject_slices[s]]
+            for b0 in range(0, n_perms, perm_chunk):
+                b1 = min(n_perms, b0 + perm_chunk)
+                b_loc = b1 - b0
+                Yc_list = []
+                ym_list = []
+                Yte_list = []
+                K_tri = np.empty((n_tri, b_loc), dtype=np.float64)
+                for bi_loc, p in enumerate(perms[b0:b1]):
+                    Yp = Ys[p]
+                    Y_tr = Yp[tr]
+                    ym = Y_tr.mean(axis=0)
+                    Yc = Y_tr - ym
+                    Yc_list.append(Yc)
+                    ym_list.append(ym)
+                    Yte_list.append(Yp[te])
+                    G = Yc @ Yc.T
+                    K_tri[:, bi_loc] = G[tri_r, tri_c]
+
+                sse = (Q_tri @ K_tri).reshape(c_loc, n_alphas, b_loc)
+                best_a = np.argmin(sse, axis=1)
+                for ci_loc in range(c_loc):
+                    for bi_loc in range(b_loc):
+                        pred = M_all[ci_loc, best_a[ci_loc, bi_loc]] @ Yc_list[bi_loc] + ym_list[bi_loc]
+                        out[b0 + bi_loc, si, c0 + ci_loc] = float(
+                            np.nanmedian(pearsonr_1e8(pred, Yte_list[bi_loc]))
+                        )
+
+    return out
+
+
+def eval_fold_batched_nulls(
+    cell_specs: list[Any],
+    Y_all: np.ndarray,
+    tr: np.ndarray,
+    te: np.ndarray,
+    subject_slices: Mapping[str, slice],
+    perms: list[np.ndarray],
+    alphas: np.ndarray = UPSTREAM_ALPHAS,
+    row_idx: np.ndarray | None = None,
+    perm_chunk: int = 22,
+    gcv_dtype: type = np.float32,
+) -> np.ndarray:
+    """Evaluate exact per-subject RidgeGCV fold medians [n_perms, n_subj, n_cells] in minimal RAM.
+
+    Loads cells lazily one at a time when cell_specs contains (npy_path, layer_idx) tuples,
+    uses exact float64 kernel eigh and float64 predictions/Pearson r, and optionally runs the
+    batched low-rank BLAS GCV MSE pass in float32 (verified ~1e-7 max diff vs float64).
+    """
+    Y_all = np.asarray(Y_all, dtype=np.float64)
+    subjects = sorted(subject_slices)
+    subj_slices_list = [subject_slices[s] for s in subjects]
+    n_subj = len(subjects)
+    n_cells = len(cell_specs)
+    n_alphas = len(alphas)
+    n_perms = len(perms)
+    n_tr = len(tr)
+    n_te = len(te)
+    V_tot = Y_all.shape[1]
+    ones = np.ones(n_tr, dtype=np.float64)
+
+    out = np.empty((n_perms, n_subj, n_cells), dtype=np.float64)
+
+    for ci, spec in enumerate(cell_specs):
+        if isinstance(spec, tuple) and len(spec) == 2:
+            fpath, li = spec
+            arr = np.load(fpath, mmap_mode="r")
+            X = np.asarray(arr[li][row_idx] if row_idx is not None else arr[li], dtype=np.float64)
+            del arr
+        else:
+            X_raw = np.asarray(spec, dtype=np.float64)
+            X = X_raw[row_idx] if row_idx is not None else X_raw
+
+        xm = X[tr].mean(axis=0, keepdims=True)
+        Xtr0 = X[tr] - xm
+        Xte0 = X[te] - xm
+        del X
+        Kc_tr = Xtr0 @ Xtr0.T
+        Kc_tr = 0.5 * (Kc_tr + Kc_tr.T)
+        Kc_te = Xte0 @ Xtr0.T
+        del Xtr0, Xte0
+
+        eigvals, U = np.linalg.eigh(Kc_tr)
+        del Kc_tr
+        S2 = np.maximum(eigvals, 0.0)
+        keep = S2 > 1e-10
+        if np.any(keep):
+            Ur = U[:, keep]
+            S2r = S2[keep]
+            Kte_Ur = Kc_te @ Ur
+        else:
+            Ur = np.zeros((n_tr, 0), dtype=np.float64)
+            S2r = np.zeros(0, dtype=np.float64)
+            Kte_Ur = np.zeros((n_te, 0), dtype=np.float64)
+        del Kc_te
+
+        U2 = U ** 2
+        U_1 = U.T @ ones
+        d_list = []
+        M_list = []
+        for a in alphas:
+            a_f64 = float(a)
+            inv = 1.0 / (S2 + a_f64)
+            d = (U2 @ inv - (U @ (inv * U_1)) / n_tr)[:, None]
+            d_list.append(d)
+            if Ur.shape[1] > 0:
+                M_list.append((Kte_Ur * (1.0 / (S2r + a_f64))[None, :]) @ Ur.T)
+            else:
+                M_list.append(np.zeros((n_te, n_tr), dtype=np.float64))
+        del U, U2, U_1, Kte_Ur
+
+        Ur_d = np.ascontiguousarray(Ur.astype(gcv_dtype, copy=False))
+        UrT_d = np.ascontiguousarray(Ur_d.T)
+        S2r_d = S2r.astype(gcv_dtype, copy=False)
+        d_d = [d.astype(gcv_dtype, copy=False) for d in d_list]
+        del Ur, S2r, d_list
+
+        w_list = [
+            ((gcv_dtype(1.0) / (S2r_d + gcv_dtype(a))) - (gcv_dtype(1.0) / gcv_dtype(a)))[:, None]
+            for a in alphas
+        ]
+        inv_a_list = [gcv_dtype(1.0) / gcv_dtype(a) for a in alphas]
+
+        for b0 in range(0, n_perms, perm_chunk):
+            b1 = min(n_perms, b0 + perm_chunk)
+            B = b1 - b0
+            Ytr_f64 = np.empty((n_tr, B, V_tot), dtype=np.float64)
+            Yte_f64 = np.empty((n_te, B, V_tot), dtype=np.float64)
+            for bi, p in enumerate(perms[b0:b1]):
+                Yp = Y_all[p]
+                Ytr_f64[:, bi, :] = Yp[tr]
+                Yte_f64[:, bi, :] = Yp[te]
+            ym_f64 = Ytr_f64.mean(axis=0, keepdims=True)
+            Yc_f64 = Ytr_f64 - ym_f64
+            del Ytr_f64
+
+            Yc_d = np.ascontiguousarray(Yc_f64.reshape(n_tr, B * V_tot).astype(gcv_dtype, copy=False))
+            UtY = (UrT_d @ Yc_d) if Ur_d.shape[1] > 0 else None
+
+            mses = np.empty((n_alphas, B, n_subj), dtype=np.float64)
+            for ai in range(n_alphas):
+                if UtY is not None:
+                    c = Ur_d @ (w_list[ai] * UtY) + Yc_d * inv_a_list[ai]
+                else:
+                    c = Yc_d * inv_a_list[ai]
+                looe2 = ((c / d_d[ai]) ** 2).reshape(n_tr, B, V_tot)
+                for si, sl in enumerate(subj_slices_list):
+                    mses[ai, :, si] = looe2[:, :, sl].mean(axis=(0, 2))
+            del Yc_d, UtY
+
+            best_a = np.argmin(mses, axis=0)  # [B, n_subj]
+            for bi in range(B):
+                for si, sl in enumerate(subj_slices_list):
+                    pred = M_list[int(best_a[bi, si])] @ Yc_f64[:, bi, sl] + ym_f64[0, bi, sl]
+                    out[b0 + bi, si, ci] = float(np.nanmedian(pearsonr_1e8(pred, Yte_f64[:, bi, sl])))
+
+    return out
+
+
+def _standardize_pair(Xtr: np.ndarray, Xte: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    m = Xtr.mean(axis=0)
+    sd = Xtr.std(axis=0)
+    sd = np.where(sd < 1e-8, 1.0, sd)
+    return (Xtr - m) / sd, (Xte - m) / sd
+
+
+def _kernel_hat_matrices(Xtr: np.ndarray, Xte: np.ndarray, alphas: np.ndarray) -> np.ndarray:
+    """Compute exact centered ridge hat matrices M_a [A, n_te, n_tr] via kernel eigh."""
+    xm = Xtr.mean(axis=0, keepdims=True)
+    Xc = Xtr - xm
+    Xc_te = Xte - xm
+    K_tr = Xc @ Xc.T
+    K_tr = 0.5 * (K_tr + K_tr.T)
+    K_te = Xc_te @ Xc.T
+    eigvals, U = np.linalg.eigh(K_tr)
+    S2 = np.maximum(eigvals, 0.0)
+    K_te_U = K_te @ U
+    out = np.empty((len(alphas), Xte.shape[0], Xtr.shape[0]), dtype=np.float64)
+    for i, a in enumerate(alphas):
+        out[i] = (K_te_U * (1.0 / (S2 + float(a)))[None, :]) @ U.T
+    return out
+
+
+def _pearson_cols_1e12(P: np.ndarray, Y: np.ndarray) -> np.ndarray:
+    P = P - P.mean(axis=0)
+    Y = Y - Y.mean(axis=0)
+    den = np.sqrt((P ** 2).sum(axis=0) * (Y ** 2).sum(axis=0))
+    return np.where(den < 1e-12, 0.0, (P * Y).sum(axis=0) / np.where(den < 1e-12, 1.0, den))
+
+
+def fast_encode_eigh_score(
+    X: np.ndarray,
+    Y_list: list[np.ndarray],
+    groups: np.ndarray,
+    alphas: np.ndarray = 10.0 ** np.arange(0, 7),
+    n_outer: int = 8,
+    n_inner: int = 4,
+) -> np.ndarray:
+    """Exact standardized nested GroupKFold ridge scoring matching fast_encode.py via kernel eigh."""
+    from sklearn.model_selection import GroupKFold  # noqa: PLC0415
+
+    X = np.asarray(X, dtype=np.float64)
+    groups = np.asarray(groups)
+    n_y = len(Y_list)
+    n_a = len(alphas)
+    fold_meds = np.empty((n_y, n_outer), dtype=np.float64)
+
+    for fi, (tr, te) in enumerate(GroupKFold(n_splits=n_outer).split(X, groups=groups)):
+        Xtr, Xte = _standardize_pair(X[tr], X[te])
+        M_outer = _kernel_hat_matrices(Xtr, Xte, alphas)
+        inner_ops = []
+        for itr, ite in GroupKFold(n_splits=n_inner).split(Xtr, groups=groups[tr]):
+            a, b = _standardize_pair(Xtr[itr], Xtr[ite])
+            inner_ops.append((itr, ite, _kernel_hat_matrices(a, b, alphas)))
+
+        for yi, Y in enumerate(Y_list):
+            Y_tr = Y[tr]
+            Y_te = Y[te]
+            r2 = np.zeros(n_a, dtype=np.float64)
+            for itr, ite, M_in in inner_ops:
+                Y_itr = Y_tr[itr]
+                Y_ite = Y_tr[ite]
+                ym_in = Y_itr.mean(axis=0)
+                Yc_in = Y_itr - ym_in
+                sst = np.maximum(((Y_ite - Y_ite.mean(axis=0)) ** 2).sum(axis=0), 1e-12)
+                for k in range(n_a):
+                    pred_in = M_in[k] @ Yc_in + ym_in
+                    sse = ((Y_ite - pred_in) ** 2).sum(axis=0)
+                    r2[k] += float(np.mean(1.0 - sse / sst))
+            best_idx = int(np.argmax(r2))
+            ym_out = Y_tr.mean(axis=0)
+            pred_out = M_outer[best_idx] @ (Y_tr - ym_out) + ym_out
+            fold_meds[yi, fi] = float(np.nanmedian(_pearson_cols_1e12(pred_out, Y_te)))
+
+    return fold_meds.mean(axis=1)
 
 
 def circular_shift_within_story(

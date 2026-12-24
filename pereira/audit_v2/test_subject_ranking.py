@@ -253,3 +253,94 @@ def test_xarray_assembly_loader_optional():
     assert loaded["subj_slices"] == {"061": slice(0, 2), "085": slice(2, 4), "090": slice(4, 5)}
     assert loaded["groups"][0] == "A"
     assert loaded["n_nan"] == 0
+
+
+def test_kernel_eigh_tri_gram_and_fast_encode_eigh_parity():
+    import fast_encode
+
+    rng = np.random.default_rng(2026)
+    n, d_hi, v_total = 96, 140, 45
+    groups = np.repeat(np.arange(8), 12).astype(str)
+    X_hi = rng.standard_normal((n, d_hi))
+    X_lo = rng.standard_normal((n, 1))
+    Y = 0.25 * (X_hi[:, :8] @ rng.standard_normal((8, v_total))) + rng.standard_normal((n, v_total))
+    subj_slices = {"a": slice(0, 12), "b": slice(12, 27), "c": slice(27, 45)}
+    splits = list(GroupKFold(n_splits=4, shuffle=True, random_state=1234).split(X_hi, groups=groups))
+
+    # 1. build_kernel_ridge_gcv_cache parity vs literal sklearn RidgeCV for D > n and D = 1
+    for X in (X_hi, X_lo):
+        kcache = sr.build_kernel_ridge_gcv_cache(X, splits)
+        for label, sl in [("pooled", slice(None))] + list(subj_slices.items()):
+            got = sr.score_ridge_gcv_from_cache(kcache, Y[:, sl])
+            sk_meds = []
+            for tr, te in splits:
+                reg = RidgeCV(alphas=sr.UPSTREAM_ALPHAS, fit_intercept=True, scoring=None)
+                reg.fit(X[tr], Y[tr, sl])
+                sk_meds.append(float(np.nanmedian(sr.pearsonr_1e8(reg.predict(X[te]), Y[te, sl]))))
+            assert abs(got - float(np.mean(sk_meds))) < 1e-10, f"mismatch on {label}"
+
+    # 2. eval_fold_tri_gram_nulls parity vs direct ridge_gcv_cv_scores across 3 perms & uneven slices
+    perms = [rng.permutation(n) for _ in range(3)]
+    fold_sum = np.zeros((3, len(subj_slices), 2), dtype=np.float64)
+    for tr, te in splits:
+        fold_sum += sr.eval_fold_tri_gram_nulls(
+            [X_hi, X_lo], Y, tr, te, subj_slices, perms, cell_chunk=1, perm_chunk=2
+        )
+    tri_scores = fold_sum / len(splits)
+    for bi, p in enumerate(perms):
+        for ci, X in enumerate((X_hi, X_lo)):
+            ref = sr.ridge_gcv_cv_scores(X, Y[p], splits, subject_slices=subj_slices)["per_subj_scores"]
+            assert np.max(np.abs(tri_scores[bi, :, ci] - ref)) < 1e-10
+
+    # 3. fast_encode_eigh_score parity vs fast_encode.score_from_cache
+    X_const = X_hi.copy()
+    X_const[:, 0] = 2.5
+    fe_cache = fast_encode.build_cv_cache(X_const, groups, n_outer=4, n_inner=3)
+    Y_list = [Y[:, sl] for sl in subj_slices.values()]
+    ref_fe = np.array([fast_encode.score_from_cache(fe_cache, Ys) for Ys in Y_list])
+    got_fe = sr.fast_encode_eigh_score(X_const, Y_list, groups, n_outer=4, n_inner=3)
+    assert np.max(np.abs(got_fe - ref_fe)) < 1e-11
+
+
+def test_eval_fold_batched_nulls_parity_and_lazy_specs():
+    import tempfile
+
+    rng = np.random.default_rng(303)
+    n_full, d_hi, v_total = 108, 130, 40
+    row_idx = np.arange(0, 96)
+    n = len(row_idx)
+    groups = np.repeat(np.arange(8), 12).astype(str)
+    X_hi_full = rng.standard_normal((n_full, d_hi))
+    X_lo_full = rng.standard_normal((n_full, 1))
+    X_zero_full = np.ones((n_full, 3))  # rank-0 constant feature edge case
+    Y = 0.2 * (X_hi_full[row_idx, :6] @ rng.standard_normal((6, v_total))) + rng.standard_normal((n, v_total))
+    subj_slices = {"a": slice(0, 9), "b": slice(9, 25), "c": slice(25, 40)}
+    splits = list(GroupKFold(n_splits=4, shuffle=True, random_state=1234).split(row_idx, groups=groups))
+    perms = [rng.permutation(n) for _ in range(5)]
+
+    with tempfile.TemporaryDirectory() as td:
+        p_hi = Path(td) / "hi.npy"
+        p_lo = Path(td) / "lo.npy"
+        p_zr = Path(td) / "zr.npy"
+        np.save(p_hi, X_hi_full[None, :, :])
+        np.save(p_lo, X_lo_full[None, :, :])
+        np.save(p_zr, X_zero_full[None, :, :])
+        specs = [(str(p_hi), 0), (str(p_lo), 0), (str(p_zr), 0)]
+
+        sum_f64 = np.zeros((len(perms), len(subj_slices), 3), dtype=np.float64)
+        sum_f32 = np.zeros((len(perms), len(subj_slices), 3), dtype=np.float64)
+        for tr, te in splits:
+            sum_f64 += sr.eval_fold_batched_nulls(
+                specs, Y, tr, te, subj_slices, perms, row_idx=row_idx, perm_chunk=2, gcv_dtype=np.float64
+            )
+            sum_f32 += sr.eval_fold_batched_nulls(
+                specs, Y, tr, te, subj_slices, perms, row_idx=row_idx, perm_chunk=2, gcv_dtype=np.float32
+            )
+        got_f64 = sum_f64 / len(splits)
+        got_f32 = sum_f32 / len(splits)
+
+    for bi, p in enumerate(perms):
+        for ci, X in enumerate((X_hi_full[row_idx], X_lo_full[row_idx], X_zero_full[row_idx])):
+            ref = sr.ridge_gcv_cv_scores(X, Y[p], splits, subject_slices=subj_slices)["per_subj_scores"]
+            assert np.max(np.abs(got_f64[bi, :, ci] - ref)) < 1e-10
+            assert np.max(np.abs(got_f32[bi, :, ci] - ref)) < 1e-5
