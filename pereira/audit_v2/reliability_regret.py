@@ -14,7 +14,6 @@ from pathlib import Path
 
 import numpy as np
 from scipy.stats import kendalltau
-import xarray as xr
 
 AUDIT_DIR = Path(__file__).resolve().parent
 PEREIRA_DIR = AUDIT_DIR.parent

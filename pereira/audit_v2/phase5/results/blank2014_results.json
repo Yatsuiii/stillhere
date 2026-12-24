@@ -1,0 +1,9821 @@
+{
+  "benchmark": "Blank2014.fROI",
+  "upstream_repo_sha": "2ec4603e236a8ee5f9c63bdbce8634706831b550",
+  "upstream_license": "MIT",
+  "data_file": "assy_Blank2014_fROI.nc",
+  "data_sha1": "af1e868821b897cb1684e4c8dcd33977121ef552",
+  "data_sha256": "9fa9c7a847fc12fae4b8807cb7086c5985d0817f6f68fb105b1396240e54dc0b",
+  "shape": [
+    1317,
+    60
+  ],
+  "n_nan": 0,
+  "subjects": [
+    "061",
+    "085",
+    "088",
+    "090",
+    "098"
+  ],
+  "fROI_areas": [
+    "01_LH_PostTemp",
+    "02_LH_AntTemp",
+    "03_LH_IFG",
+    "04_LH_IFGorb",
+    "05_LH_MFG",
+    "06_LH_AngG",
+    "07_RH_PostTemp",
+    "08_RH_AntTemp",
+    "09_RH_IFG",
+    "10_RH_IFGorb",
+    "11_RH_MFG",
+    "12_RH_AngG"
+  ],
+  "n_stories": 8,
+  "overlap_with_pereira2018": 0,
+  "ceiling_note": "Official Blank2014 ExtrapolationCeiling file not present locally; raw Pearson r scores reported without ceiling normalization.",
+  "sklearn_ridge_cv_parity": {
+    "max_abs_diff": 1.8112247812673843e-14,
+    "checks": [
+      {
+        "model": "gpt2",
+        "layer": 11,
+        "target": "pooled",
+        "sklearn": 0.008070747968263986,
+        "svd_cache": 0.008070747968245874,
+        "abs_diff": 1.8112247812673843e-14
+      },
+      {
+        "model": "gpt2",
+        "layer": 11,
+        "target": "061",
+        "sklearn": 0.04787674692834962,
+        "svd_cache": 0.047876746928346384,
+        "abs_diff": 3.2335245592207684e-15
+      },
+      {
+        "model": "word-count",
+        "layer": 0,
+        "target": "061",
+        "sklearn": 0.02858725376428918,
+        "svd_cache": 0.028587253764289163,
+        "abs_diff": 1.734723475976807e-17
+      },
+      {
+        "model": "distilgpt2",
+        "layer": 5,
+        "target": "098",
+        "sklearn": 0.02599010397390251,
+        "svd_cache": 0.025990103973898438,
+        "abs_diff": 4.073130721593543e-15
+      }
+    ]
+  },
+  "null_gcv_blas_precision": "float32_lowrank_Ur_with_float64_eigh_and_float64_pred_corr",
+  "feature_extraction_meta": {
+    "gpt2": {
+      "model": "gpt2",
+      "extraction_mode": "2pass_prefix_exact_plus_trailing_1024_window",
+      "input_unit": "cumulative_within_story_pre_ln_f_last_token",
+      "committed_layer_idx": 11,
+      "stories": {
+        "Aqua": {
+          "n_tr": 143,
+          "max_tok": 1163,
+          "n_over_1024": 17,
+          "min_tail_ctx": 885
+        },
+        "Boar": {
+          "n_tr": 153,
+          "max_tok": 1289,
+          "n_over_1024": 32,
+          "min_tail_ctx": 759
+        },
+        "Elvis": {
+          "n_tr": 135,
+          "max_tok": 1190,
+          "n_over_1024": 20,
+          "min_tail_ctx": 858
+        },
+        "HighSchool": {
+          "n_tr": 157,
+          "max_tok": 1156,
+          "n_over_1024": 18,
+          "min_tail_ctx": 892
+        },
+        "KingOfBirds": {
+          "n_tr": 181,
+          "max_tok": 1285,
+          "n_over_1024": 38,
+          "min_tail_ctx": 763
+        },
+        "MatchstickSeller": {
+          "n_tr": 181,
+          "max_tok": 1214,
+          "n_over_1024": 30,
+          "min_tail_ctx": 834
+        },
+        "MrSticky": {
+          "n_tr": 189,
+          "max_tok": 1359,
+          "n_over_1024": 46,
+          "min_tail_ctx": 689
+        },
+        "Tulips": {
+          "n_tr": 178,
+          "max_tok": 1308,
+          "n_over_1024": 41,
+          "min_tail_ctx": 740
+        }
+      },
+      "literal_tail_parity": {
+        "Aqua": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 17,
+          "pfx_max_abs_diff": 6.866455078125e-05,
+          "tail_max_abs_diff": 30.611812591552734,
+          "tail_last_layer_min_r": 0.9951456620484109,
+          "tail_last_layer_mean_r": 0.9982703824234752
+        }
+      },
+      "shape": [
+        12,
+        1317,
+        768
+      ],
+      "extract_seconds": 89.56
+    },
+    "gpt2-medium": {
+      "model": "gpt2-medium",
+      "extraction_mode": "2pass_prefix_exact_plus_trailing_1024_window",
+      "input_unit": "cumulative_within_story_pre_ln_f_last_token",
+      "committed_layer_idx": 22,
+      "stories": {
+        "Aqua": {
+          "n_tr": 143,
+          "max_tok": 1163,
+          "n_over_1024": 17,
+          "min_tail_ctx": 885
+        },
+        "Boar": {
+          "n_tr": 153,
+          "max_tok": 1289,
+          "n_over_1024": 32,
+          "min_tail_ctx": 759
+        },
+        "Elvis": {
+          "n_tr": 135,
+          "max_tok": 1190,
+          "n_over_1024": 20,
+          "min_tail_ctx": 858
+        },
+        "HighSchool": {
+          "n_tr": 157,
+          "max_tok": 1156,
+          "n_over_1024": 18,
+          "min_tail_ctx": 892
+        },
+        "KingOfBirds": {
+          "n_tr": 181,
+          "max_tok": 1285,
+          "n_over_1024": 38,
+          "min_tail_ctx": 763
+        },
+        "MatchstickSeller": {
+          "n_tr": 181,
+          "max_tok": 1214,
+          "n_over_1024": 30,
+          "min_tail_ctx": 834
+        },
+        "MrSticky": {
+          "n_tr": 189,
+          "max_tok": 1359,
+          "n_over_1024": 46,
+          "min_tail_ctx": 689
+        },
+        "Tulips": {
+          "n_tr": 178,
+          "max_tok": 1308,
+          "n_over_1024": 41,
+          "min_tail_ctx": 740
+        }
+      },
+      "literal_tail_parity": null,
+      "shape": [
+        24,
+        1317,
+        1024
+      ],
+      "extract_seconds": 107.95
+    },
+    "gpt2-large": {
+      "model": "gpt2-large",
+      "extraction_mode": "2pass_prefix_exact_plus_trailing_1024_window",
+      "input_unit": "cumulative_within_story_pre_ln_f_last_token",
+      "committed_layer_idx": 33,
+      "stories": {
+        "Aqua": {
+          "n_tr": 143,
+          "max_tok": 1163,
+          "n_over_1024": 17,
+          "min_tail_ctx": 885
+        },
+        "Boar": {
+          "n_tr": 153,
+          "max_tok": 1289,
+          "n_over_1024": 32,
+          "min_tail_ctx": 759
+        },
+        "Elvis": {
+          "n_tr": 135,
+          "max_tok": 1190,
+          "n_over_1024": 20,
+          "min_tail_ctx": 858
+        },
+        "HighSchool": {
+          "n_tr": 157,
+          "max_tok": 1156,
+          "n_over_1024": 18,
+          "min_tail_ctx": 892
+        },
+        "KingOfBirds": {
+          "n_tr": 181,
+          "max_tok": 1285,
+          "n_over_1024": 38,
+          "min_tail_ctx": 763
+        },
+        "MatchstickSeller": {
+          "n_tr": 181,
+          "max_tok": 1214,
+          "n_over_1024": 30,
+          "min_tail_ctx": 834
+        },
+        "MrSticky": {
+          "n_tr": 189,
+          "max_tok": 1359,
+          "n_over_1024": 46,
+          "min_tail_ctx": 689
+        },
+        "Tulips": {
+          "n_tr": 178,
+          "max_tok": 1308,
+          "n_over_1024": 41,
+          "min_tail_ctx": 740
+        }
+      },
+      "literal_tail_parity": null,
+      "shape": [
+        36,
+        1317,
+        1280
+      ],
+      "extract_seconds": 225.46
+    },
+    "distilgpt2": {
+      "model": "distilgpt2",
+      "extraction_mode": "2pass_prefix_exact_plus_trailing_1024_window",
+      "input_unit": "cumulative_within_story_pre_ln_f_last_token",
+      "committed_layer_idx": 5,
+      "stories": {
+        "Aqua": {
+          "n_tr": 143,
+          "max_tok": 1163,
+          "n_over_1024": 17,
+          "min_tail_ctx": 885
+        },
+        "Boar": {
+          "n_tr": 153,
+          "max_tok": 1289,
+          "n_over_1024": 32,
+          "min_tail_ctx": 759
+        },
+        "Elvis": {
+          "n_tr": 135,
+          "max_tok": 1190,
+          "n_over_1024": 20,
+          "min_tail_ctx": 858
+        },
+        "HighSchool": {
+          "n_tr": 157,
+          "max_tok": 1156,
+          "n_over_1024": 18,
+          "min_tail_ctx": 892
+        },
+        "KingOfBirds": {
+          "n_tr": 181,
+          "max_tok": 1285,
+          "n_over_1024": 38,
+          "min_tail_ctx": 763
+        },
+        "MatchstickSeller": {
+          "n_tr": 181,
+          "max_tok": 1214,
+          "n_over_1024": 30,
+          "min_tail_ctx": 834
+        },
+        "MrSticky": {
+          "n_tr": 189,
+          "max_tok": 1359,
+          "n_over_1024": 46,
+          "min_tail_ctx": 689
+        },
+        "Tulips": {
+          "n_tr": 178,
+          "max_tok": 1308,
+          "n_over_1024": 41,
+          "min_tail_ctx": 740
+        }
+      },
+      "literal_tail_parity": {
+        "Aqua": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 17,
+          "pfx_max_abs_diff": 3.0517578125e-05,
+          "tail_max_abs_diff": 35.040260314941406,
+          "tail_last_layer_min_r": 0.9580415030753183,
+          "tail_last_layer_mean_r": 0.9752037360848897
+        },
+        "Boar": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 32,
+          "pfx_max_abs_diff": 3.0517578125e-05,
+          "tail_max_abs_diff": 46.311214447021484,
+          "tail_last_layer_min_r": 0.927094569298486,
+          "tail_last_layer_mean_r": 0.9676433276596249
+        },
+        "Elvis": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 20,
+          "pfx_max_abs_diff": 7.62939453125e-05,
+          "tail_max_abs_diff": 35.278594970703125,
+          "tail_last_layer_min_r": 0.9444786768485501,
+          "tail_last_layer_mean_r": 0.969592641270129
+        },
+        "HighSchool": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 18,
+          "pfx_max_abs_diff": 3.814697265625e-05,
+          "tail_max_abs_diff": 24.0277099609375,
+          "tail_last_layer_min_r": 0.9482902528719439,
+          "tail_last_layer_mean_r": 0.9765045413225231
+        },
+        "KingOfBirds": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 38,
+          "pfx_max_abs_diff": 4.57763671875e-05,
+          "tail_max_abs_diff": 30.60986328125,
+          "tail_last_layer_min_r": 0.9560250947873679,
+          "tail_last_layer_mean_r": 0.9773237338841575
+        },
+        "MatchstickSeller": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 30,
+          "pfx_max_abs_diff": 3.0517578125e-05,
+          "tail_max_abs_diff": 27.969375610351562,
+          "tail_last_layer_min_r": 0.958242315551599,
+          "tail_last_layer_mean_r": 0.9744972902128877
+        },
+        "MrSticky": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 46,
+          "pfx_max_abs_diff": 5.340576171875e-05,
+          "tail_max_abs_diff": 37.463966369628906,
+          "tail_last_layer_min_r": 0.9478682180516036,
+          "tail_last_layer_mean_r": 0.9706758492215889
+        },
+        "Tulips": {
+          "n_pfx_checked": 3,
+          "n_tail_checked": 41,
+          "pfx_max_abs_diff": 3.0517578125e-05,
+          "tail_max_abs_diff": 35.62860107421875,
+          "tail_last_layer_min_r": 0.9414455031228671,
+          "tail_last_layer_mean_r": 0.969707856231277
+        }
+      },
+      "shape": [
+        6,
+        1317,
+        768
+      ],
+      "extract_seconds": 535.81
+    },
+    "roberta-base": {
+      "model": "roberta-base",
+      "extraction_mode": "cumulative_trailing_128_batched_current_excerpt_mean",
+      "batch16_vs_batch1_max_diff": 5.7220458984375e-06,
+      "shape": [
+        13,
+        1317,
+        768
+      ],
+      "extract_seconds": 306.21
+    },
+    "roberta-large": {
+      "model": "roberta-large",
+      "extraction_mode": "cumulative_trailing_128_batched_current_excerpt_mean",
+      "batch16_vs_batch1_max_diff": null,
+      "shape": [
+        25,
+        1317,
+        1024
+      ],
+      "extract_seconds": 990.08
+    },
+    "bert-base-uncased": {
+      "model": "bert-base-uncased",
+      "extraction_mode": "cumulative_trailing_128_batched_current_excerpt_mean",
+      "batch16_vs_batch1_max_diff": null,
+      "shape": [
+        13,
+        1317,
+        768
+      ],
+      "extract_seconds": 227.82
+    },
+    "gpt2-untrained": {
+      "model": "gpt2-untrained",
+      "extraction_mode": "2pass_prefix_exact_plus_trailing_1024_window",
+      "input_unit": "cumulative_within_story_pre_ln_f_last_token",
+      "committed_layer_idx": null,
+      "stories": {
+        "Aqua": {
+          "n_tr": 143,
+          "max_tok": 1163,
+          "n_over_1024": 17,
+          "min_tail_ctx": 885
+        },
+        "Boar": {
+          "n_tr": 153,
+          "max_tok": 1289,
+          "n_over_1024": 32,
+          "min_tail_ctx": 759
+        },
+        "Elvis": {
+          "n_tr": 135,
+          "max_tok": 1190,
+          "n_over_1024": 20,
+          "min_tail_ctx": 858
+        },
+        "HighSchool": {
+          "n_tr": 157,
+          "max_tok": 1156,
+          "n_over_1024": 18,
+          "min_tail_ctx": 892
+        },
+        "KingOfBirds": {
+          "n_tr": 181,
+          "max_tok": 1285,
+          "n_over_1024": 38,
+          "min_tail_ctx": 763
+        },
+        "MatchstickSeller": {
+          "n_tr": 181,
+          "max_tok": 1214,
+          "n_over_1024": 30,
+          "min_tail_ctx": 834
+        },
+        "MrSticky": {
+          "n_tr": 189,
+          "max_tok": 1359,
+          "n_over_1024": 46,
+          "min_tail_ctx": 689
+        },
+        "Tulips": {
+          "n_tr": 178,
+          "max_tok": 1308,
+          "n_over_1024": 41,
+          "min_tail_ctx": 740
+        }
+      },
+      "literal_tail_parity": null,
+      "shape": [
+        12,
+        1317,
+        768
+      ],
+      "extract_seconds": 51.75
+    },
+    "static-wte": {
+      "model": "static-wte",
+      "shape": [
+        1,
+        1317,
+        768
+      ],
+      "extract_seconds": 1.69
+    },
+    "word-count": {
+      "model": "word-count",
+      "shape": [
+        1,
+        1317,
+        1
+      ],
+      "extract_seconds": 0.0
+    },
+    "structural-timing": {
+      "model": "structural-timing",
+      "shape": [
+        1,
+        1317,
+        3
+      ],
+      "extract_seconds": 0.01
+    },
+    "char-count": {
+      "model": "char-count",
+      "shape": [
+        1,
+        1317,
+        1
+      ],
+      "extract_seconds": 0.0
+    },
+    "token-count": {
+      "model": "token-count",
+      "shape": [
+        1,
+        1317,
+        1
+      ],
+      "extract_seconds": 0.5
+    },
+    "shuffled-context": {
+      "model": "shuffled-context",
+      "extraction_mode": "2pass_prefix_exact_plus_trailing_1024_window",
+      "input_unit": "shuffled_within_story_cumulative",
+      "committed_layer_idx": null,
+      "stories": {
+        "Aqua": {
+          "n_tr": 143,
+          "max_tok": 1163,
+          "n_over_1024": 18,
+          "min_tail_ctx": 885
+        },
+        "Boar": {
+          "n_tr": 153,
+          "max_tok": 1289,
+          "n_over_1024": 32,
+          "min_tail_ctx": 759
+        },
+        "Elvis": {
+          "n_tr": 135,
+          "max_tok": 1190,
+          "n_over_1024": 18,
+          "min_tail_ctx": 858
+        },
+        "HighSchool": {
+          "n_tr": 157,
+          "max_tok": 1157,
+          "n_over_1024": 19,
+          "min_tail_ctx": 891
+        },
+        "KingOfBirds": {
+          "n_tr": 181,
+          "max_tok": 1285,
+          "n_over_1024": 35,
+          "min_tail_ctx": 763
+        },
+        "MatchstickSeller": {
+          "n_tr": 181,
+          "max_tok": 1214,
+          "n_over_1024": 28,
+          "min_tail_ctx": 834
+        },
+        "MrSticky": {
+          "n_tr": 189,
+          "max_tok": 1359,
+          "n_over_1024": 45,
+          "min_tail_ctx": 689
+        },
+        "Tulips": {
+          "n_tr": 178,
+          "max_tok": 1307,
+          "n_over_1024": 37,
+          "min_tail_ctx": 741
+        }
+      },
+      "literal_tail_parity": null,
+      "shape": [
+        12,
+        1317,
+        768
+      ],
+      "extract_seconds": 49.5
+    }
+  },
+  "per_subject_alpha_audit": {
+    "subjects": [
+      "061",
+      "085",
+      "088",
+      "090",
+      "098"
+    ],
+    "model_names": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count",
+      "structural-timing",
+      "char-count",
+      "token-count",
+      "shuffled-context"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "all_models_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased",
+        "gpt2-untrained",
+        "static-wte",
+        "word-count",
+        "structural-timing",
+        "char-count",
+        "token-count",
+        "shuffled-context"
+      ],
+      "per_subject_tau": [
+        0.4725274725274726,
+        0.27472527472527475,
+        0.7142857142857144,
+        0.6043956043956044,
+        0.23076923076923078
+      ],
+      "median_tau": 0.4725274725274726,
+      "mean_tau": 0.4593406593406594,
+      "person_score": [
+        [
+          0.028968797972146063,
+          0.016374015776516527,
+          0.06087401823059641,
+          -0.0020507177626755604,
+          0.09116946755700554,
+          0.06927926547995751,
+          0.1019311172556458,
+          0.04437951591680073,
+          0.015993160516326464,
+          0.028587253764289163,
+          0.001086960885983649,
+          0.004779249751346799,
+          -0.02272010142455396,
+          0.005219585523021191
+        ],
+        [
+          -0.003585110464565132,
+          -0.005999737529544454,
+          0.01642635951068976,
+          0.007196985597139905,
+          0.06951421270348151,
+          0.05781608833034217,
+          0.0684257236795016,
+          0.006450485843423522,
+          0.03318852121677004,
+          0.0022817494898380933,
+          0.02178994500199779,
+          -0.004939171553580569,
+          0.010765748370512793,
+          0.01768615369668415
+        ],
+        [
+          0.009606127192565673,
+          0.030732023420192267,
+          0.03655022263431556,
+          0.01147963924983153,
+          0.06629933661549639,
+          0.061082866511605605,
+          0.04305848250480199,
+          0.01837594617976039,
+          0.00844798694804429,
+          -0.016348208051415,
+          0.031968108317798005,
+          -0.02447211314921479,
+          -0.01937159250571303,
+          0.035835979992520625
+        ],
+        [
+          0.00979297048390989,
+          0.03819353723356801,
+          0.041941161439454595,
+          0.03657923670837746,
+          0.12759159270742798,
+          0.11093188522242392,
+          0.10327063558227141,
+          0.049473960462784586,
+          0.005404439502387412,
+          0.0307915867485894,
+          0.03145945645246822,
+          0.028755999436846907,
+          0.040097676797492134,
+          0.04816674129839373
+        ],
+        [
+          -0.005332171212953804,
+          0.012067095482624664,
+          0.0045808123668302555,
+          -0.012337796596701069,
+          0.05303649269274007,
+          0.02640334557114368,
+          0.03207033349466486,
+          0.019643704499846003,
+          0.011128794779095496,
+          -0.005880582705317,
+          0.025867267892857735,
+          0.009633819696594199,
+          0.017505161881843086,
+          0.008673548126564429
+        ]
+      ],
+      "group_score": [
+        [
+          0.033150470509353124,
+          0.04185080777185516,
+          0.04536097109946131,
+          0.03844290014244266,
+          0.07911040867978648,
+          0.06880823760573927,
+          0.06170629381530997,
+          0.026684068946143075,
+          0.01454243561157431,
+          0.0027111363704238737,
+          0.027771194416280436,
+          0.0022446336076614366,
+          0.012249248636033747,
+          0.03328499942236628
+        ],
+        [
+          0.04365228757054494,
+          0.047565205139762035,
+          0.05647288577943797,
+          0.043381590535638434,
+          0.0845242223931675,
+          0.07511105289643619,
+          0.07008264220934601,
+          0.03703233654641751,
+          0.010243595436463415,
+          0.00928751243903664,
+          0.022595448387276902,
+          0.004674238933893279,
+          0.003877786187267058,
+          0.030168357378950544
+        ],
+        [
+          0.04035447815626224,
+          0.03571930479459832,
+          0.051441919998531524,
+          0.04231092712246553,
+          0.08532794141516378,
+          0.07429435835112033,
+          0.07642445250302092,
+          0.035344438244207,
+          0.016428729003644855,
+          0.013945001824349915,
+          0.020050907558326846,
+          0.009557474332801835,
+          0.011412121406323514,
+          0.025630900804991426
+        ],
+        [
+          0.026887591692954835,
+          0.03217649651931483,
+          0.037630783077403196,
+          0.02731394193377027,
+          0.07000487739218088,
+          0.06183210367341575,
+          0.06137141423365357,
+          0.027569934673450952,
+          0.01718961586505907,
+          0.002160053124348814,
+          0.020178070524659295,
+          -0.00374955381371359,
+          -0.0034551959194777772,
+          0.018819772986835816
+        ],
+        [
+          0.044089052757642105,
+          0.04304849688671976,
+          0.05943427256540285,
+          0.04826528608409868,
+          0.08864365239585287,
+          0.0799703328017893,
+          0.0791714897555552,
+          0.0350274986641856,
+          0.01575852704588205,
+          0.011328095487825415,
+          0.021576117664561918,
+          0.0010309911213495868,
+          0.0021929328094344846,
+          0.03242150877148048
+        ]
+      ],
+      "person_rank": [
+        [
+          6.0,
+          8.0,
+          4.0,
+          13.0,
+          2.0,
+          3.0,
+          1.0,
+          5.0,
+          9.0,
+          7.0,
+          12.0,
+          11.0,
+          14.0,
+          10.0
+        ],
+        [
+          12.0,
+          14.0,
+          7.0,
+          9.0,
+          1.0,
+          3.0,
+          2.0,
+          10.0,
+          4.0,
+          11.0,
+          5.0,
+          13.0,
+          8.0,
+          6.0
+        ],
+        [
+          10.0,
+          7.0,
+          4.0,
+          9.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          6.0,
+          14.0,
+          13.0,
+          5.0
+        ],
+        [
+          13.0,
+          8.0,
+          6.0,
+          9.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          14.0,
+          11.0,
+          10.0,
+          12.0,
+          7.0,
+          5.0
+        ],
+        [
+          12.0,
+          7.0,
+          11.0,
+          14.0,
+          1.0,
+          3.0,
+          2.0,
+          5.0,
+          8.0,
+          13.0,
+          4.0,
+          9.0,
+          6.0,
+          10.0
+        ]
+      ],
+      "group_rank": [
+        [
+          8.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0,
+          10.0,
+          11.0,
+          13.0,
+          9.0,
+          14.0,
+          12.0,
+          7.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          10.0,
+          13.0,
+          14.0,
+          9.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          3.0,
+          2.0,
+          8.0,
+          11.0,
+          12.0,
+          10.0,
+          14.0,
+          13.0,
+          9.0
+        ],
+        [
+          8.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          6.0,
+          11.0,
+          12.0,
+          9.0,
+          14.0,
+          13.0,
+          10.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          10.0,
+          14.0,
+          13.0,
+          9.0
+        ]
+      ],
+      "layer": [
+        [
+          2,
+          5,
+          1,
+          2,
+          1,
+          2,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          13,
+          16,
+          4,
+          1,
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "all_models_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.4725274725274726,
+      "null_median": 0.01098901098901099,
+      "null_p95": 0.18681318681318684,
+      "null_p99": 0.2529670329670328,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_all": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "structural-timing",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "gpt2-untrained",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "static-wte",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-base",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        1,
+        5
+      ],
+      [
+        "roberta-large",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "static-wte",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "word-count",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "word-count",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "char-count",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "char-count",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "token-count",
+        "shuffled-context",
+        4,
+        5
+      ]
+    ],
+    "trained_only_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased"
+      ],
+      "per_subject_tau": [
+        0.6190476190476191,
+        0.6190476190476191,
+        0.7142857142857143,
+        1.0,
+        0.5238095238095238
+      ],
+      "median_tau": 0.6190476190476191,
+      "mean_tau": 0.6952380952380952,
+      "person_score": [
+        [
+          0.028968797972146063,
+          0.016374015776516527,
+          0.06087401823059641,
+          -0.0020507177626755604,
+          0.09116946755700554,
+          0.06927926547995751,
+          0.1019311172556458
+        ],
+        [
+          -0.003585110464565132,
+          -0.005999737529544454,
+          0.01642635951068976,
+          0.007196985597139905,
+          0.06951421270348151,
+          0.05781608833034217,
+          0.0684257236795016
+        ],
+        [
+          0.009606127192565673,
+          0.030732023420192267,
+          0.03655022263431556,
+          0.01147963924983153,
+          0.06629933661549639,
+          0.061082866511605605,
+          0.04305848250480199
+        ],
+        [
+          0.00979297048390989,
+          0.03819353723356801,
+          0.041941161439454595,
+          0.03657923670837746,
+          0.12759159270742798,
+          0.11093188522242392,
+          0.10327063558227141
+        ],
+        [
+          -0.005332171212953804,
+          0.012067095482624664,
+          0.0045808123668302555,
+          -0.012337796596701069,
+          0.05303649269274007,
+          0.02640334557114368,
+          0.03207033349466486
+        ]
+      ],
+      "group_score": [
+        [
+          0.033150470509353124,
+          0.04185080777185516,
+          0.04536097109946131,
+          0.03844290014244266,
+          0.07911040867978648,
+          0.06880823760573927,
+          0.06170629381530997
+        ],
+        [
+          0.04365228757054494,
+          0.047565205139762035,
+          0.05647288577943797,
+          0.043381590535638434,
+          0.0845242223931675,
+          0.07511105289643619,
+          0.07008264220934601
+        ],
+        [
+          0.04035447815626224,
+          0.03571930479459832,
+          0.051441919998531524,
+          0.04231092712246553,
+          0.08532794141516378,
+          0.07429435835112033,
+          0.07642445250302092
+        ],
+        [
+          0.026887591692954835,
+          0.03217649651931483,
+          0.037630783077403196,
+          0.02731394193377027,
+          0.07000487739218088,
+          0.06183210367341575,
+          0.06137141423365357
+        ],
+        [
+          0.044089052757642105,
+          0.04304849688671976,
+          0.05943427256540285,
+          0.04826528608409868,
+          0.08864365239585287,
+          0.0799703328017893,
+          0.0791714897555552
+        ]
+      ],
+      "person_rank": [
+        [
+          5.0,
+          6.0,
+          4.0,
+          7.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          4.0,
+          5.0,
+          7.0,
+          1.0,
+          3.0,
+          2.0
+        ]
+      ],
+      "group_rank": [
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "layer": [
+        [
+          2,
+          5,
+          1,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          8,
+          13,
+          16,
+          4,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "trained_only_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.6190476190476191,
+      "null_median": -0.04761904761904762,
+      "null_p95": 0.23809523809523814,
+      "null_p99": 0.33333333333333337,
+      "p_value_ge": 0.0009995002498750624
+    },
+    "pair_agreement_trained": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        1,
+        5
+      ]
+    ],
+    "nested_oos_regret": {
+      "all_models": {
+        "per_subject_regret_model_only": [
+          0.013254418845633975,
+          -0.010623515438839753,
+          -0.011222394909788979,
+          0.0,
+          0.0
+        ],
+        "per_subject_regret_joint": [
+          -0.0042634171077678695,
+          0.0030973901954169172,
+          -0.019020944733593892,
+          -0.0423942652523427,
+          -0.0139265225633871
+        ],
+        "per_subject_naive_model": [
+          0.010761649698640255,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_subject_naive_joint": [
+          0.010761649698640255,
+          0.0067959158104901884,
+          0.00622925910677273,
+          0.0,
+          0.0
+        ],
+        "group_mean_regret_model_only": -0.0017182983005989514,
+        "group_median_regret_model_only": 0.0,
+        "group_se_across_subj_model_only": 0.004470559816604711,
+        "frac_subj_positive_model_only": 0.2,
+        "group_mean_regret_joint": -0.015301551892334928,
+        "group_median_regret_joint": -0.0139265225633871,
+        "group_se_across_subj_joint": 0.007778499840719077,
+        "frac_subj_positive_joint": 0.2,
+        "group_mean_naive_model": 0.002152329939728051,
+        "group_mean_naive_joint": 0.004757364923180634,
+        "fold_mean_own_model_score": 0.0793053683252326,
+        "fold_mean_group_score": 0.08102366662583156,
+        "fold_mean_own_joint_score": 0.06572211473349662,
+        "models": [
+          "gpt2",
+          "gpt2-medium",
+          "gpt2-large",
+          "distilgpt2",
+          "roberta-base",
+          "roberta-large",
+          "bert-base-uncased",
+          "gpt2-untrained",
+          "static-wte",
+          "word-count",
+          "structural-timing",
+          "char-count",
+          "token-count",
+          "shuffled-context"
+        ]
+      },
+      "trained_only": {
+        "per_subject_regret_model_only": [
+          0.013254418845633975,
+          -0.010623515438839753,
+          -0.011222394909788979,
+          0.0,
+          0.0
+        ],
+        "per_subject_regret_joint": [
+          -0.0042634171077678695,
+          0.0030973901954169172,
+          -0.019020944733593892,
+          -0.0423942652523427,
+          -0.0139265225633871
+        ],
+        "per_subject_naive_model": [
+          0.010761649698640255,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_subject_naive_joint": [
+          0.010761649698640255,
+          0.0067959158104901884,
+          0.00622925910677273,
+          0.0,
+          0.0
+        ],
+        "group_mean_regret_model_only": -0.0017182983005989514,
+        "group_median_regret_model_only": 0.0,
+        "group_se_across_subj_model_only": 0.004470559816604711,
+        "frac_subj_positive_model_only": 0.2,
+        "group_mean_regret_joint": -0.015301551892334928,
+        "group_median_regret_joint": -0.0139265225633871,
+        "group_se_across_subj_joint": 0.007778499840719077,
+        "frac_subj_positive_joint": 0.2,
+        "group_mean_naive_model": 0.002152329939728051,
+        "group_mean_naive_joint": 0.004757364923180634,
+        "fold_mean_own_model_score": 0.0793053683252326,
+        "fold_mean_group_score": 0.08102366662583156,
+        "fold_mean_own_joint_score": 0.06572211473349662,
+        "models": [
+          "gpt2",
+          "gpt2-medium",
+          "gpt2-large",
+          "distilgpt2",
+          "roberta-base",
+          "roberta-large",
+          "bert-base-uncased"
+        ]
+      }
+    }
+  },
+  "pooled_alpha_subject_audit": {
+    "subjects": [
+      "061",
+      "085",
+      "088",
+      "090",
+      "098"
+    ],
+    "model_names": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count",
+      "structural-timing",
+      "char-count",
+      "token-count",
+      "shuffled-context"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "all_models_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased",
+        "gpt2-untrained",
+        "static-wte",
+        "word-count",
+        "structural-timing",
+        "char-count",
+        "token-count",
+        "shuffled-context"
+      ],
+      "per_subject_tau": [
+        0.4725274725274726,
+        0.2527472527472528,
+        0.7142857142857144,
+        0.6043956043956044,
+        0.23076923076923078
+      ],
+      "median_tau": 0.4725274725274726,
+      "mean_tau": 0.454945054945055,
+      "person_score": [
+        [
+          0.028968797972146063,
+          0.016374015776516527,
+          0.06087401823059641,
+          -0.0020507177626755604,
+          0.09116946755700554,
+          0.06927926547995751,
+          0.1019311172556458,
+          0.04437951591680073,
+          0.015993160516326464,
+          0.028587253764289163,
+          0.001086960885983649,
+          0.004779249751346799,
+          -0.02272010142455396,
+          0.005219585523021191
+        ],
+        [
+          -0.003585110464565132,
+          -0.005999737529544454,
+          0.01642635951068976,
+          0.007196985597139905,
+          0.06951421270348151,
+          0.05781608833034217,
+          0.0684257236795016,
+          0.006450485843423522,
+          0.03208444815112838,
+          0.0022817494898380933,
+          0.02178994500199779,
+          -0.004939171553580569,
+          0.010765748370512793,
+          0.01768615369668415
+        ],
+        [
+          0.009606127192565673,
+          0.030732023420192267,
+          0.03655022263431556,
+          0.01147963924983153,
+          0.06629933661549639,
+          0.061082866511605605,
+          0.04305848250480199,
+          0.01837594617976039,
+          0.004882029109632345,
+          -0.016348208051415,
+          0.031968108317798005,
+          -0.02447211314921479,
+          -0.01937159250571303,
+          0.035835979992520625
+        ],
+        [
+          0.00979297048390989,
+          0.03819353723356801,
+          0.041941161439454595,
+          0.03657923670837746,
+          0.12759159270742798,
+          0.11093188522242392,
+          0.10327063558227141,
+          0.049473960462784586,
+          0.0017323660984628134,
+          0.0307915867485894,
+          0.03145945645246822,
+          0.028755999436846907,
+          0.040097676797492134,
+          0.04816674129839373
+        ],
+        [
+          -0.005332171212953804,
+          0.012067095482624664,
+          0.0045808123668302555,
+          -0.012337796596701069,
+          0.05303649269274007,
+          0.02640334557114368,
+          0.03207033349466486,
+          0.019643704499846003,
+          0.011128794779095496,
+          -0.005880582705317,
+          0.025867269173714603,
+          0.009633819696594199,
+          0.017505161881843086,
+          0.008673548126564429
+        ]
+      ],
+      "group_score": [
+        [
+          0.033150470509353124,
+          0.04185080777185516,
+          0.04536097109946131,
+          0.03844290014244266,
+          0.07911040867978648,
+          0.06880823760573927,
+          0.06170629381530997,
+          0.026684068946143075,
+          0.01245690953457976,
+          0.0027111363704238737,
+          0.027771194736494656,
+          0.0022446336076614366,
+          0.012249248636033747,
+          0.03328499942236628
+        ],
+        [
+          0.04365228757054494,
+          0.047565205139762035,
+          0.05647288577943797,
+          0.043381590535638434,
+          0.0845242223931675,
+          0.07511105289643619,
+          0.07008264220934601,
+          0.03703233654641751,
+          0.008434087625879279,
+          0.00928751243903664,
+          0.02259544870749112,
+          0.004674238933893279,
+          0.003877786187267058,
+          0.030168357378950544
+        ],
+        [
+          0.04035447815626224,
+          0.03571930479459832,
+          0.051441919998531524,
+          0.04231092712246553,
+          0.08532794141516378,
+          0.07429435835112033,
+          0.07642445250302092,
+          0.035344438244207,
+          0.015234692386253289,
+          0.013945001824349915,
+          0.020050907878541066,
+          0.009557474332801835,
+          0.011412121406323514,
+          0.025630900804991426
+        ],
+        [
+          0.026887591692954835,
+          0.03217649651931483,
+          0.037630783077403196,
+          0.02731394193377027,
+          0.07000487739218088,
+          0.06183210367341575,
+          0.06137141423365357,
+          0.027569934673450952,
+          0.016022108139045674,
+          0.002160053124348814,
+          0.02017807084487351,
+          -0.00374955381371359,
+          -0.0034551959194777772,
+          0.018819772986835816
+        ],
+        [
+          0.044089052757642105,
+          0.04304849688671976,
+          0.05943427256540285,
+          0.04826528608409868,
+          0.08864365239585287,
+          0.0799703328017893,
+          0.0791714897555552,
+          0.0350274986641856,
+          0.013673000968887503,
+          0.011328095487825415,
+          0.021576117664561918,
+          0.0010309911213495868,
+          0.0021929328094344846,
+          0.03242150877148048
+        ]
+      ],
+      "person_rank": [
+        [
+          6.0,
+          8.0,
+          4.0,
+          13.0,
+          2.0,
+          3.0,
+          1.0,
+          5.0,
+          9.0,
+          7.0,
+          12.0,
+          11.0,
+          14.0,
+          10.0
+        ],
+        [
+          12.0,
+          14.0,
+          7.0,
+          9.0,
+          1.0,
+          3.0,
+          2.0,
+          10.0,
+          4.0,
+          11.0,
+          5.0,
+          13.0,
+          8.0,
+          6.0
+        ],
+        [
+          10.0,
+          7.0,
+          4.0,
+          9.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          6.0,
+          14.0,
+          13.0,
+          5.0
+        ],
+        [
+          13.0,
+          8.0,
+          6.0,
+          9.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          14.0,
+          11.0,
+          10.0,
+          12.0,
+          7.0,
+          5.0
+        ],
+        [
+          12.0,
+          7.0,
+          11.0,
+          14.0,
+          1.0,
+          3.0,
+          2.0,
+          5.0,
+          8.0,
+          13.0,
+          4.0,
+          9.0,
+          6.0,
+          10.0
+        ]
+      ],
+      "group_rank": [
+        [
+          8.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0,
+          10.0,
+          11.0,
+          13.0,
+          9.0,
+          14.0,
+          12.0,
+          7.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          12.0,
+          11.0,
+          10.0,
+          13.0,
+          14.0,
+          9.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          3.0,
+          2.0,
+          8.0,
+          11.0,
+          12.0,
+          10.0,
+          14.0,
+          13.0,
+          9.0
+        ],
+        [
+          8.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          6.0,
+          11.0,
+          12.0,
+          9.0,
+          14.0,
+          13.0,
+          10.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          10.0,
+          14.0,
+          13.0,
+          9.0
+        ]
+      ],
+      "layer": [
+        [
+          2,
+          5,
+          1,
+          2,
+          1,
+          2,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          13,
+          16,
+          4,
+          1,
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "all_models_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.4725274725274726,
+      "null_median": 0.01098901098901099,
+      "null_p95": 0.18681318681318684,
+      "null_p99": 0.27472527472527475,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_all": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "structural-timing",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "gpt2-untrained",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "static-wte",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-base",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        1,
+        5
+      ],
+      [
+        "roberta-large",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "word-count",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "static-wte",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "word-count",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "word-count",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "char-count",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "char-count",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "token-count",
+        "shuffled-context",
+        4,
+        5
+      ]
+    ],
+    "trained_only_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased"
+      ],
+      "per_subject_tau": [
+        0.6190476190476191,
+        0.6190476190476191,
+        0.7142857142857143,
+        1.0,
+        0.5238095238095238
+      ],
+      "median_tau": 0.6190476190476191,
+      "mean_tau": 0.6952380952380952,
+      "person_score": [
+        [
+          0.028968797972146063,
+          0.016374015776516527,
+          0.06087401823059641,
+          -0.0020507177626755604,
+          0.09116946755700554,
+          0.06927926547995751,
+          0.1019311172556458
+        ],
+        [
+          -0.003585110464565132,
+          -0.005999737529544454,
+          0.01642635951068976,
+          0.007196985597139905,
+          0.06951421270348151,
+          0.05781608833034217,
+          0.0684257236795016
+        ],
+        [
+          0.009606127192565673,
+          0.030732023420192267,
+          0.03655022263431556,
+          0.01147963924983153,
+          0.06629933661549639,
+          0.061082866511605605,
+          0.04305848250480199
+        ],
+        [
+          0.00979297048390989,
+          0.03819353723356801,
+          0.041941161439454595,
+          0.03657923670837746,
+          0.12759159270742798,
+          0.11093188522242392,
+          0.10327063558227141
+        ],
+        [
+          -0.005332171212953804,
+          0.012067095482624664,
+          0.0045808123668302555,
+          -0.012337796596701069,
+          0.05303649269274007,
+          0.02640334557114368,
+          0.03207033349466486
+        ]
+      ],
+      "group_score": [
+        [
+          0.033150470509353124,
+          0.04185080777185516,
+          0.04536097109946131,
+          0.03844290014244266,
+          0.07911040867978648,
+          0.06880823760573927,
+          0.06170629381530997
+        ],
+        [
+          0.04365228757054494,
+          0.047565205139762035,
+          0.05647288577943797,
+          0.043381590535638434,
+          0.0845242223931675,
+          0.07511105289643619,
+          0.07008264220934601
+        ],
+        [
+          0.04035447815626224,
+          0.03571930479459832,
+          0.051441919998531524,
+          0.04231092712246553,
+          0.08532794141516378,
+          0.07429435835112033,
+          0.07642445250302092
+        ],
+        [
+          0.026887591692954835,
+          0.03217649651931483,
+          0.037630783077403196,
+          0.02731394193377027,
+          0.07000487739218088,
+          0.06183210367341575,
+          0.06137141423365357
+        ],
+        [
+          0.044089052757642105,
+          0.04304849688671976,
+          0.05943427256540285,
+          0.04826528608409868,
+          0.08864365239585287,
+          0.0799703328017893,
+          0.0791714897555552
+        ]
+      ],
+      "person_rank": [
+        [
+          5.0,
+          6.0,
+          4.0,
+          7.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          4.0,
+          5.0,
+          7.0,
+          1.0,
+          3.0,
+          2.0
+        ]
+      ],
+      "group_rank": [
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "layer": [
+        [
+          2,
+          5,
+          1,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          8,
+          13,
+          16,
+          4,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "trained_only_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.6190476190476191,
+      "null_median": -0.04761904761904762,
+      "null_p95": 0.24285714285713858,
+      "null_p99": 0.4285714285714286,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_trained": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        1,
+        5
+      ]
+    ]
+  },
+  "lh_froi_audit": {
+    "subjects": [
+      "061",
+      "085",
+      "088",
+      "090",
+      "098"
+    ],
+    "model_names": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count",
+      "structural-timing",
+      "char-count",
+      "token-count",
+      "shuffled-context"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "all_models_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased",
+        "gpt2-untrained",
+        "static-wte",
+        "word-count",
+        "structural-timing",
+        "char-count",
+        "token-count",
+        "shuffled-context"
+      ],
+      "per_subject_tau": [
+        0.3406593406593407,
+        0.27472527472527475,
+        0.8241758241758242,
+        0.2087912087912088,
+        0.07692307692307693
+      ],
+      "median_tau": 0.27472527472527475,
+      "mean_tau": 0.34505494505494505,
+      "person_score": [
+        [
+          0.03822732455985597,
+          0.004572887147914734,
+          0.08735773800003649,
+          -0.0038104793988953146,
+          0.10262403471503839,
+          0.09493426029180602,
+          0.13485142384913118,
+          0.07294956723971498,
+          0.04437420442319823,
+          0.040538084327043436,
+          -0.015511269221336563,
+          0.013093094791979561,
+          -0.05162757286760809,
+          -0.025409837735228893
+        ],
+        [
+          -0.028968174827364322,
+          -0.0244123291644892,
+          0.0035174451932182098,
+          -0.009442306057217641,
+          0.08340323722031037,
+          0.0576374977173704,
+          0.08171209941854873,
+          0.016440400414222015,
+          0.027488419015918343,
+          -0.005867248640848388,
+          0.031591426314772714,
+          -0.021240780578435606,
+          0.00017780570475847864,
+          0.01934092815545933
+        ],
+        [
+          0.014076199604334755,
+          0.03918314656359338,
+          0.057968283424146214,
+          0.029858461328822722,
+          0.10591135819365129,
+          0.09413925804559284,
+          0.06255433492518131,
+          0.041457236111939695,
+          0.02205959162948961,
+          -0.024046104643689645,
+          0.03645472783202365,
+          -0.031474964992154776,
+          -0.03760482336133571,
+          0.031152580534574578
+        ],
+        [
+          0.002375627977105523,
+          0.025787191041750382,
+          0.035260586362352665,
+          0.007769562099512423,
+          0.10563340892457387,
+          0.0901088258470662,
+          0.09148340051066267,
+          0.0472892557972256,
+          0.013416700527018932,
+          0.0394193404021516,
+          0.04271529876588314,
+          0.0394172506344633,
+          0.04303236287355869,
+          0.052588800190092135
+        ],
+        [
+          -0.028798192373113908,
+          0.01129658021430355,
+          0.00032409042230738955,
+          -0.02498654931346754,
+          0.05026588065314151,
+          0.01709686602176533,
+          0.02806445346502139,
+          0.008253446175684916,
+          0.01397670853102189,
+          -0.010923114494429339,
+          0.04386500211857465,
+          0.012946504900935229,
+          0.024227882284083388,
+          0.027120840344253612
+        ]
+      ],
+      "group_score": [
+        [
+          0.03756125385156452,
+          0.04965442358601625,
+          0.051272038868282334,
+          0.04205599471458216,
+          0.08656683227813455,
+          0.07432503974644174,
+          0.06595357207985353,
+          0.03269856547142204,
+          0.019235354925862196,
+          -0.00035428184420394256,
+          0.03865661375781354,
+          -8.799750879796278e-05,
+          0.0074583068752662116,
+          0.04416133598424063
+        ],
+        [
+          0.048165894860394354,
+          0.05165305045507118,
+          0.0722321120699869,
+          0.048651480508686354,
+          0.09286441145096036,
+          0.08627093684293725,
+          0.07923840318749914,
+          0.04367668714809049,
+          0.02345680127768217,
+          0.011247051397769013,
+          0.02688093987378622,
+          0.00849547133380583,
+          -0.005493037767825431,
+          0.033884872856336005
+        ],
+        [
+          0.03740480125246958,
+          0.04411955703710551,
+          0.05516730120498471,
+          0.037895287864191426,
+          0.08723738120762514,
+          0.07714549676088166,
+          0.084027844310841,
+          0.040571648253365865,
+          0.024814008124289348,
+          0.015791765398479325,
+          0.025665114494473486,
+          0.011054017437235622,
+          0.003952619498698115,
+          0.030931959761557187
+        ],
+        [
+          0.03955092272353059,
+          0.04124119101905553,
+          0.04804189553736641,
+          0.028697747541218094,
+          0.0873068685248945,
+          0.07553139835762669,
+          0.07679557791447066,
+          0.03911364333204439,
+          0.02697473089990702,
+          -7.459586298098377e-05,
+          0.024099971761008615,
+          -0.006669036469418899,
+          -0.016206677060025484,
+          0.023490632419013554
+        ],
+        [
+          0.04669433112673972,
+          0.04860620398595003,
+          0.07303045076271461,
+          0.051606540524763996,
+          0.10114875059275258,
+          0.09640609476683852,
+          0.09265031467588097,
+          0.048272326889896695,
+          0.026834728898906278,
+          0.01251101786116425,
+          0.023812545922835736,
+          -5.135003603688043e-05,
+          -0.011505556912656659,
+          0.031939894809137434
+        ]
+      ],
+      "person_rank": [
+        [
+          8.0,
+          10.0,
+          4.0,
+          11.0,
+          2.0,
+          3.0,
+          1.0,
+          5.0,
+          6.0,
+          7.0,
+          12.0,
+          9.0,
+          14.0,
+          13.0
+        ],
+        [
+          14.0,
+          13.0,
+          8.0,
+          11.0,
+          1.0,
+          3.0,
+          2.0,
+          7.0,
+          5.0,
+          10.0,
+          4.0,
+          12.0,
+          9.0,
+          6.0
+        ],
+        [
+          11.0,
+          6.0,
+          4.0,
+          9.0,
+          1.0,
+          2.0,
+          3.0,
+          5.0,
+          10.0,
+          12.0,
+          7.0,
+          13.0,
+          14.0,
+          8.0
+        ],
+        [
+          14.0,
+          11.0,
+          10.0,
+          13.0,
+          1.0,
+          3.0,
+          2.0,
+          5.0,
+          12.0,
+          8.0,
+          7.0,
+          9.0,
+          6.0,
+          4.0
+        ],
+        [
+          14.0,
+          9.0,
+          11.0,
+          13.0,
+          1.0,
+          6.0,
+          3.0,
+          10.0,
+          7.0,
+          12.0,
+          2.0,
+          8.0,
+          5.0,
+          4.0
+        ]
+      ],
+      "group_rank": [
+        [
+          9.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          10.0,
+          11.0,
+          14.0,
+          8.0,
+          13.0,
+          12.0,
+          6.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          10.0,
+          13.0,
+          14.0,
+          9.0
+        ],
+        [
+          8.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          3.0,
+          2.0,
+          6.0,
+          11.0,
+          12.0,
+          10.0,
+          13.0,
+          14.0,
+          9.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          8.0,
+          1.0,
+          3.0,
+          2.0,
+          7.0,
+          9.0,
+          12.0,
+          10.0,
+          13.0,
+          14.0,
+          11.0
+        ],
+        [
+          8.0,
+          6.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0,
+          7.0,
+          10.0,
+          12.0,
+          11.0,
+          13.0,
+          14.0,
+          9.0
+        ]
+      ],
+      "layer": [
+        [
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          9,
+          1,
+          0,
+          1,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ],
+        [
+          8,
+          13,
+          16,
+          5,
+          1,
+          2,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          6,
+          2,
+          0,
+          1,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    "all_models_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.27472527472527475,
+      "null_median": 0.01098901098901099,
+      "null_p95": 0.18681318681318684,
+      "null_p99": 0.23076923076923078,
+      "p_value_ge": 0.005497251374312844
+    },
+    "pair_agreement_all": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "static-wte",
+        0,
+        5
+      ],
+      [
+        "gpt2",
+        "word-count",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "structural-timing",
+        0,
+        5
+      ],
+      [
+        "gpt2",
+        "char-count",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "static-wte",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "word-count",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "structural-timing",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "char-count",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "structural-timing",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "static-wte",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "word-count",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "char-count",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-base",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        1,
+        5
+      ],
+      [
+        "roberta-large",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "roberta-large",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "roberta-large",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "structural-timing",
+        2,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "shuffled-context",
+        1,
+        5
+      ],
+      [
+        "static-wte",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "static-wte",
+        "structural-timing",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "static-wte",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "word-count",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "word-count",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "word-count",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "char-count",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "char-count",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "token-count",
+        "shuffled-context",
+        5,
+        5
+      ]
+    ],
+    "trained_only_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased"
+      ],
+      "per_subject_tau": [
+        0.6190476190476191,
+        0.8095238095238096,
+        0.9047619047619049,
+        0.9047619047619049,
+        0.7142857142857143
+      ],
+      "median_tau": 0.8095238095238096,
+      "mean_tau": 0.7904761904761907,
+      "person_score": [
+        [
+          0.03822732455985597,
+          0.004572887147914734,
+          0.08735773800003649,
+          -0.0038104793988953146,
+          0.10262403471503839,
+          0.09493426029180602,
+          0.13485142384913118
+        ],
+        [
+          -0.028968174827364322,
+          -0.0244123291644892,
+          0.0035174451932182098,
+          -0.009442306057217641,
+          0.08340323722031037,
+          0.0576374977173704,
+          0.08171209941854873
+        ],
+        [
+          0.014076199604334755,
+          0.03918314656359338,
+          0.057968283424146214,
+          0.029858461328822722,
+          0.10591135819365129,
+          0.09413925804559284,
+          0.06255433492518131
+        ],
+        [
+          0.002375627977105523,
+          0.025787191041750382,
+          0.035260586362352665,
+          0.007769562099512423,
+          0.10563340892457387,
+          0.0901088258470662,
+          0.09148340051066267
+        ],
+        [
+          -0.028798192373113908,
+          0.01129658021430355,
+          0.00032409042230738955,
+          -0.02498654931346754,
+          0.05026588065314151,
+          0.01709686602176533,
+          0.02806445346502139
+        ]
+      ],
+      "group_score": [
+        [
+          0.03756125385156452,
+          0.04965442358601625,
+          0.051272038868282334,
+          0.04205599471458216,
+          0.08656683227813455,
+          0.07432503974644174,
+          0.06595357207985353
+        ],
+        [
+          0.048165894860394354,
+          0.05165305045507118,
+          0.0722321120699869,
+          0.048651480508686354,
+          0.09286441145096036,
+          0.08627093684293725,
+          0.07923840318749914
+        ],
+        [
+          0.03740480125246958,
+          0.04411955703710551,
+          0.05516730120498471,
+          0.037895287864191426,
+          0.08723738120762514,
+          0.07714549676088166,
+          0.084027844310841
+        ],
+        [
+          0.03955092272353059,
+          0.04124119101905553,
+          0.04804189553736641,
+          0.028697747541218094,
+          0.0873068685248945,
+          0.07553139835762669,
+          0.07679557791447066
+        ],
+        [
+          0.04669433112673972,
+          0.04860620398595003,
+          0.07303045076271461,
+          0.051606540524763996,
+          0.10114875059275258,
+          0.09640609476683852,
+          0.09265031467588097
+        ]
+      ],
+      "person_rank": [
+        [
+          5.0,
+          6.0,
+          4.0,
+          7.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        [
+          7.0,
+          6.0,
+          4.0,
+          5.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          7.0,
+          4.0,
+          5.0,
+          6.0,
+          1.0,
+          3.0,
+          2.0
+        ]
+      ],
+      "group_rank": [
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          7.0,
+          6.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "layer": [
+        [
+          4,
+          4,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          8,
+          13,
+          16,
+          5,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          6,
+          2,
+          0,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "trained_only_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.8095238095238096,
+      "null_median": 0.04761904761904762,
+      "null_p95": 0.33333333333333337,
+      "null_p99": 0.4285714285714286,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_trained": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        1,
+        5
+      ]
+    ]
+  },
+  "rh_froi_audit": {
+    "subjects": [
+      "061",
+      "085",
+      "088",
+      "090",
+      "098"
+    ],
+    "model_names": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count",
+      "structural-timing",
+      "char-count",
+      "token-count",
+      "shuffled-context"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "all_models_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased",
+        "gpt2-untrained",
+        "static-wte",
+        "word-count",
+        "structural-timing",
+        "char-count",
+        "token-count",
+        "shuffled-context"
+      ],
+      "per_subject_tau": [
+        0.5164835164835165,
+        0.16483516483516486,
+        0.5164835164835165,
+        0.5164835164835165,
+        0.3626373626373627
+      ],
+      "median_tau": 0.5164835164835165,
+      "mean_tau": 0.4153846153846154,
+      "person_score": [
+        [
+          0.04592686915875304,
+          0.029077418521314145,
+          0.026854850021916732,
+          -0.0017505576511915918,
+          0.0526452920525595,
+          0.048437708434967225,
+          0.05837871214909714,
+          0.03003453698113593,
+          -0.029390769726387076,
+          0.011207384070625947,
+          0.0195063779168332,
+          0.015994744531401695,
+          0.027860570165469126,
+          0.027436977221329505
+        ],
+        [
+          0.009706827589821053,
+          -0.014329178654327895,
+          0.012533515670710215,
+          0.018261776421243256,
+          0.04430160703026473,
+          0.041247887708568944,
+          0.03886574971775421,
+          -0.0005185541649841774,
+          0.03623588140529102,
+          0.011681647208668607,
+          0.009519171380901735,
+          0.011786526460856116,
+          0.02749011740123585,
+          0.009182095028743837
+        ],
+        [
+          0.011129764933958293,
+          0.010504114475892445,
+          0.005795967371793132,
+          0.007421895817028049,
+          0.0377479088554899,
+          0.0277110791487852,
+          0.01886251558150292,
+          -0.000883880554103655,
+          -0.0023461993049001713,
+          -0.009992007262415309,
+          0.020089494779543457,
+          -0.009410590008951386,
+          -0.0055588566713853545,
+          0.0189102483592946
+        ],
+        [
+          0.12058318610701527,
+          0.043509995520736866,
+          0.020039575574211155,
+          0.01818027523048163,
+          0.09340462900041295,
+          0.10364033090838541,
+          0.10810309947421388,
+          0.051373127531108384,
+          -0.018573685996711827,
+          0.005904965900254726,
+          0.019553338395517882,
+          0.0009970047581968518,
+          0.030762620477504173,
+          0.03484759769982183
+        ],
+        [
+          -0.009429311272816612,
+          -0.011753773442627857,
+          0.01242330331931158,
+          -0.005299568263193381,
+          0.03427488161993983,
+          0.044226248257265115,
+          0.027062508095265995,
+          0.02905754439151186,
+          -0.0059056786453325115,
+          -0.0004584780905111524,
+          0.008893440931837464,
+          0.0023753655883543574,
+          0.004895045735282242,
+          -0.012554866419182952
+        ]
+      ],
+      "group_score": [
+        [
+          0.03688485179898328,
+          0.03759599800454125,
+          0.04344564929580872,
+          0.03781097350443434,
+          0.06726040577298652,
+          0.06103477222889978,
+          0.048223468217184255,
+          0.024750305846499256,
+          0.0023525793645866287,
+          0.0017840319389992177,
+          0.014513861371950135,
+          0.0014370766996139846,
+          0.014397231735659228,
+          0.021179972178331126
+        ],
+        [
+          0.04593986219121628,
+          0.04425397992061921,
+          0.04257382340727842,
+          0.040346710156646405,
+          0.0700252167035682,
+          0.0644932735225063,
+          0.05310170882501998,
+          0.03352449364942967,
+          -0.014054083418332896,
+          0.0016654661544885528,
+          0.017010663005933,
+          0.0024891312172503795,
+          0.014489844926717545,
+          0.025743692726477543
+        ],
+        [
+          0.04558412785518197,
+          0.04223932401589667,
+          0.048733794059678884,
+          0.04305668030770021,
+          0.0716636412472619,
+          0.06787747566245224,
+          0.05810251735908281,
+          0.033615825246709544,
+          -0.004408563240785098,
+          0.007083879772259532,
+          0.01436808215627257,
+          0.007788410334702255,
+          0.022752088444872847,
+          0.01980565254745418
+        ],
+        [
+          0.01822077256191772,
+          0.026636310484308114,
+          0.03393161627024832,
+          0.03288698103314515,
+          0.049432058372422684,
+          0.045949748621704756,
+          0.03579237138590507,
+          0.019135236101356964,
+          -0.0003516915678321846,
+          0.003109636481592023,
+          0.014502121252278965,
+          0.005186511642915195,
+          0.013671719157650464,
+          0.01582131521232237
+        ],
+        [
+          0.047481235894889506,
+          0.040452252725149296,
+          0.04705353597146001,
+          0.04623704632775557,
+          0.07185300838114143,
+          0.06374868338533225,
+          0.05605251923064204,
+          0.026130469010305662,
+          -0.0035186934056770135,
+          0.004700497479283493,
+          0.01716709561819907,
+          0.004841921435375819,
+          0.02013861284320595,
+          0.031177933088459238
+        ]
+      ],
+      "person_rank": [
+        [
+          4.0,
+          6.0,
+          9.0,
+          13.0,
+          2.0,
+          3.0,
+          1.0,
+          5.0,
+          14.0,
+          12.0,
+          10.0,
+          11.0,
+          7.0,
+          8.0
+        ],
+        [
+          10.0,
+          14.0,
+          7.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0,
+          13.0,
+          4.0,
+          9.0,
+          11.0,
+          8.0,
+          5.0,
+          12.0
+        ],
+        [
+          6.0,
+          7.0,
+          9.0,
+          8.0,
+          1.0,
+          2.0,
+          5.0,
+          10.0,
+          11.0,
+          14.0,
+          3.0,
+          13.0,
+          12.0,
+          4.0
+        ],
+        [
+          1.0,
+          6.0,
+          9.0,
+          11.0,
+          4.0,
+          3.0,
+          2.0,
+          5.0,
+          14.0,
+          12.0,
+          10.0,
+          13.0,
+          8.0,
+          7.0
+        ],
+        [
+          12.0,
+          13.0,
+          5.0,
+          10.0,
+          2.0,
+          1.0,
+          4.0,
+          3.0,
+          11.0,
+          9.0,
+          6.0,
+          8.0,
+          7.0,
+          14.0
+        ]
+      ],
+      "group_rank": [
+        [
+          7.0,
+          6.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          12.0,
+          13.0,
+          10.0,
+          14.0,
+          11.0,
+          9.0
+        ],
+        [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          14.0,
+          13.0,
+          10.0,
+          12.0,
+          11.0,
+          9.0
+        ],
+        [
+          5.0,
+          7.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          14.0,
+          13.0,
+          11.0,
+          12.0,
+          9.0,
+          10.0
+        ],
+        [
+          8.0,
+          6.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0,
+          7.0,
+          14.0,
+          13.0,
+          10.0,
+          12.0,
+          11.0,
+          9.0
+        ],
+        [
+          4.0,
+          7.0,
+          5.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0,
+          9.0,
+          14.0,
+          13.0,
+          11.0,
+          12.0,
+          10.0,
+          8.0
+        ]
+      ],
+      "layer": [
+        [
+          0,
+          0,
+          2,
+          3,
+          2,
+          2,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          1,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          1,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          13,
+          20,
+          4,
+          8,
+          3,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          13,
+          2,
+          0,
+          2,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "all_models_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.5164835164835165,
+      "null_median": -0.01098901098901099,
+      "null_p95": 0.18681318681318684,
+      "null_p99": 0.23076923076923078,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_all": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        0,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-untrained",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "structural-timing",
+        2,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "shuffled-context",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "distilgpt2",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        3,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "roberta-base",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "roberta-large",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "gpt2-untrained",
+        4,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "word-count",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "static-wte",
+        "char-count",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "shuffled-context",
+        3,
+        5
+      ],
+      [
+        "word-count",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "word-count",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "word-count",
+        "shuffled-context",
+        3,
+        5
+      ],
+      [
+        "structural-timing",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "token-count",
+        0,
+        5
+      ],
+      [
+        "structural-timing",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "char-count",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "char-count",
+        "shuffled-context",
+        3,
+        5
+      ],
+      [
+        "token-count",
+        "shuffled-context",
+        1,
+        5
+      ]
+    ],
+    "trained_only_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased"
+      ],
+      "per_subject_tau": [
+        0.33333333333333337,
+        0.5238095238095238,
+        0.6190476190476191,
+        -0.04761904761904762,
+        0.7142857142857143
+      ],
+      "median_tau": 0.5238095238095238,
+      "mean_tau": 0.42857142857142855,
+      "person_score": [
+        [
+          0.04592686915875304,
+          0.029077418521314145,
+          0.026854850021916732,
+          -0.0017505576511915918,
+          0.0526452920525595,
+          0.048437708434967225,
+          0.05837871214909714
+        ],
+        [
+          0.009706827589821053,
+          -0.014329178654327895,
+          0.012533515670710215,
+          0.018261776421243256,
+          0.04430160703026473,
+          0.041247887708568944,
+          0.03886574971775421
+        ],
+        [
+          0.011129764933958293,
+          0.010504114475892445,
+          0.005795967371793132,
+          0.007421895817028049,
+          0.0377479088554899,
+          0.0277110791487852,
+          0.01886251558150292
+        ],
+        [
+          0.12058318610701527,
+          0.043509995520736866,
+          0.020039575574211155,
+          0.01818027523048163,
+          0.09340462900041295,
+          0.10364033090838541,
+          0.10810309947421388
+        ],
+        [
+          -0.009429311272816612,
+          -0.011753773442627857,
+          0.01242330331931158,
+          -0.005299568263193381,
+          0.03427488161993983,
+          0.044226248257265115,
+          0.027062508095265995
+        ]
+      ],
+      "group_score": [
+        [
+          0.03688485179898328,
+          0.03759599800454125,
+          0.04344564929580872,
+          0.03781097350443434,
+          0.06726040577298652,
+          0.06103477222889978,
+          0.048223468217184255
+        ],
+        [
+          0.04593986219121628,
+          0.04425397992061921,
+          0.04257382340727842,
+          0.040346710156646405,
+          0.0700252167035682,
+          0.0644932735225063,
+          0.05310170882501998
+        ],
+        [
+          0.04558412785518197,
+          0.04223932401589667,
+          0.048733794059678884,
+          0.04305668030770021,
+          0.0716636412472619,
+          0.06787747566245224,
+          0.05810251735908281
+        ],
+        [
+          0.01822077256191772,
+          0.026636310484308114,
+          0.03393161627024832,
+          0.03288698103314515,
+          0.049432058372422684,
+          0.045949748621704756,
+          0.03579237138590507
+        ],
+        [
+          0.047481235894889506,
+          0.040452252725149296,
+          0.04705353597146001,
+          0.04623704632775557,
+          0.07185300838114143,
+          0.06374868338533225,
+          0.05605251923064204
+        ]
+      ],
+      "person_rank": [
+        [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          7.0,
+          5.0,
+          4.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          4.0,
+          5.0,
+          7.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          1.0,
+          5.0,
+          6.0,
+          7.0,
+          4.0,
+          3.0,
+          2.0
+        ],
+        [
+          6.0,
+          7.0,
+          4.0,
+          5.0,
+          2.0,
+          1.0,
+          3.0
+        ]
+      ],
+      "group_rank": [
+        [
+          7.0,
+          6.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          5.0,
+          7.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          7.0,
+          6.0,
+          4.0,
+          5.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          4.0,
+          7.0,
+          5.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "layer": [
+        [
+          0,
+          0,
+          2,
+          3,
+          2,
+          2,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          13,
+          20,
+          4,
+          8,
+          3,
+          0
+        ],
+        [
+          1,
+          13,
+          2,
+          0,
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    "trained_only_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.5238095238095238,
+      "null_median": 0.04761904761904762,
+      "null_p95": 0.23809523809523814,
+      "null_p99": 0.4285714285714286,
+      "p_value_ge": 0.004497751124437781
+    },
+    "pair_agreement_trained": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        0,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        3,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        3,
+        5
+      ]
+    ]
+  },
+  "prefix_only_1024_audit": {
+    "subjects": [
+      "061",
+      "085",
+      "088",
+      "090",
+      "098"
+    ],
+    "model_names": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count",
+      "structural-timing",
+      "char-count",
+      "token-count",
+      "shuffled-context"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "all_models_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased",
+        "gpt2-untrained",
+        "static-wte",
+        "word-count",
+        "structural-timing",
+        "char-count",
+        "token-count",
+        "shuffled-context"
+      ],
+      "per_subject_tau": [
+        0.6043956043956044,
+        0.03296703296703297,
+        0.6043956043956044,
+        0.4725274725274726,
+        0.4725274725274726
+      ],
+      "median_tau": 0.4725274725274726,
+      "mean_tau": 0.4373626373626374,
+      "person_score": [
+        [
+          0.07078780597027523,
+          0.06581967488958214,
+          0.05722231328545269,
+          0.02622701766982173,
+          0.1024294226867,
+          0.08433928658910639,
+          0.11397590488084186,
+          0.063168814367946,
+          0.012125081806507985,
+          0.01551860781839174,
+          -0.009316528204247354,
+          0.01408071116084555,
+          -0.025320087888561167,
+          0.039611429823375545
+        ],
+        [
+          -0.0017702741455707304,
+          -0.0024576034924123896,
+          0.004604992201763223,
+          0.004791127900554713,
+          0.06563691916356244,
+          0.05988605289132875,
+          0.06487268234922314,
+          0.0048089572527037095,
+          0.018514169031287803,
+          0.008713696525764763,
+          0.0221885473260068,
+          -0.01187715555878819,
+          0.017828315133265937,
+          0.025877753733559432
+        ],
+        [
+          0.03802392430926629,
+          0.0654594244301128,
+          0.034510654541766037,
+          0.041073850804647025,
+          0.07899458221392841,
+          0.0631132589647711,
+          0.04804917921783583,
+          0.01228044977188704,
+          0.007398502366017728,
+          -0.00650083090848644,
+          0.037572762918009414,
+          -0.011404038235908232,
+          -0.0057899213238844964,
+          0.04242986274484125
+        ],
+        [
+          0.05024254170398135,
+          0.12548341440873434,
+          0.022665398608576446,
+          0.021630621629737,
+          0.14206869558205554,
+          0.1324648573786003,
+          0.12035713081894919,
+          0.04854335265202432,
+          0.0010774650822817306,
+          0.03395315987180768,
+          -0.018853804559928793,
+          0.028463735501425586,
+          0.05058419158573202,
+          0.053375118723630224
+        ],
+        [
+          -0.013779468113694755,
+          0.018879999357207727,
+          0.00645881926746294,
+          -0.013403671948555157,
+          0.048912753667554515,
+          0.030565367977691202,
+          0.027249815740114543,
+          0.005692227493284878,
+          -0.018566189308024873,
+          -0.01524285452507662,
+          -0.010708467041845499,
+          0.001357750465406959,
+          0.006040041638671261,
+          0.030768208402062673
+        ]
+      ],
+      "group_score": [
+        [
+          0.04136721406603439,
+          0.051841308675910615,
+          0.05171349570674228,
+          0.04372734112375549,
+          0.08629245311226871,
+          0.07849510314041878,
+          0.06513220203153068,
+          0.02529748395283668,
+          0.0021059867928905967,
+          0.005230792741002344,
+          0.007549759660560481,
+          0.0016350730430340307,
+          0.017165656758446182,
+          0.042947921508389324
+        ],
+        [
+          0.059506734094995885,
+          0.06891062827140926,
+          0.06604895338152521,
+          0.05418856572967805,
+          0.0954905789930531,
+          0.08521547639858024,
+          0.07740800766443535,
+          0.039532841280501295,
+          0.0005087149866956422,
+          0.00693202056415909,
+          -0.00032650922200305743,
+          0.008124539722942466,
+          0.006378556002989404,
+          0.04638134053084335
+        ],
+        [
+          0.049558184481286634,
+          0.051931371290777954,
+          0.05575727870175069,
+          0.04511788500365497,
+          0.0921511632304616,
+          0.08440867488021965,
+          0.08161388344728218,
+          0.038019575101851416,
+          0.003287631653013162,
+          0.01073565242272189,
+          -0.004172563120003711,
+          0.008006260392222476,
+          0.012283115117277012,
+          0.0422433132780229
+        ],
+        [
+          0.026993210987447492,
+          0.03692537379612256,
+          0.04578315102738386,
+          0.03108983477124864,
+          0.07447578208834432,
+          0.06465000978179572,
+          0.06353689554700384,
+          0.028599242430671138,
+          0.0048678909739471605,
+          0.0006221547276483619,
+          0.009934078749480841,
+          -0.0019606830421109783,
+          -0.001810413110127116,
+          0.036492347152542765
+        ],
+        [
+          0.06250903258702689,
+          0.06357622755900422,
+          0.06578034102346561,
+          0.05873726569195552,
+          0.09967162036705508,
+          0.09254564762698962,
+          0.0868137243167125,
+          0.03984980641959383,
+          0.009778804571523811,
+          0.012921158326869436,
+          0.007897744369960017,
+          0.004815813216893679,
+          0.009325624376638073,
+          0.04515872686371754
+        ]
+      ],
+      "person_rank": [
+        [
+          4.0,
+          5.0,
+          7.0,
+          9.0,
+          2.0,
+          3.0,
+          1.0,
+          6.0,
+          12.0,
+          10.0,
+          13.0,
+          11.0,
+          14.0,
+          8.0
+        ],
+        [
+          12.0,
+          13.0,
+          11.0,
+          10.0,
+          1.0,
+          3.0,
+          2.0,
+          9.0,
+          6.0,
+          8.0,
+          5.0,
+          14.0,
+          7.0,
+          4.0
+        ],
+        [
+          7.0,
+          2.0,
+          9.0,
+          6.0,
+          1.0,
+          3.0,
+          4.0,
+          10.0,
+          11.0,
+          13.0,
+          8.0,
+          14.0,
+          12.0,
+          5.0
+        ],
+        [
+          7.0,
+          3.0,
+          11.0,
+          12.0,
+          1.0,
+          2.0,
+          4.0,
+          8.0,
+          13.0,
+          9.0,
+          14.0,
+          10.0,
+          6.0,
+          5.0
+        ],
+        [
+          12.0,
+          5.0,
+          6.0,
+          11.0,
+          1.0,
+          3.0,
+          4.0,
+          8.0,
+          14.0,
+          13.0,
+          10.0,
+          9.0,
+          7.0,
+          2.0
+        ]
+      ],
+      "group_rank": [
+        [
+          8.0,
+          4.0,
+          5.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0,
+          9.0,
+          13.0,
+          12.0,
+          11.0,
+          14.0,
+          10.0,
+          7.0
+        ],
+        [
+          6.0,
+          4.0,
+          5.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          9.0,
+          13.0,
+          11.0,
+          14.0,
+          10.0,
+          12.0,
+          8.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          9.0,
+          13.0,
+          11.0,
+          14.0,
+          12.0,
+          10.0,
+          8.0
+        ],
+        [
+          9.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          10.0,
+          14.0,
+          13.0,
+          6.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0,
+          9.0,
+          11.0,
+          10.0,
+          13.0,
+          14.0,
+          12.0,
+          8.0
+        ]
+      ],
+      "layer": [
+        [
+          0,
+          0,
+          4,
+          2,
+          1,
+          2,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          20,
+          4,
+          2,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          1,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "all_models_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.4725274725274726,
+      "null_median": -0.01098901098901099,
+      "null_p95": 0.18681318681318684,
+      "null_p99": 0.2527472527472528,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_all": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        0,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "shuffled-context",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-untrained",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "shuffled-context",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "gpt2-large",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "shuffled-context",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "distilgpt2",
+        "word-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "shuffled-context",
+        1,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-base",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "roberta-large",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "static-wte",
+        "word-count",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "structural-timing",
+        0,
+        5
+      ],
+      [
+        "static-wte",
+        "char-count",
+        0,
+        5
+      ],
+      [
+        "static-wte",
+        "token-count",
+        0,
+        5
+      ],
+      [
+        "static-wte",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "word-count",
+        "structural-timing",
+        0,
+        5
+      ],
+      [
+        "word-count",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "word-count",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "word-count",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "structural-timing",
+        "char-count",
+        0,
+        5
+      ],
+      [
+        "structural-timing",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "structural-timing",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "char-count",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "char-count",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "token-count",
+        "shuffled-context",
+        5,
+        5
+      ]
+    ],
+    "trained_only_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased"
+      ],
+      "per_subject_tau": [
+        0.5238095238095238,
+        0.4285714285714286,
+        0.4285714285714286,
+        0.6190476190476191,
+        0.8095238095238096
+      ],
+      "median_tau": 0.5238095238095238,
+      "mean_tau": 0.5619047619047619,
+      "person_score": [
+        [
+          0.07078780597027523,
+          0.06581967488958214,
+          0.05722231328545269,
+          0.02622701766982173,
+          0.1024294226867,
+          0.08433928658910639,
+          0.11397590488084186
+        ],
+        [
+          -0.0017702741455707304,
+          -0.0024576034924123896,
+          0.004604992201763223,
+          0.004791127900554713,
+          0.06563691916356244,
+          0.05988605289132875,
+          0.06487268234922314
+        ],
+        [
+          0.03802392430926629,
+          0.0654594244301128,
+          0.034510654541766037,
+          0.041073850804647025,
+          0.07899458221392841,
+          0.0631132589647711,
+          0.04804917921783583
+        ],
+        [
+          0.05024254170398135,
+          0.12548341440873434,
+          0.022665398608576446,
+          0.021630621629737,
+          0.14206869558205554,
+          0.1324648573786003,
+          0.12035713081894919
+        ],
+        [
+          -0.013779468113694755,
+          0.018879999357207727,
+          0.00645881926746294,
+          -0.013403671948555157,
+          0.048912753667554515,
+          0.030565367977691202,
+          0.027249815740114543
+        ]
+      ],
+      "group_score": [
+        [
+          0.04136721406603439,
+          0.051841308675910615,
+          0.05171349570674228,
+          0.04372734112375549,
+          0.08629245311226871,
+          0.07849510314041878,
+          0.06513220203153068
+        ],
+        [
+          0.059506734094995885,
+          0.06891062827140926,
+          0.06604895338152521,
+          0.05418856572967805,
+          0.0954905789930531,
+          0.08521547639858024,
+          0.07740800766443535
+        ],
+        [
+          0.049558184481286634,
+          0.051931371290777954,
+          0.05575727870175069,
+          0.04511788500365497,
+          0.0921511632304616,
+          0.08440867488021965,
+          0.08161388344728218
+        ],
+        [
+          0.026993210987447492,
+          0.03692537379612256,
+          0.04578315102738386,
+          0.03108983477124864,
+          0.07447578208834432,
+          0.06465000978179572,
+          0.06353689554700384
+        ],
+        [
+          0.06250903258702689,
+          0.06357622755900422,
+          0.06578034102346561,
+          0.05873726569195552,
+          0.09967162036705508,
+          0.09254564762698962,
+          0.0868137243167125
+        ]
+      ],
+      "person_rank": [
+        [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        [
+          6.0,
+          7.0,
+          5.0,
+          4.0,
+          1.0,
+          3.0,
+          2.0
+        ],
+        [
+          6.0,
+          2.0,
+          7.0,
+          5.0,
+          1.0,
+          3.0,
+          4.0
+        ],
+        [
+          5.0,
+          3.0,
+          6.0,
+          7.0,
+          1.0,
+          2.0,
+          4.0
+        ],
+        [
+          7.0,
+          4.0,
+          5.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "group_rank": [
+        [
+          7.0,
+          4.0,
+          5.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          4.0,
+          5.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "layer": [
+        [
+          0,
+          0,
+          4,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          6,
+          0,
+          20,
+          4,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "trained_only_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.5238095238095238,
+      "null_median": 0.04761904761904762,
+      "null_p95": 0.33333333333333337,
+      "null_p99": 0.4285714285714286,
+      "p_value_ge": 0.0024987506246876563
+    },
+    "pair_agreement_trained": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        3,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        0,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        3,
+        5
+      ]
+    ]
+  },
+  "fast_encode_standardized_audit": {
+    "subjects": [
+      "061",
+      "085",
+      "088",
+      "090",
+      "098"
+    ],
+    "model_names": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased",
+      "gpt2-untrained",
+      "static-wte",
+      "word-count",
+      "structural-timing",
+      "char-count",
+      "token-count",
+      "shuffled-context"
+    ],
+    "trained_models": [
+      "gpt2",
+      "gpt2-medium",
+      "gpt2-large",
+      "distilgpt2",
+      "roberta-base",
+      "roberta-large",
+      "bert-base-uncased"
+    ],
+    "all_models_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased",
+        "gpt2-untrained",
+        "static-wte",
+        "word-count",
+        "structural-timing",
+        "char-count",
+        "token-count",
+        "shuffled-context"
+      ],
+      "per_subject_tau": [
+        0.4945054945054945,
+        0.2087912087912088,
+        0.5164835164835165,
+        0.5164835164835165,
+        0.27472527472527475
+      ],
+      "median_tau": 0.4945054945054945,
+      "mean_tau": 0.4021978021978022,
+      "person_score": [
+        [
+          0.007387809799409035,
+          0.03452668107539149,
+          0.04147892288198622,
+          0.004883827662899065,
+          0.08123236923521437,
+          0.077439421543221,
+          0.10511142343107989,
+          0.04070847746146543,
+          0.012367048401567084,
+          0.028587253795729694,
+          0.0010869609223852373,
+          0.004779249729503598,
+          -0.02272010144997421,
+          0.0200569823107926
+        ],
+        [
+          -0.017492131121698062,
+          0.0003753494697786126,
+          0.008251262895483374,
+          -0.0019185169229585493,
+          0.05240638953657445,
+          0.05736139326094593,
+          0.059896877366751665,
+          0.001625387163644421,
+          0.024747984670971182,
+          0.0022817495923411267,
+          0.02178994472431328,
+          -0.0049391717601655356,
+          0.010765748366821115,
+          0.007486427475154022
+        ],
+        [
+          0.026887087737284737,
+          0.04220032725813705,
+          0.04402240537197266,
+          0.0375994423440195,
+          0.036969427360994886,
+          0.04798617156006822,
+          0.031657336818245625,
+          0.013010985707752023,
+          0.012358125671070357,
+          -0.016348208051538443,
+          0.031968108468536684,
+          -0.02447211316842376,
+          -0.01937159255033256,
+          -0.03363313832345815
+        ],
+        [
+          0.02738925397248504,
+          0.09362551666487429,
+          0.1006043254164285,
+          0.012860008258308102,
+          0.10902791140861591,
+          0.10223670603033859,
+          0.10186931346126663,
+          0.04335865823227189,
+          -0.0017127912878428099,
+          0.03079158675983519,
+          0.03145945580967491,
+          0.028755999454571766,
+          0.04009767680391198,
+          0.008751705065127175
+        ],
+        [
+          -0.022285277354420756,
+          0.0060998429099725126,
+          0.008202536625504991,
+          -0.029280032992569458,
+          0.04583974110155287,
+          0.038744324541590824,
+          0.0317403885540847,
+          0.018686601133852537,
+          0.013811359781264954,
+          -0.005880582505342329,
+          0.025867269063088453,
+          0.009633819698756029,
+          0.017505161904082734,
+          0.02739576920246296
+        ]
+      ],
+      "group_score": [
+        [
+          0.026042522951283457,
+          0.03557525907569062,
+          0.04130915019105762,
+          0.031630835023062846,
+          0.06814569856839875,
+          0.06968682896388566,
+          0.056290979050087155,
+          0.025918565754816728,
+          0.012301169708865922,
+          0.0027111364488238863,
+          0.02777119451640333,
+          0.002244633556184624,
+          0.012249248631120816,
+          0.021518593190195872
+        ],
+        [
+          0.037028399445051534,
+          0.04411309197709383,
+          0.049653426737431505,
+          0.033331421169527246,
+          0.07507141105517166,
+          0.077957728984343,
+          0.06759461556616922,
+          0.03547411358178992,
+          0.009205935641514895,
+          0.009287512499671028,
+          0.02259544856592132,
+          0.004674238928601908,
+          0.003877786176921986,
+          0.024661231899105518
+        ],
+        [
+          0.025933594730305834,
+          0.033656847530004225,
+          0.04071064111830919,
+          0.0216878628650567,
+          0.07893065159906655,
+          0.08030153440956243,
+          0.07465450070329571,
+          0.032842938693245075,
+          0.012303400391490103,
+          0.013945001910640919,
+          0.02005090762986547,
+          0.009557474280666464,
+          0.011412121406210403,
+          0.03401545987268739
+        ],
+        [
+          0.014791369554624161,
+          0.020800550178319915,
+          0.02656516110719523,
+          0.0133695968014446,
+          0.061196813025048355,
+          0.0659148033209523,
+          0.05710150654254047,
+          0.025256020562115112,
+          0.015821129631218393,
+          0.002160053207797512,
+          0.020178070794580914,
+          -0.0037495538750824176,
+          -0.00345519593235073,
+          0.02323272126277788
+        ],
+        [
+          0.03822668600323221,
+          0.04268196861704536,
+          0.04962824675517793,
+          0.03572901429451453,
+          0.07671307316392706,
+          0.08261199616418179,
+          0.07463373776933595,
+          0.03160490009781397,
+          0.011940091863941453,
+          0.011328095524091891,
+          0.02157611748122753,
+          0.0010309910638715168,
+          0.002192932792606581,
+          0.019683896467278285
+        ]
+      ],
+      "person_rank": [
+        [
+          10.0,
+          6.0,
+          4.0,
+          11.0,
+          2.0,
+          3.0,
+          1.0,
+          5.0,
+          9.0,
+          7.0,
+          13.0,
+          12.0,
+          14.0,
+          8.0
+        ],
+        [
+          14.0,
+          11.0,
+          7.0,
+          12.0,
+          3.0,
+          2.0,
+          1.0,
+          10.0,
+          4.0,
+          9.0,
+          5.0,
+          13.0,
+          6.0,
+          8.0
+        ],
+        [
+          8.0,
+          3.0,
+          2.0,
+          4.0,
+          5.0,
+          1.0,
+          7.0,
+          9.0,
+          10.0,
+          11.0,
+          6.0,
+          13.0,
+          12.0,
+          14.0
+        ],
+        [
+          11.0,
+          5.0,
+          4.0,
+          12.0,
+          1.0,
+          2.0,
+          3.0,
+          6.0,
+          14.0,
+          9.0,
+          8.0,
+          10.0,
+          7.0,
+          13.0
+        ],
+        [
+          13.0,
+          11.0,
+          10.0,
+          14.0,
+          1.0,
+          2.0,
+          3.0,
+          6.0,
+          8.0,
+          12.0,
+          5.0,
+          9.0,
+          7.0,
+          4.0
+        ]
+      ],
+      "group_rank": [
+        [
+          8.0,
+          5.0,
+          4.0,
+          6.0,
+          2.0,
+          1.0,
+          3.0,
+          9.0,
+          11.0,
+          13.0,
+          7.0,
+          14.0,
+          12.0,
+          10.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          8.0,
+          2.0,
+          1.0,
+          3.0,
+          7.0,
+          12.0,
+          11.0,
+          10.0,
+          13.0,
+          14.0,
+          9.0
+        ],
+        [
+          8.0,
+          6.0,
+          4.0,
+          9.0,
+          2.0,
+          1.0,
+          3.0,
+          7.0,
+          12.0,
+          11.0,
+          10.0,
+          14.0,
+          13.0,
+          5.0
+        ],
+        [
+          10.0,
+          7.0,
+          4.0,
+          11.0,
+          2.0,
+          1.0,
+          3.0,
+          5.0,
+          9.0,
+          12.0,
+          8.0,
+          14.0,
+          13.0,
+          6.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          2.0,
+          1.0,
+          3.0,
+          8.0,
+          11.0,
+          12.0,
+          9.0,
+          14.0,
+          13.0,
+          10.0
+        ]
+      ],
+      "layer": [
+        [
+          5,
+          0,
+          2,
+          2,
+          1,
+          2,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          10,
+          0,
+          1,
+          5,
+          1,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "all_models_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.4945054945054945,
+      "null_median": 0.01098901098901099,
+      "null_p95": 0.16483516483516486,
+      "null_p99": 0.2527472527472528,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_all": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "static-wte",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "word-count",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "gpt2",
+        "char-count",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-untrained",
+        1,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "shuffled-context",
+        1,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "gpt2-untrained",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "static-wte",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "gpt2-large",
+        "shuffled-context",
+        4,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "distilgpt2",
+        "gpt2-untrained",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "static-wte",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "word-count",
+        1,
+        5
+      ],
+      [
+        "distilgpt2",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "char-count",
+        3,
+        5
+      ],
+      [
+        "distilgpt2",
+        "token-count",
+        2,
+        5
+      ],
+      [
+        "distilgpt2",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        2,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "roberta-base",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-base",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "roberta-large",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "structural-timing",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "roberta-large",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "gpt2-untrained",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "static-wte",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "word-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "token-count",
+        5,
+        5
+      ],
+      [
+        "bert-base-uncased",
+        "shuffled-context",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "static-wte",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "word-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "structural-timing",
+        1,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "char-count",
+        5,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "gpt2-untrained",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "static-wte",
+        "word-count",
+        1,
+        5
+      ],
+      [
+        "static-wte",
+        "structural-timing",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "static-wte",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "static-wte",
+        "shuffled-context",
+        3,
+        5
+      ],
+      [
+        "word-count",
+        "structural-timing",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "word-count",
+        "token-count",
+        1,
+        5
+      ],
+      [
+        "word-count",
+        "shuffled-context",
+        2,
+        5
+      ],
+      [
+        "structural-timing",
+        "char-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "token-count",
+        4,
+        5
+      ],
+      [
+        "structural-timing",
+        "shuffled-context",
+        0,
+        5
+      ],
+      [
+        "char-count",
+        "token-count",
+        3,
+        5
+      ],
+      [
+        "char-count",
+        "shuffled-context",
+        3,
+        5
+      ],
+      [
+        "token-count",
+        "shuffled-context",
+        2,
+        5
+      ]
+    ],
+    "trained_only_loo": {
+      "models": [
+        "gpt2",
+        "gpt2-medium",
+        "gpt2-large",
+        "distilgpt2",
+        "roberta-base",
+        "roberta-large",
+        "bert-base-uncased"
+      ],
+      "per_subject_tau": [
+        0.6190476190476191,
+        0.7142857142857143,
+        0.33333333333333337,
+        0.9047619047619049,
+        0.9047619047619049
+      ],
+      "median_tau": 0.7142857142857143,
+      "mean_tau": 0.6952380952380954,
+      "person_score": [
+        [
+          0.007387809799409035,
+          0.03452668107539149,
+          0.04147892288198622,
+          0.004883827662899065,
+          0.08123236923521437,
+          0.077439421543221,
+          0.10511142343107989
+        ],
+        [
+          -0.017492131121698062,
+          0.0003753494697786126,
+          0.008251262895483374,
+          -0.0019185169229585493,
+          0.05240638953657445,
+          0.05736139326094593,
+          0.059896877366751665
+        ],
+        [
+          0.026887087737284737,
+          0.04220032725813705,
+          0.04402240537197266,
+          0.0375994423440195,
+          0.036969427360994886,
+          0.04798617156006822,
+          0.031657336818245625
+        ],
+        [
+          0.02738925397248504,
+          0.09362551666487429,
+          0.1006043254164285,
+          0.012860008258308102,
+          0.10902791140861591,
+          0.10223670603033859,
+          0.10186931346126663
+        ],
+        [
+          -0.022285277354420756,
+          0.0060998429099725126,
+          0.008202536625504991,
+          -0.029280032992569458,
+          0.04583974110155287,
+          0.038744324541590824,
+          0.0317403885540847
+        ]
+      ],
+      "group_score": [
+        [
+          0.026042522951283457,
+          0.03557525907569062,
+          0.04130915019105762,
+          0.031630835023062846,
+          0.06814569856839875,
+          0.06968682896388566,
+          0.056290979050087155
+        ],
+        [
+          0.037028399445051534,
+          0.04411309197709383,
+          0.049653426737431505,
+          0.033331421169527246,
+          0.07507141105517166,
+          0.077957728984343,
+          0.06759461556616922
+        ],
+        [
+          0.025933594730305834,
+          0.033656847530004225,
+          0.04071064111830919,
+          0.0216878628650567,
+          0.07893065159906655,
+          0.08030153440956243,
+          0.07465450070329571
+        ],
+        [
+          0.014791369554624161,
+          0.020800550178319915,
+          0.02656516110719523,
+          0.0133695968014446,
+          0.061196813025048355,
+          0.0659148033209523,
+          0.05710150654254047
+        ],
+        [
+          0.03822668600323221,
+          0.04268196861704536,
+          0.04962824675517793,
+          0.03572901429451453,
+          0.07671307316392706,
+          0.08261199616418179,
+          0.07463373776933595
+        ]
+      ],
+      "person_rank": [
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          2.0,
+          3.0,
+          1.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          3.0,
+          2.0,
+          1.0
+        ],
+        [
+          7.0,
+          3.0,
+          2.0,
+          4.0,
+          5.0,
+          1.0,
+          6.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "group_rank": [
+        [
+          7.0,
+          5.0,
+          4.0,
+          6.0,
+          2.0,
+          1.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          2.0,
+          1.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          2.0,
+          1.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          2.0,
+          1.0,
+          3.0
+        ],
+        [
+          6.0,
+          5.0,
+          4.0,
+          7.0,
+          2.0,
+          1.0,
+          3.0
+        ]
+      ],
+      "layer": [
+        [
+          5,
+          0,
+          2,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          1,
+          5,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "trained_only_tau_null": {
+      "n_perm": 2000,
+      "observed_median_tau": 0.7142857142857143,
+      "null_median": -0.04761904761904762,
+      "null_p95": 0.23809523809523814,
+      "null_p99": 0.4285714285714286,
+      "p_value_ge": 0.0004997501249375312
+    },
+    "pair_agreement_trained": [
+      [
+        "gpt2",
+        "gpt2-medium",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "distilgpt2",
+        2,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-base",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2",
+        "bert-base-uncased",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "gpt2-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-medium",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "distilgpt2",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "gpt2-large",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "gpt2-large",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-base",
+        4,
+        5
+      ],
+      [
+        "distilgpt2",
+        "roberta-large",
+        5,
+        5
+      ],
+      [
+        "distilgpt2",
+        "bert-base-uncased",
+        4,
+        5
+      ],
+      [
+        "roberta-base",
+        "roberta-large",
+        2,
+        5
+      ],
+      [
+        "roberta-base",
+        "bert-base-uncased",
+        3,
+        5
+      ],
+      [
+        "roberta-large",
+        "bert-base-uncased",
+        3,
+        5
+      ]
+    ]
+  },
+  "per_froi_trained7_median_tau": 0.6190476190476191,
+  "per_froi_trained7_taus": {
+    "01_LH_PostTemp": 0.8095238095238096,
+    "02_LH_AntTemp": 0.8095238095238096,
+    "03_LH_IFG": 0.6190476190476191,
+    "04_LH_IFGorb": 0.4285714285714286,
+    "05_LH_MFG": 0.7142857142857143,
+    "06_LH_AngG": 0.5238095238095238,
+    "07_RH_PostTemp": 0.7142857142857143,
+    "08_RH_AntTemp": 0.6190476190476191,
+    "09_RH_IFG": 0.8095238095238096,
+    "10_RH_IFGorb": -0.33333333333333337,
+    "11_RH_MFG": -0.7142857142857143,
+    "12_RH_AngG": 0.5238095238095238
+  },
+  "split_half_4v4_independent": {
+    "all_models": {
+      "independent_half_loo_layers": {
+        "R": 15,
+        "per_subject_within_tau_mean": [
+          0.21465201465201467,
+          0.19706959706959706,
+          0.15018315018315018,
+          0.26153846153846155,
+          -0.07985347985347986
+        ],
+        "per_subject_between_tau_mean": [
+          0.3399267399267399,
+          0.27912087912087913,
+          0.3575091575091575,
+          0.3531135531135531,
+          0.18241758241758246
+        ],
+        "overall_median_of_subject_within_tau": 0.19706959706959706,
+        "overall_mean_within_tau": 0.1487179487179487,
+        "overall_mean_within_split_sd": 0.09908117799450318,
+        "overall_median_of_subject_between_tau": 0.3399267399267399,
+        "overall_mean_between_tau": 0.30241758241758243,
+        "mean_within_minus_between": -0.15369963369963371,
+        "median_within_minus_between": -0.12527472527472522
+      },
+      "fixed_full_loo_layers": {
+        "R": 15,
+        "per_subject_within_tau_mean": [
+          0.29523809523809524,
+          0.202930402930403,
+          0.14432234432234434,
+          0.26446886446886453,
+          -0.08571428571428572
+        ],
+        "per_subject_between_tau_mean": [
+          0.33699633699633696,
+          0.2622710622710623,
+          0.33333333333333337,
+          0.36776556776556774,
+          0.1721611721611722
+        ],
+        "overall_median_of_subject_within_tau": 0.202930402930403,
+        "overall_mean_within_tau": 0.16424908424908427,
+        "overall_mean_within_split_sd": 0.07760392418593694,
+        "overall_median_of_subject_between_tau": 0.33333333333333337,
+        "overall_mean_between_tau": 0.2945054945054945,
+        "mean_within_minus_between": -0.13025641025641024,
+        "median_within_minus_between": -0.10329670329670321
+      }
+    },
+    "trained_only": {
+      "independent_half_loo_layers": {
+        "R": 15,
+        "per_subject_within_tau_mean": [
+          0.14285714285714285,
+          0.41587301587301584,
+          -0.10476190476190476,
+          0.07936507936507936,
+          0.18730158730158727
+        ],
+        "per_subject_between_tau_mean": [
+          0.10793650793650793,
+          0.2126984126984127,
+          0.18730158730158727,
+          0.1523809523809524,
+          0.24126984126984136
+        ],
+        "overall_median_of_subject_within_tau": 0.14285714285714285,
+        "overall_mean_within_tau": 0.14412698412698413,
+        "overall_mean_within_split_sd": 0.11729963882898085,
+        "overall_median_of_subject_between_tau": 0.18730158730158727,
+        "overall_mean_between_tau": 0.18031746031746035,
+        "mean_within_minus_between": -0.03619047619047621,
+        "median_within_minus_between": -0.05396825396825408
+      },
+      "fixed_full_loo_layers": {
+        "R": 15,
+        "per_subject_within_tau_mean": [
+          0.4984126984126984,
+          0.5365079365079366,
+          -0.1301587301587302,
+          0.5682539682539683,
+          0.23174603174603176
+        ],
+        "per_subject_between_tau_mean": [
+          0.3492063492063492,
+          0.3301587301587302,
+          0.13650793650793655,
+          0.5619047619047619,
+          0.22539682539682548
+        ],
+        "overall_median_of_subject_within_tau": 0.4984126984126984,
+        "overall_mean_within_tau": 0.340952380952381,
+        "overall_mean_within_split_sd": 0.12042468851587874,
+        "overall_median_of_subject_between_tau": 0.3301587301587302,
+        "overall_mean_between_tau": 0.32063492063492066,
+        "mean_within_minus_between": 0.020317460317460324,
+        "median_within_minus_between": 0.006349206349206438
+      }
+    }
+  },
+  "story_jackknife": {
+    "all_models": {
+      "full_median_tau": 0.4725274725274726,
+      "jk_median_taus": [
+        0.3626373626373627,
+        0.4725274725274726,
+        0.38461538461538464,
+        0.2967032967032967,
+        0.5164835164835165,
+        0.45054945054945056,
+        0.38461538461538464,
+        0.4065934065934066
+      ],
+      "jk_se_median_tau": 0.17061744566180487,
+      "jk_ci95_approx": [
+        0.1381172790303351,
+        0.8069376660246101
+      ],
+      "mean_top1_minus_top2_margin": 0.010938495101918046,
+      "jk_top1_minus_top2_se": 0.006234627289366793
+    },
+    "trained_only": {
+      "full_median_tau": 0.6190476190476191,
+      "jk_median_taus": [
+        0.6190476190476191,
+        0.6190476190476191,
+        0.6190476190476191,
+        0.6190476190476191,
+        0.6190476190476191,
+        0.6190476190476191,
+        0.6190476190476191,
+        0.6190476190476191
+      ],
+      "jk_se_median_tau": 0.0,
+      "jk_ci95_approx": [
+        0.6190476190476191,
+        0.6190476190476191
+      ],
+      "mean_top1_minus_top2_margin": 0.010938495101918046,
+      "jk_top1_minus_top2_se": 0.005838391053884492
+    }
+  },
+  "aggregation_delta_by_model": {
+    "gpt2": {
+      "best_pooled_layer": 1,
+      "pooled_raw": 0.02633595900221206,
+      "equal_person_mean": 0.02919269259936196,
+      "equal_person_median": 0.005510777823777861,
+      "delta_pooled_minus_equal_mean": -0.0032296911936150093,
+      "per_subject_pooled_alpha": [
+        0.04534562669255835,
+        -0.004957037083143919,
+        0.009558506002461584,
+        0.12352351681967255,
+        -0.015646049972005468
+      ],
+      "per_subject_own_alpha": [
+        0.04534562669255835,
+        -0.004957037083143919,
+        0.009558506002461584,
+        0.12352351681967255,
+        -0.015646049972005468
+      ]
+    },
+    "gpt2-medium": {
+      "best_pooled_layer": 5,
+      "pooled_raw": 0.0362137873968115,
+      "equal_person_mean": 0.03153416288182885,
+      "equal_person_median": 0.01943096247926368,
+      "delta_pooled_minus_equal_mean": -0.010532246722257117,
+      "per_subject_pooled_alpha": [
+        0.016374015776516527,
+        0.007501968225465812,
+        0.06055981809923745,
+        0.08112939531496614,
+        0.018212049447751233
+      ],
+      "per_subject_own_alpha": [
+        0.016374015776516527,
+        0.007501968225465812,
+        0.06055981809923745,
+        0.08112939531496614,
+        0.018212049447751233
+      ]
+    },
+    "gpt2-large": {
+      "best_pooled_layer": 2,
+      "pooled_raw": 0.044937097207533694,
+      "equal_person_mean": 0.0484303959393738,
+      "equal_person_median": 0.03835646986931166,
+      "delta_pooled_minus_equal_mean": -0.018289235665861617,
+      "per_subject_pooled_alpha": [
+        0.058598546471118694,
+        0.018676861535233152,
+        0.03753465015102127,
+        0.11775332139013307,
+        0.003349592201654662
+      ],
+      "per_subject_own_alpha": [
+        0.058598546471118694,
+        0.018676861535233152,
+        0.03753465015102127,
+        0.11775332139013307,
+        0.003349592201654662
+      ]
+    },
+    "distilgpt2": {
+      "best_pooled_layer": 3,
+      "pooled_raw": 0.030995097307968306,
+      "equal_person_mean": 0.03161470300755488,
+      "equal_person_median": 0.03396647906409125,
+      "delta_pooled_minus_equal_mean": -0.00136582668564059,
+      "per_subject_pooled_alpha": [
+        0.030173379226406716,
+        0.014061867225524603,
+        0.030677264340057315,
+        0.059664686018857306,
+        0.031607227119859374
+      ],
+      "per_subject_own_alpha": [
+        0.030173379226406716,
+        0.014061867225524603,
+        0.030677264340057315,
+        0.059664686018857306,
+        0.031607227119859374
+      ]
+    },
+    "roberta-base": {
+      "best_pooled_layer": 1,
+      "pooled_raw": 0.07529310768504849,
+      "equal_person_mean": 0.07976511061377639,
+      "equal_person_median": 0.06612099473700966,
+      "delta_pooled_minus_equal_mean": -0.006215526001427857,
+      "per_subject_pooled_alpha": [
+        0.09116946755700554,
+        0.06951421270348151,
+        0.06629933661549639,
+        0.12759159270742798,
+        0.05303649269274007
+      ],
+      "per_subject_own_alpha": [
+        0.09116946755700554,
+        0.06951421270348151,
+        0.06629933661549639,
+        0.12759159270742798,
+        0.05303649269274007
+      ]
+    },
+    "roberta-large": {
+      "best_pooled_layer": 0,
+      "pooled_raw": 0.06455653815827263,
+      "equal_person_mean": 0.06281770027864793,
+      "equal_person_median": 0.05435756339733322,
+      "delta_pooled_minus_equal_mean": -0.0035946328400289634,
+      "per_subject_pooled_alpha": [
+        0.09177999232155389,
+        0.049734711003687954,
+        0.056972327280885485,
+        0.12139430060102988,
+        0.02640334557114368
+      ],
+      "per_subject_own_alpha": [
+        0.09177999232155389,
+        0.049734711003687954,
+        0.056972327280885485,
+        0.12139430060102988,
+        0.02640334557114368
+      ]
+    },
+    "bert-base-uncased": {
+      "best_pooled_layer": 0,
+      "pooled_raw": 0.06179348448630893,
+      "equal_person_mean": 0.06476429910287099,
+      "equal_person_median": 0.06375489796998848,
+      "delta_pooled_minus_equal_mean": 0.008320504496125397,
+      "per_subject_pooled_alpha": [
+        0.1019311172556458,
+        0.0684257236795016,
+        0.04305848250480199,
+        0.10327063558227141,
+        0.03207033349466486
+      ],
+      "per_subject_own_alpha": [
+        0.1019311172556458,
+        0.0684257236795016,
+        0.04305848250480199,
+        0.10327063558227141,
+        0.03207033349466486
+      ]
+    },
+    "gpt2-untrained": {
+      "best_pooled_layer": 10,
+      "pooled_raw": 0.029701380989480098,
+      "equal_person_mean": 0.02775481131526956,
+      "equal_person_median": 0.020748998608212495,
+      "delta_pooled_minus_equal_mean": -0.0013107078661430786,
+      "per_subject_pooled_alpha": [
+        0.05266083691389811,
+        0.011579848686050335,
+        0.017076589674781484,
+        0.05625815742281342,
+        0.014955014699604044
+      ],
+      "per_subject_own_alpha": [
+        0.05266083691389811,
+        0.011579848686050335,
+        0.017076589674781484,
+        0.05625815742281342,
+        0.014955014699604044
+      ]
+    },
+    "static-wte": {
+      "best_pooled_layer": 0,
+      "pooled_raw": 0.010044786022334672,
+      "equal_person_mean": 0.01991892422584347,
+      "equal_person_median": 0.012863023625620619,
+      "delta_pooled_minus_equal_mean": -0.0022924872856123456,
+      "per_subject_pooled_alpha": [
+        0.015993160516326464,
+        0.03208444815112838,
+        0.004882029109632345,
+        0.0017323660984628134,
+        0.011128794779095496
+      ],
+      "per_subject_own_alpha": [
+        0.015993160516326464,
+        0.03318852121677004,
+        0.00844798694804429,
+        0.005404439502387412,
+        0.011128794779095496
+      ]
+    },
+    "word-count": {
+      "best_pooled_layer": 0,
+      "pooled_raw": 0.004468354688508851,
+      "equal_person_mean": 0.007988600657371288,
+      "equal_person_median": 0.018027953247300554,
+      "delta_pooled_minus_equal_mean": 0.009322662285503738,
+      "per_subject_pooled_alpha": [
+        0.028587253764289163,
+        0.0022817494898380933,
+        -0.016348208051415,
+        0.0307915867485894,
+        -0.005880582705317
+      ],
+      "per_subject_own_alpha": [
+        0.028587253764289163,
+        0.0022817494898380933,
+        -0.016348208051415,
+        0.0307915867485894,
+        -0.005880582705317
+      ]
+    },
+    "structural-timing": {
+      "best_pooled_layer": 0,
+      "pooled_raw": 0.023126299787636688,
+      "equal_person_mean": 0.026929178806809628,
+      "equal_person_median": 0.030993678178523727,
+      "delta_pooled_minus_equal_mean": 0.0017860404840627613,
+      "per_subject_pooled_alpha": [
+        0.001086960885983649,
+        0.02178994500199779,
+        0.031968108317798005,
+        0.03145945645246822,
+        0.025867269173714603
+      ],
+      "per_subject_own_alpha": [
+        0.001086960885983649,
+        0.02178994500199779,
+        0.031968108317798005,
+        0.03145945645246822,
+        0.025867267892857735
+      ]
+    },
+    "char-count": {
+      "best_pooled_layer": 0,
+      "pooled_raw": -0.001835355880167908,
+      "equal_person_mean": 0.005801314014678278,
+      "equal_person_median": 0.01918658972784524,
+      "delta_pooled_minus_equal_mean": 0.009294096803112183,
+      "per_subject_pooled_alpha": [
+        0.004779249751346799,
+        -0.004939171553580569,
+        -0.02447211314921479,
+        0.028755999436846907,
+        0.009633819696594199
+      ],
+      "per_subject_own_alpha": [
+        0.004779249751346799,
+        -0.004939171553580569,
+        -0.02447211314921479,
+        0.028755999436846907,
+        0.009633819696594199
+      ]
+    },
+    "token-count": {
+      "best_pooled_layer": 0,
+      "pooled_raw": 0.0011468580210420133,
+      "equal_person_mean": 0.010155732950064314,
+      "equal_person_median": 0.024479731357160257,
+      "delta_pooled_minus_equal_mean": 0.014812154144151128,
+      "per_subject_pooled_alpha": [
+        -0.02272010142455396,
+        0.010765748370512793,
+        -0.01937159250571303,
+        0.040097676797492134,
+        0.017505161881843086
+      ],
+      "per_subject_own_alpha": [
+        -0.02272010142455396,
+        0.010765748370512793,
+        -0.01937159250571303,
+        0.040097676797492134,
+        0.017505161881843086
+      ]
+    },
+    "shuffled-context": {
+      "best_pooled_layer": 0,
+      "pooled_raw": 0.023502826523297434,
+      "equal_person_mean": 0.019926546651492058,
+      "equal_person_median": 0.013518192792717884,
+      "delta_pooled_minus_equal_mean": -0.004605235192667062,
+      "per_subject_pooled_alpha": [
+        0.005219585523021191,
+        0.01768615369668415,
+        0.035835979992520625,
+        0.07094431587369593,
+        0.008673548126564429
+      ],
+      "per_subject_own_alpha": [
+        0.005219585523021191,
+        0.01768615369668415,
+        0.035835979992520625,
+        0.07094431587369593,
+        0.008673548126564429
+      ]
+    }
+  },
+  "committed_gpt_layers": {
+    "distilgpt2": {
+      "layer_idx": 5,
+      "pooled_raw": 0.019513504279195182,
+      "equal_person_mean_pooled_alpha": 0.018049857400389058,
+      "equal_person_mean_own_alpha": 0.018049857400389058,
+      "per_subject_own_alpha": {
+        "061": 0.03717371290158802,
+        "085": 0.01702717541364403,
+        "088": 0.009893207399474968,
+        "090": 0.00016508731333982844,
+        "098": 0.025990103973898438
+      }
+    },
+    "gpt2": {
+      "layer_idx": 11,
+      "pooled_raw": 0.008070747968245874,
+      "equal_person_mean_pooled_alpha": 0.00908402960805996,
+      "equal_person_mean_own_alpha": 0.00908402960805996,
+      "per_subject_own_alpha": {
+        "061": 0.047876746928346384,
+        "085": 0.018950920321490636,
+        "088": -0.013160958338828427,
+        "090": -0.009637003231168385,
+        "098": 0.0013904423604595845
+      }
+    },
+    "gpt2-medium": {
+      "layer_idx": 22,
+      "pooled_raw": 0.001409793698867762,
+      "equal_person_mean_pooled_alpha": 0.003091801768546475,
+      "equal_person_mean_own_alpha": 0.003091801768546475,
+      "per_subject_own_alpha": {
+        "061": 0.02013941138461496,
+        "085": -0.018998319577432782,
+        "088": 0.024425791833814492,
+        "090": -0.0020561372234641244,
+        "098": -0.00805173757480017
+      }
+    },
+    "gpt2-large": {
+      "layer_idx": 33,
+      "pooled_raw": 0.008490680815912949,
+      "equal_person_mean_pooled_alpha": 0.0077008484629652275,
+      "equal_person_mean_own_alpha": 0.0077008484629652275,
+      "per_subject_own_alpha": {
+        "061": 0.009888657204368791,
+        "085": 0.006648124364012641,
+        "088": 0.026896742223583025,
+        "090": 0.040232364254698685,
+        "098": -0.045161645731837
+      }
+    }
+  },
+  "null_controls": {
+    "circular_shift_within_story": {
+      "label": "circular_shift_within_story",
+      "B": 100,
+      "n_valid_cells": 158,
+      "overall_mean": -0.00014407321786806608,
+      "mc_se": 0.00046301663804942115,
+      "gate_threshold": 0.005,
+      "passes_bias_gate": true,
+      "overall_p05": -0.03116266930947482,
+      "overall_p95": 0.03243593707492371,
+      "overall_p99": 0.047677369498543225,
+      "max_abs_cell_mean": 0.002250191071040694,
+      "max_abs_single_subj_cell": 0.09699678449378055,
+      "frac_subj_cell_perm_gt_005": 0.012518987341772153,
+      "mean_across_b_of_max_cell_med": 0.025159282775229278
+    },
+    "uniform_row_perm": {
+      "label": "uniform_row_perm",
+      "B": 100,
+      "n_valid_cells": 158,
+      "overall_mean": -0.0008109077780300462,
+      "mc_se": 0.00036374701236175906,
+      "gate_threshold": 0.005,
+      "passes_bias_gate": true,
+      "overall_p05": -0.029378028380688207,
+      "overall_p95": 0.027992881191899605,
+      "overall_p99": 0.040578251174427614,
+      "max_abs_cell_mean": 0.002301322026541002,
+      "max_abs_single_subj_cell": 0.07636150268974018,
+      "frac_subj_cell_perm_gt_005": 0.00549367088607595,
+      "mean_across_b_of_max_cell_med": 0.021693861956213905
+    },
+    "block_perm_fixed_prefix_135": {
+      "label": "block_perm_fixed_prefix_135",
+      "B": 100,
+      "n_valid_cells": 158,
+      "overall_mean": 0.03132785099770298,
+      "mc_se": 0.00041907991472349616,
+      "gate_threshold": 0.005,
+      "passes_bias_gate": false,
+      "overall_p05": -0.0164940146585849,
+      "overall_p95": 0.1077856798222461,
+      "overall_p99": 0.14178543698421914,
+      "max_abs_cell_mean": 0.08452344055120264,
+      "max_abs_single_subj_cell": 0.1971120231485028,
+      "frac_subj_cell_perm_gt_005": 0.24134177215189873,
+      "mean_across_b_of_max_cell_med": 0.07681561971637754
+    },
+    "block_perm_shuffled_within_135": {
+      "label": "block_perm_shuffled_within_135",
+      "B": 100,
+      "n_valid_cells": 158,
+      "overall_mean": -0.0004486201444098168,
+      "mc_se": 0.0004755937417726812,
+      "gate_threshold": 0.005,
+      "passes_bias_gate": true,
+      "overall_p05": -0.03264826883904147,
+      "overall_p95": 0.03185914240993579,
+      "overall_p99": 0.04583059446454586,
+      "max_abs_cell_mean": 0.0024983214679688394,
+      "max_abs_single_subj_cell": 0.10935111529598326,
+      "frac_subj_cell_perm_gt_005": 0.011443037974683544,
+      "mean_across_b_of_max_cell_med": 0.02402104773725744
+    },
+    "within_story_perm": {
+      "label": "within_story_perm",
+      "B": 20,
+      "n_valid_cells": 158,
+      "overall_mean": 0.0006951896386160798,
+      "mc_se": 0.0009337968438510571,
+      "gate_threshold": 0.005,
+      "passes_bias_gate": true,
+      "overall_p05": -0.027661146388244382,
+      "overall_p95": 0.027853875040092794,
+      "overall_p99": 0.03972127599927348,
+      "max_abs_cell_mean": 0.004336896657575196,
+      "max_abs_single_subj_cell": 0.071956700938806,
+      "frac_subj_cell_perm_gt_005": 0.0048734177215189875,
+      "mean_across_b_of_max_cell_med": 0.021779671968689403
+    }
+  },
+  "runtime_seconds": 6308.36,
+  "hf_home_resolved": "hf"
+}
